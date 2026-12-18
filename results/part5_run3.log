@@ -1,0 +1,46 @@
+26/11/26 08:33:07 WARN ResolveWriteToStream: spark.sql.adaptive.enabled is not supported in streaming DataFrames/Datasets and will be disabled.
+[listener] demarrage silver_trips_clean id=bb00d0be-f312-4c0c-8bb5-d5aa09da15be runId=b042368f-484c-4455-8e5b-917699e6b1ef
+26/11/26 08:33:08 WARN OffsetSeqMetadata: Updating the value of conf 'spark.sql.shuffle.partitions' in current session from '2' to '4'.
+26/11/26 08:33:09 WARN ResolveWriteToStream: spark.sql.adaptive.enabled is not supported in streaming DataFrames/Datasets and will be disabled.
+[listener] demarrage gold_kpi_city_10min id=b663678b-257a-4675-97d0-943fff574777 runId=e6151dee-8b91-4180-bf0d-52a57925941d
+26/11/26 08:33:09 WARN OffsetSeqMetadata: Updating the value of conf 'spark.sql.shuffle.partitions' in current session from '2' to '4'.
+
+==========================================================================================
+  Pipeline demarre : silver_trips_clean, gold_kpi_city_10min
+==========================================================================================
+Spark UI : http://localhost:4040/StreamingQuery/  |  Ctrl+C pour arreter proprement
+26/11/26 08:33:33 WARN ProcessingTimeExecutor: Current batch is falling behind. The trigger interval is 20000 milliseconds, but spent 25029 milliseconds
+[08:33:40] silver_trips_clean     batch=8    lignes=2809   debit=  112.5 l/s latence= 24956 ms etat=4889   ignorees_wm=0   wm=2026-11-25T14:37:59.000Z
+[08:33:50] silver_trips_clean     batch=9    lignes=4998   debit=  512.5 l/s latence=  9753 ms etat=9778   ignorees_wm=14  wm=2026-11-25T14:40:41.000Z
+[08:33:50] silver_trips_clean     batch=10   lignes=4998   debit=  887.3 l/s latence=  5633 ms etat=14649  ignorees_wm=4   wm=2026-11-25T14:44:57.000Z
+26/11/26 08:33:50 WARN SparkStringUtils: Truncated the string representation of a plan since it was too large. This behavior can be adjusted by setting 'spark.sql.debug.maxToStringFields'.
+26/11/26 08:34:20 WARN ProcessingTimeExecutor: Current batch is falling behind. The trigger interval is 20000 milliseconds, but spent 20887 milliseconds
+[08:34:21] silver_trips_clean     batch=11   lignes=537    debit=   25.7 l/s latence= 20884 ms etat=873    ignorees_wm=0   wm=2026-11-26T08:23:22.000Z
+[08:34:31] silver_trips_clean     batch=12   lignes=281    debit=   29.5 l/s latence=  9513 ms etat=1150   ignorees_wm=3   wm=2026-11-26T08:24:00.000Z
+26/11/26 08:34:33 WARN ProcessingTimeExecutor: Current batch is falling behind. The trigger interval is 30000 milliseconds, but spent 84503 milliseconds
+[08:34:43] gold_kpi_city_10min    batch=1    lignes=4999   debit=   59.2 l/s latence= 84501 ms etat=9806   ignorees_wm=0   wm=2026-11-25T13:35:09.000Z
+[08:34:53] silver_trips_clean     batch=13   lignes=321    debit=   45.1 l/s latence=  7110 ms etat=1460   ignorees_wm=3   wm=2026-11-26T08:24:19.000Z
+[08:34:53] gold_kpi_city_10min    batch=2    lignes=4999   debit=  304.3 l/s latence= 16428 ms etat=14678  ignorees_wm=5   wm=2026-11-25T13:39:14.000Z
+[08:35:03] silver_trips_clean     batch=14   lignes=313    debit=  131.8 l/s latence=  2374 ms etat=1760   ignorees_wm=6   wm=2026-11-26T08:24:39.000Z
+[08:35:23] silver_trips_clean     batch=15   lignes=330    debit=  144.4 l/s latence=  2286 ms etat=2083   ignorees_wm=2   wm=2026-11-26T08:24:59.000Z
+[08:35:23] gold_kpi_city_10min    batch=3    lignes=4998   debit=  259.1 l/s latence= 19287 ms etat=19471  ignorees_wm=6   wm=2026-11-25T13:43:31.000Z
+[08:35:53] silver_trips_clean     batch=16   lignes=337    debit=   38.8 l/s latence=  8691 ms etat=2410   ignorees_wm=5   wm=2026-11-26T08:25:19.000Z
+[08:36:04] gold_kpi_city_10min    batch=4    lignes=4998   debit=  203.2 l/s latence= 24590 ms etat=24160  ignorees_wm=5   wm=2026-11-25T13:47:45.000Z
+26/11/26 08:36:48 WARN ProcessingTimeExecutor: Current batch is falling behind. The trigger interval is 20000 milliseconds, but spent 48345 milliseconds
+[08:36:55] silver_trips_clean     batch=17   lignes=343    debit=    7.1 l/s latence= 48340 ms etat=2738   ignorees_wm=7   wm=2026-11-26T08:25:39.000Z
+[08:36:55] silver_trips_clean     batch=18   lignes=937    debit=  238.4 l/s latence=  3930 ms etat=3631   ignorees_wm=24  wm=2026-11-26T08:25:59.000Z
+26/11/26 08:37:00 WARN ProcessingTimeExecutor: Current batch is falling behind. The trigger interval is 30000 milliseconds, but spent 60971 milliseconds
+[08:37:05] gold_kpi_city_10min    batch=5    lignes=4998   debit=   82.0 l/s latence= 60951 ms etat=27259  ignorees_wm=3   wm=2026-11-25T13:52:01.000Z
+26/11/26 08:37:36 WARN FileStreamSinkLog: Compacting took 23870 ms for compact batch 19
+26/11/26 08:37:44 WARN ProcessingTimeExecutor: Current batch is falling behind. The trigger interval is 20000 milliseconds, but spent 44921 milliseconds
+[08:37:45] silver_trips_clean     batch=19   lignes=207    debit=    4.6 l/s latence= 44891 ms etat=3830   ignorees_wm=3   wm=2026-11-26T08:26:48.000Z
+[08:37:56] silver_trips_clean     batch=20   lignes=848    debit=   93.6 l/s latence=  9059 ms etat=4645   ignorees_wm=11  wm=2026-11-26T08:26:59.000Z
+26/11/26 08:38:05 WARN ProcessingTimeExecutor: Current batch is falling behind. The trigger interval is 30000 milliseconds, but spent 64424 milliseconds
+[08:38:06] silver_trips_clean     batch=21   lignes=309    debit=   54.0 l/s latence=  5726 ms etat=4945   ignorees_wm=6   wm=2026-11-26T08:27:44.000Z
+[08:38:06] gold_kpi_city_10min    batch=6    lignes=4998   debit=   77.6 l/s latence= 64409 ms etat=27454  ignorees_wm=6   wm=2026-11-25T13:56:11.000Z
+[listener] fin bb00d0be-f312-4c0c-8bb5-d5aa09da15be exception=None
+
+==========================================================================================
+  Requetes arretees - le prochain lancement reprendra aux offsets du checkpoint
+==========================================================================================
+[listener] fin b663678b-257a-4675-97d0-943fff574777 exception=None

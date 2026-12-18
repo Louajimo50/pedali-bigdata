@@ -1,0 +1,4 @@
+== Spark Master : workers actifs ==
+status: ALIVE | workers: 2 | cores: 4 | memory MB: 2048
+   worker-20261126083214-172.21.0.7-33285 172.21.0.7 ALIVE 2 cores 1024 MB
+   worker-20261126083214-172.21.0.6-36413 172.21.0.6 ALIVE 2 cores 1024 MB

@@ -1,0 +1,130 @@
+
+==========================================================================================
+  Checkpoint s3a://lake/checkpoints/silver_trips_clean
+==========================================================================================
+batches dans offsets/ : 22 | dans commits/ : 22 | dernier batch commite : 21
+--- offsets/20 ---
+v1
+{"batchWatermarkMs":1795681619000,"batchTimestampMs":1795682264980,"conf":{"spark.sql.streaming.stateStore.providerClass":"org.apache.spark.sql.execution.streaming.state.HDFSBackedStateStoreProvider","spark.sql.streaming.join.stateFormatVersion":"2","spark.sql.streaming.stateStore.compression.codec":"lz4","spark.sql.streaming.stateStore.rocksdb.formatVersion":"5","spark.sql.streaming.statefulOperator.useStrictDistribution":"true","spark.sql.streaming.flatMapGroupsWithState.stateFormatVersion":"2","spark.sql.streaming.multipleWatermarkPolicy":"min","spark.sql.streaming.aggregation.stateFormatVersion":"2","spark.sql.shuffle.partitions":"4"}}
+{"trips":{"2":17703,"1":17757,"0":17926}}
+--- offsets/21 ---
+v1
+{"batchWatermarkMs":1795681664000,"batchTimestampMs":1795682280057,"conf":{"spark.sql.streaming.stateStore.providerClass":"org.apache.spark.sql.execution.streaming.state.HDFSBackedStateStoreProvider","spark.sql.streaming.join.stateFormatVersion":"2","spark.sql.streaming.stateStore.compression.codec":"lz4","spark.sql.streaming.stateStore.rocksdb.formatVersion":"5","spark.sql.streaming.statefulOperator.useStrictDistribution":"true","spark.sql.streaming.flatMapGroupsWithState.stateFormatVersion":"2","spark.sql.streaming.multipleWatermarkPolicy":"min","spark.sql.streaming.aggregation.stateFormatVersion":"2","spark.sql.shuffle.partitions":"4"}}
+{"trips":{"2":17795,"1":17857,"0":18043}}
+offsets de fin traites (par partition) : {'trips': {'2': 17795, '1': 17857, '0': 18043}}
+
+==========================================================================================
+  Comptages Kafka vs Silver
+==========================================================================================
+messages Kafka dans la plage traitee        : 53695
+  dont cles distinctes (trip_id, status)    : 52663  (doublons producteur : 1032)
+lignes dans Silver                          : 52514
+  cles distinctes dans Silver               : 52514
+  DOUBLONS dans Silver                      : 0
+cles Kafka absentes de Silver               : 149
+  dont arrivees avec > 10 min de retard     : 149  (ecartees par le watermark)
+  PERTES inexpliquees                       : 0
+cles dans Silver absentes de Kafka          : 0
+RESULTAT : OK - aucune perte, aucun doublon
+exemples d'evenements ecartes par le watermark :
+   T-61405737 RESERVED        event_time=2026-11-25 13:38:12 retard=15 min 14 s
+   T-61795511 UNLOCKED        event_time=2026-11-25 14:37:23 retard=15 min 14 s
+   T-61794915 ENDED           event_time=2026-11-25 14:36:26 retard=15 min 8 s
+   T-61405236 UNLOCKED        event_time=2026-11-25 13:37:09 retard=15 min 3 s
+   T-61404921 RESERVED        event_time=2026-11-25 13:36:09 retard=15 min 0 s
+
+==========================================================================================
+  Silver : repartition par ville / date / statut
+==========================================================================================
++----------+----------+-----+
+|city      |date      |count|
++----------+----------+-----+
+|Casablanca|2026-11-25|21073|
+|Casablanca|2026-11-26|2123 |
+|Marrakech |2026-11-25|10191|
+|Marrakech |2026-11-26|1012 |
+|Rabat     |2026-11-25|9460 |
+|Rabat     |2026-11-26|1048 |
+|Tanger    |2026-11-25|6845 |
+|Tanger    |2026-11-26|762  |
++----------+----------+-----+
+
+
+==========================================================================================
+  Gold : lake/gold/kpi_city_10min (Delta)
+==========================================================================================
+26/11/26 08:41:26 WARN SparkStringUtils: Truncated the string representation of a plan since it was too large. This behavior can be adjusted by setting 'spark.sql.debug.maxToStringFields'.
++-------------------+-------------------+----------+-----------+-----------+--------------+---------------+-----------------------+
+|window_start       |window_end         |city      |ended_trips|revenue_mad|avg_duration_s|avg_distance_km|updated_at             |
++-------------------+-------------------+----------+-----------+-----------+--------------+---------------+-----------------------+
+|2026-11-25 14:40:00|2026-11-25 14:50:00|Casablanca|32         |294.05     |349.5         |1.0            |2026-11-26 08:37:01.024|
+|2026-11-25 14:40:00|2026-11-25 14:50:00|Marrakech |6          |48.6       |316.2         |0.93           |2026-11-26 08:37:01.024|
+|2026-11-25 14:40:00|2026-11-25 14:50:00|Rabat     |13         |128.9      |365.3         |1.03           |2026-11-26 08:37:01.024|
+|2026-11-25 14:40:00|2026-11-25 14:50:00|Tanger    |9          |86.7       |365.7         |1.01           |2026-11-26 08:37:01.024|
+|2026-11-25 14:30:00|2026-11-25 14:40:00|Rabat     |1          |5.75       |366.0         |0.5            |2026-11-26 08:37:01.024|
+|2026-11-25 14:00:00|2026-11-25 14:10:00|Casablanca|1353       |20420.5    |1155.5        |4.18           |2026-11-26 08:37:01.024|
+|2026-11-25 14:00:00|2026-11-25 14:10:00|Marrakech |725        |10124.6    |943.9         |3.36           |2026-11-26 08:37:01.024|
+|2026-11-25 14:00:00|2026-11-25 14:10:00|Rabat     |686        |9442.9     |970.3         |3.39           |2026-11-26 08:37:01.024|
+|2026-11-25 14:00:00|2026-11-25 14:10:00|Tanger    |443        |5806.7     |879.0         |3.05           |2026-11-26 08:37:01.024|
+|2026-11-25 13:50:00|2026-11-25 14:00:00|Casablanca|1638       |25311.4    |1158.2        |4.26           |2026-11-26 08:37:01.024|
+|2026-11-25 13:50:00|2026-11-25 14:00:00|Marrakech |765        |10217.8    |937.8         |3.28           |2026-11-26 08:37:01.024|
+|2026-11-25 13:50:00|2026-11-25 14:00:00|Rabat     |688        |9440.3     |963.9         |3.41           |2026-11-26 08:37:01.024|
+|2026-11-25 13:50:00|2026-11-25 14:00:00|Tanger    |523        |6929.2     |913.8         |3.14           |2026-11-26 08:37:01.024|
+|2026-11-25 13:40:00|2026-11-25 13:50:00|Casablanca|1294       |18665.7    |994.6         |3.6            |2026-11-26 08:36:00.285|
+|2026-11-25 13:40:00|2026-11-25 13:50:00|Marrakech |627        |8159.05    |869.9         |3.05           |2026-11-26 08:36:00.285|
+|2026-11-25 13:40:00|2026-11-25 13:50:00|Rabat     |543        |7561.7     |865.4         |3.12           |2026-11-26 08:35:30.108|
++-------------------+-------------------+----------+-----------+-----------+--------------+---------------+-----------------------+
+only showing top 16 rows
+
+lignes Gold kpi_city_10min : 25
+
+==========================================================================================
+  DESCRIBE HISTORY
+==========================================================================================
++-------+-------------------+---------+------------------------------------------------------------+------------------------------------------------------------+
+|version|          timestamp|operation|                                         operationParameters|                                            operationMetrics|
++-------+-------------------+---------+------------------------------------------------------------+------------------------------------------------------------+
+|      6|2026-11-26 08:38:02|    MERGE|{predicate -> ["((city#7161 = city#181) AND (window_start...|{numTargetRowsCopied -> 12, numTargetRowsDeleted -> 0, nu...|
+|      5|2026-11-26 08:36:58|    MERGE|{predicate -> ["((city#6021 = city#181) AND (window_start...|{numTargetRowsCopied -> 10, numTargetRowsDeleted -> 0, nu...|
+|      4|2026-11-26 08:35:51|    MERGE|{predicate -> ["((city#4857 = city#181) AND (window_start...|{numTargetRowsCopied -> 8, numTargetRowsDeleted -> 0, num...|
+|      3|2026-11-26 08:35:18|    MERGE|{predicate -> ["((city#3741 = city#181) AND (window_start...|{numTargetRowsCopied -> 7, numTargetRowsDeleted -> 0, num...|
+|      2|2026-11-26 08:34:49|    MERGE|{predicate -> ["((city#2601 = city#181) AND (window_start...|{numTargetRowsCopied -> 4, numTargetRowsDeleted -> 0, num...|
+|      1|2026-11-26 08:34:32|    MERGE|{predicate -> ["((city#1419 = city#181) AND (window_start...|{numTargetRowsCopied -> 4, numTargetRowsDeleted -> 0, num...|
+|      0|2026-11-25 13:50:00|    WRITE|                         {mode -> Append, partitionBy -> []}|{numFiles -> 4, numOutputRows -> 12, numOutputBytes -> 10...|
++-------+-------------------+---------+------------------------------------------------------------+------------------------------------------------------------+
+
+  v6    2026-11-26 08:38:02 MERGE
+  v5    2026-11-26 08:36:58 MERGE
+  v4    2026-11-26 08:35:51 MERGE
+  v3    2026-11-26 08:35:18 MERGE
+  v2    2026-11-26 08:34:49 MERGE
+  v1    2026-11-26 08:34:32 MERGE
+  v0    2026-11-25 13:50:00 WRITE
+
+==========================================================================================
+  Gold : kpi_city_sliding (24 lignes)
+==========================================================================================
++-------------------+-------------------+----------+-----+------+-------------+------+----------+-----------+-----------------------+
+|window_start       |window_end         |city      |trips|faults|cancellations|events|fault_rate|cancel_rate|updated_at             |
++-------------------+-------------------+----------+-----+------+-------------+------+----------+-----------+-----------------------+
+|2026-11-25 13:45:00|2026-11-25 13:55:00|Casablanca|26   |1     |0            |27    |0.0385    |0.0        |2026-11-25 13:48:11.891|
+|2026-11-25 13:45:00|2026-11-25 13:55:00|Marrakech |13   |0     |1            |14    |0.0       |0.0769     |2026-11-25 13:48:11.891|
+|2026-11-25 13:45:00|2026-11-25 13:55:00|Rabat     |12   |0     |1            |12    |0.0       |0.0833     |2026-11-25 13:48:11.891|
+|2026-11-25 13:45:00|2026-11-25 13:55:00|Tanger    |5    |0     |0            |5     |0.0       |0.0        |2026-11-25 13:48:11.891|
+|2026-11-25 13:40:00|2026-11-25 13:50:00|Tanger    |291  |5     |16           |741   |0.0172    |0.055      |2026-11-25 13:48:11.891|
+|2026-11-25 13:40:00|2026-11-25 13:50:00|Casablanca|826  |15    |57           |2051  |0.0182    |0.069      |2026-11-25 13:48:11.891|
+|2026-11-25 13:40:00|2026-11-25 13:50:00|Marrakech |419  |10    |30           |1038  |0.0239    |0.0716     |2026-11-25 13:48:11.891|
+|2026-11-25 13:40:00|2026-11-25 13:50:00|Rabat     |335  |6     |21           |840   |0.0179    |0.0627     |2026-11-25 13:48:11.891|
++-------------------+-------------------+----------+-----+------+-------------+------+----------+-----------+-----------------------+
+only showing top 8 rows
+
+
+==========================================================================================
+  Gold : user_sessions (0 lignes)
+==========================================================================================
++-------------+-----------+-------+----+----------------+-----------+-----------+------------------+
+|session_start|session_end|user_id|city|trips_in_session|ended_trips|revenue_mad|session_duration_s|
++-------------+-----------+-------+----+----------------+-----------+-----------+------------------+
++-------------+-----------+-------+----+----------------+-----------+-----------+------------------+
+
+-> /opt/pedali/results/part5_recovery.log

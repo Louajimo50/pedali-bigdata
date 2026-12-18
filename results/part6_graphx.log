@@ -1,0 +1,100 @@
+Spark context Web UI available at http://jupyter:4040
+Spark context available as 'sc' (master = spark://spark-master:7077, app id = app-20261126082423-0002).
+Spark session available as 'spark'.
+26/11/26 08:24:34 WARN SparkContext: Spark is not running in local mode, therefore the checkpoint directory must not be on the local filesystem. Directory '/tmp/pedali-graphx-checkpoints' appears to be on the local filesystem.
+
+==========================================================================================
+  GraphX - construction du graphe
+==========================================================================================
+[Stage 0:>                                                          (0 + 1) / 1]                                                                                [Stage 2:>                  (0 + 1) / 1][Stage 4:>                  (0 + 1) / 1]                                                                                [Stage 2:>                                                          (0 + 1) / 1][Stage 3:>                                                          (0 + 1) / 1]                                                                                [Stage 8:>                                                          (0 + 3) / 3][Stage 8:===================>                                       (1 + 2) / 3][Stage 8:=======================================>                   (2 + 1) / 3]                                                                                  [temps] gx_build_graph                 2.38 s
+sommets = 400 | aretes = 10895 | trajets = 14921
+
+==========================================================================================
+  Degres (inDegrees / outDegrees / degrees) et degres ponderes par le nombre de trajets
+==========================================================================================
+[Stage 24:============>     (2 + 1) / 3][Stage 25:============>     (2 + 1) / 3][Stage 23:==> (2 + 1) / 3][Stage 25:==> (2 + 1) / 3][Stage 26:==> (2 + 0) / 3]                                                                                  [temps] gx_degrees                     2.42 s
++---------+----------+---------------+---+--------+---------+------+--------+---------+---------+
+|id       |city      |zone_type      |vid|inDegree|outDegree|degree|in_trips|out_trips|net_trips|
++---------+----------+---------------+---+--------+---------+------+--------+---------+---------+
+|S-CAS-007|Casablanca|gare           |6  |68      |63       |131   |92      |96       |-4       |
+|S-CAS-008|Casablanca|gare           |7  |63      |57       |120   |92      |82       |10       |
+|S-CAS-006|Casablanca|gare           |5  |63      |57       |120   |104     |99       |5        |
+|S-CAS-003|Casablanca|gare           |2  |57      |62       |119   |86      |80       |6        |
+|S-CAS-004|Casablanca|gare           |3  |65      |54       |119   |94      |86       |8        |
+|S-CAS-001|Casablanca|gare           |0  |58      |59       |117   |88      |85       |3        |
+|S-CAS-031|Casablanca|centre_affaires|30 |54      |59       |113   |75      |72       |3        |
+|S-CAS-025|Casablanca|centre_affaires|24 |54      |56       |110   |70      |73       |-3       |
++---------+----------+---------------+---+--------+---------+------+--------+---------+---------+
+only showing top 8 rows
+
+[Stage 64:>                                                         (0 + 1) / 1]                                                                                
+==========================================================================================
+  PageRank statique (20 iterations, resetProbability = 0.15)
+==========================================================================================
+  [temps] gx_pagerank                    6.66 s
+[Stage 788:=====>           (1 + 2) / 3][Stage 789:>                (0 + 1) / 1][Stage 788:===================>                                     (1 + 2) / 3][Stage 788:======================================>                  (2 + 1) / 3]                                                                                  [temps] gx_pagerank_weighted           8.04 s
+Top 10 des stations les plus centrales (PageRank) :
+  S-RAB-004  Rabat-Agdal                    Rabat      gare             PR=2.2030  PR pondere=2.4525
+  S-CAS-007  Casa-Port 03                   Casablanca gare             PR=2.0876  PR pondere=2.2409
+  S-CAS-006  Casa-Port 02                   Casablanca gare             PR=1.9250  PR pondere=2.4763
+  S-RAB-002  Rabat-Ville 02                 Rabat      gare             PR=1.9188  PR pondere=2.3569
+  S-CAS-008  Casa-Port 04                   Casablanca gare             PR=1.9168  PR pondere=2.1547
+  S-MAR-001  Gare de Marrakech              Marrakech  gare             PR=1.8933  PR pondere=2.4010
+  S-RAB-001  Rabat-Ville                    Rabat      gare             PR=1.8892  PR pondere=2.3272
+  S-CAS-039  Gauthier 08                    Casablanca centre_affaires  PR=1.8719  PR pondere=1.9811
+  S-CAS-037  Gauthier 06                    Casablanca centre_affaires  PR=1.8466  PR pondere=2.0003
+  S-TNG-008  Centre-ville - Bd Pasteur 05   Tanger     centre_affaires  PR=1.8270  PR pondere=1.7362
+[Stage 1757:>                                                       (0 + 1) / 1]                                                                                
+==========================================================================================
+  Composantes connexes (faibles) et fortement connexes
+==========================================================================================
+  [temps] gx_connected_components        0.64 s
+  [temps] gx_strongly_connected          3.75 s
+[Stage 2591:>                                                       (0 + 1) / 1]                                                                                +---------+--------+----------+
+|component|stations|cities    |
++---------+--------+----------+
+|0        |160     |Casablanca|
+|240      |90      |Rabat     |
+|160      |80      |Marrakech |
+|330      |70      |Tanger    |
++---------+--------+----------+
+
+  composante 0 : 160 stations (Casablanca)
+  composante 240 : 90 stations (Rabat)
+  composante 160 : 80 stations (Marrakech)
+  composante 330 : 70 stations (Tanger)
+  Casablanca : 2 composantes fortement connexes, la plus grande = 159 stations
+  Marrakech : 1 composantes fortement connexes, la plus grande = 80 stations
+  Rabat : 1 composantes fortement connexes, la plus grande = 90 stations
+  Tanger : 1 composantes fortement connexes, la plus grande = 70 stations
+[Stage 3099:>                                                       (0 + 1) / 1]                                                                                
+==========================================================================================
+  ShortestPaths vers la gare principale de chaque ville (nombre de sauts)
+==========================================================================================
+stations de reference : Casablanca=S-CAS-001, Marrakech=S-MAR-001, Rabat=S-RAB-001, Tanger=S-TNG-001
+  [temps] gx_shortest_paths              0.73 s
++----------+---------+---------------------------+------------+---------+
+|city      |landmark |stations_atteignant_la_gare|sauts_moyens|sauts_max|
++----------+---------+---------------------------+------------+---------+
+|Casablanca|S-CAS-001|160                        |1.63        |3        |
+|Marrakech |S-MAR-001|80                         |1.33        |2        |
+|Rabat     |S-RAB-001|90                         |1.43        |2        |
+|Tanger    |S-TNG-001|70                         |1.43        |2        |
++----------+---------+---------------------------+------------+---------+
+
+  Casablanca -> S-CAS-001 : 160 stations, 1.63 sauts en moyenne, max 3
+  Marrakech -> S-MAR-001 : 80 stations, 1.33 sauts en moyenne, max 2
+  Rabat -> S-RAB-001 : 90 stations, 1.43 sauts en moyenne, max 2
+  Tanger -> S-TNG-001 : 70 stations, 1.43 sauts en moyenne, max 2
+[Stage 3285:>                                                       (0 + 1) / 1]                                                                                
+==========================================================================================
+  Temps d'execution GraphX
+==========================================================================================
+[Stage 3286:============================>                           (2 + 2) / 4]                                                                                  gx_build_graph                 2.38 s
+  gx_degrees                     2.42 s
+  gx_pagerank                    6.66 s
+  gx_pagerank_weighted           8.04 s
+  gx_connected_components        0.64 s
+  gx_strongly_connected          3.75 s
+  gx_shortest_paths              0.73 s
+-> /opt/pedali/results/part6_graphx_report.txt

@@ -1,0 +1,18 @@
+== Spark Master : workers actifs ==
+request returned 500 Internal Server Error for API route and version http://%2F%2F.%2Fpipe%2FdockerDesktopLinuxEngine/v1.51/containers/json?filters=%7B%22label%22%3A%7B%22com.docker.compose.config-hash%22%3Atrue%2C%22com.docker.compose.project%3Dpedali%22%3Atrue%2C%22com.docker.compose.service%3Djupyter%22%3Atrue%7D%7D, check if the server supports the requested API version
+
+== mc ls --recursive local/lake/ ==
+request returned 500 Internal Server Error for API route and version http://%2F%2F.%2Fpipe%2FdockerDesktopLinuxEngine/v1.51/containers/json?filters=%7B%22label%22%3A%7B%22com.docker.compose.config-hash%22%3Atrue%2C%22com.docker.compose.project%3Dpedali%22%3Atrue%2C%22com.docker.compose.service%3Dmc%22%3Atrue%7D%7D, check if the server supports the requested API version
+(liste complete : results/proofs/mc_ls_lake.txt)
+request returned 500 Internal Server Error for API route and version http://%2F%2F.%2Fpipe%2FdockerDesktopLinuxEngine/v1.51/containers/json?filters=%7B%22label%22%3A%7B%22com.docker.compose.config-hash%22%3Atrue%2C%22com.docker.compose.project%3Dpedali%22%3Atrue%2C%22com.docker.compose.service%3Dmc%22%3Atrue%7D%7D, check if the server supports the requested API version
+
+== kafka-topics.sh --describe ==
+request returned 500 Internal Server Error for API route and version http://%2F%2F.%2Fpipe%2FdockerDesktopLinuxEngine/v1.51/containers/json?filters=%7B%22label%22%3A%7B%22com.docker.compose.config-hash%22%3Atrue%2C%22com.docker.compose.project%3Dpedali%22%3Atrue%2C%22com.docker.compose.service%3Dkafka%22%3Atrue%7D%7D, check if the server supports the requested API version
+
+== kafka-consumer-groups.sh --describe ==
+error during connect: Get "http://%2F%2F.%2Fpipe%2FdockerDesktopLinuxEngine/v1.51/containers/json?filters=%7B%22label%22%3A%7B%22com.docker.compose.config-hash%22%3Atrue%2C%22com.docker.compose.project%3Dpedali%22%3Atrue%2C%22com.docker.compose.service%3Dkafka%22%3Atrue%7D%7D": EOF
+error during connect: Get "http://%2F%2F.%2Fpipe%2FdockerDesktopLinuxEngine/v1.51/containers/json?filters=%7B%22label%22%3A%7B%22com.docker.compose.config-hash%22%3Atrue%2C%22com.docker.compose.project%3Dpedali%22%3Atrue%2C%22com.docker.compose.service%3Dkafka%22%3Atrue%7D%7D": open //./pipe/dockerDesktopLinuxEngine: The system cannot find the file specified.
+
+== Checkpoint Silver : derniers offsets ==
+
+Fichiers ecrits dans results/proofs/

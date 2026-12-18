@@ -1,0 +1,63 @@
+
+==========================================================================================
+  GraphX - construction du graphe
+==========================================================================================
+  [temps] gx_build_graph                 2.38 s
+sommets = 400 | aretes = 10895 | trajets = 14921
+
+==========================================================================================
+  Degres (inDegrees / outDegrees / degrees) et degres ponderes par le nombre de trajets
+==========================================================================================
+  [temps] gx_degrees                     2.42 s
+
+==========================================================================================
+  PageRank statique (20 iterations, resetProbability = 0.15)
+==========================================================================================
+  [temps] gx_pagerank                    6.66 s
+  [temps] gx_pagerank_weighted           8.04 s
+Top 10 des stations les plus centrales (PageRank) :
+  S-RAB-004  Rabat-Agdal                    Rabat      gare             PR=2.2030  PR pondere=2.4525
+  S-CAS-007  Casa-Port 03                   Casablanca gare             PR=2.0876  PR pondere=2.2409
+  S-CAS-006  Casa-Port 02                   Casablanca gare             PR=1.9250  PR pondere=2.4763
+  S-RAB-002  Rabat-Ville 02                 Rabat      gare             PR=1.9188  PR pondere=2.3569
+  S-CAS-008  Casa-Port 04                   Casablanca gare             PR=1.9168  PR pondere=2.1547
+  S-MAR-001  Gare de Marrakech              Marrakech  gare             PR=1.8933  PR pondere=2.4010
+  S-RAB-001  Rabat-Ville                    Rabat      gare             PR=1.8892  PR pondere=2.3272
+  S-CAS-039  Gauthier 08                    Casablanca centre_affaires  PR=1.8719  PR pondere=1.9811
+  S-CAS-037  Gauthier 06                    Casablanca centre_affaires  PR=1.8466  PR pondere=2.0003
+  S-TNG-008  Centre-ville - Bd Pasteur 05   Tanger     centre_affaires  PR=1.8270  PR pondere=1.7362
+
+==========================================================================================
+  Composantes connexes (faibles) et fortement connexes
+==========================================================================================
+  [temps] gx_connected_components        0.64 s
+  [temps] gx_strongly_connected          3.75 s
+  composante 0 : 160 stations (Casablanca)
+  composante 240 : 90 stations (Rabat)
+  composante 160 : 80 stations (Marrakech)
+  composante 330 : 70 stations (Tanger)
+  Casablanca : 2 composantes fortement connexes, la plus grande = 159 stations
+  Marrakech : 1 composantes fortement connexes, la plus grande = 80 stations
+  Rabat : 1 composantes fortement connexes, la plus grande = 90 stations
+  Tanger : 1 composantes fortement connexes, la plus grande = 70 stations
+
+==========================================================================================
+  ShortestPaths vers la gare principale de chaque ville (nombre de sauts)
+==========================================================================================
+stations de reference : Casablanca=S-CAS-001, Marrakech=S-MAR-001, Rabat=S-RAB-001, Tanger=S-TNG-001
+  [temps] gx_shortest_paths              0.73 s
+  Casablanca -> S-CAS-001 : 160 stations, 1.63 sauts en moyenne, max 3
+  Marrakech -> S-MAR-001 : 80 stations, 1.33 sauts en moyenne, max 2
+  Rabat -> S-RAB-001 : 90 stations, 1.43 sauts en moyenne, max 2
+  Tanger -> S-TNG-001 : 70 stations, 1.43 sauts en moyenne, max 2
+
+==========================================================================================
+  Temps d'execution GraphX
+==========================================================================================
+  gx_build_graph                 2.38 s
+  gx_degrees                     2.42 s
+  gx_pagerank                    6.66 s
+  gx_pagerank_weighted           8.04 s
+  gx_connected_components        0.64 s
+  gx_strongly_connected          3.75 s
+  gx_shortest_paths              0.73 s

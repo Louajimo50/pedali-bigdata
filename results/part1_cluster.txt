@@ -1,0 +1,14 @@
+Version de Spark                             : 3.5.3
+Master                                       : spark://spark-master:7077
+appName                                      : pedali-part1-cluster
+applicationId                                : app-20261125132712-0000
+sc.defaultParallelism (coeurs disponibles)   : 4
+Driver (host)                                : jupyter / jupyter
+Executors enregistres (driver inclus)        : 3
+Hotes (driver + executors)                   : 172.21.0.7:45379, 172.21.0.9:37091, jupyter:42569
+spark.executor.memory                        : 640m
+spark.executor.cores                         : 2
+Spark UI du driver                           : http://jupyter:4040
+Taches par executor : spark-worker-1=6, spark-worker-2=10
+lake: s3a://lake/ref
+Kafka topic trips : 3 partitions [0, 1, 2]

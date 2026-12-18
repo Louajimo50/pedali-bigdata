@@ -1,0 +1,98 @@
+== Spark Master : workers actifs ==
+status: ALIVE | workers: 2 | cores: 4 | memory MB: 2048
+   worker-20261126083214-172.21.0.7-33285 172.21.0.7 ALIVE 2 cores 1024 MB
+   worker-20261126083214-172.21.0.6-36413 172.21.0.6 ALIVE 2 cores 1024 MB
+
+== mc ls --recursive local/lake/ ==
+[2026-11-25 13:52:25 UTC] 7.9KiB STANDARD silver/trips_clean/city=Tanger/date=2026-11-25/part-00002-31a02e7f-40b7-4d8e-bc95-f065b43a848b.c000.snappy.parquet
+[2026-11-26 08:33:30 UTC]  10KiB STANDARD silver/trips_clean/city=Tanger/date=2026-11-25/part-00002-3f1d00e0-1af1-489b-9550-0e06a0bbdb23.c000.snappy.parquet
+[2026-11-25 14:49:09 UTC]  14KiB STANDARD silver/trips_clean/city=Tanger/date=2026-11-25/part-00002-4813cde7-de8d-4a7d-acaf-88fd5c4c9a59.c000.snappy.parquet
+[2026-11-25 14:50:08 UTC]  13KiB STANDARD silver/trips_clean/city=Tanger/date=2026-11-25/part-00002-4b30a4b4-60c8-47ab-9560-9012c27f5cd0.c000.snappy.parquet
+[2026-11-25 13:49:53 UTC]  12KiB STANDARD silver/trips_clean/city=Tanger/date=2026-11-25/part-00002-5810221b-8b34-48c2-bc26-50db23d55eee.c000.snappy.parquet
+[2026-11-26 08:33:47 UTC]  12KiB STANDARD silver/trips_clean/city=Tanger/date=2026-11-25/part-00002-8f2988f1-ca6b-45f9-a601-7c5586c2288a.c000.snappy.parquet
+[2026-11-25 14:50:39 UTC]  13KiB STANDARD silver/trips_clean/city=Tanger/date=2026-11-25/part-00002-aa5b1669-184d-4213-8c11-783781443f5b.c000.snappy.parquet
+[2026-11-25 14:49:33 UTC]  13KiB STANDARD silver/trips_clean/city=Tanger/date=2026-11-25/part-00002-b5c68cc3-3e6d-470e-be20-ec37a211b443.c000.snappy.parquet
+[2026-11-26 08:33:41 UTC]  13KiB STANDARD silver/trips_clean/city=Tanger/date=2026-11-25/part-00002-e33912b4-d360-430f-b9a2-6d8507634859.c000.snappy.parquet
+[2026-11-25 14:49:53 UTC]  12KiB STANDARD silver/trips_clean/city=Tanger/date=2026-11-25/part-00002-f43f2733-f27c-41cb-a36d-710de8a68351.c000.snappy.parquet
+[2026-11-25 13:49:11 UTC]  12KiB STANDARD silver/trips_clean/city=Tanger/date=2026-11-25/part-00002-f59be0cd-d25d-43e1-b75d-9374ad737467.c000.snappy.parquet
+[2026-11-25 13:49:53 UTC]  12KiB STANDARD silver/trips_clean/city=Tanger/date=2026-11-25/part-00003-089b9cd4-379e-458b-a00f-5abf0d23a4a6.c000.snappy.parquet
+[2026-11-25 14:50:39 UTC]  13KiB STANDARD silver/trips_clean/city=Tanger/date=2026-11-25/part-00003-08f51725-59fe-46d1-88fa-265b51748fef.c000.snappy.parquet
+[2026-11-25 14:49:35 UTC]  13KiB STANDARD silver/trips_clean/city=Tanger/date=2026-11-25/part-00003-0a08b647-e5f8-4e97-b8e9-8207fda7e7c8.c000.snappy.parquet
+[2026-11-25 14:50:08 UTC]  13KiB STANDARD silver/trips_clean/city=Tanger/date=2026-11-25/part-00003-30c99f32-6f08-4b0c-b428-45ddb01913ae.c000.snappy.parquet
+[2026-11-25 14:49:54 UTC]  12KiB STANDARD silver/trips_clean/city=Tanger/date=2026-11-25/part-00003-32ddacd7-39ac-420d-b7be-5f997f923ebb.c000.snappy.parquet
+[2026-11-25 14:49:10 UTC]  13KiB STANDARD silver/trips_clean/city=Tanger/date=2026-11-25/part-00003-6e328354-ed20-4aee-87bf-646f83adb544.c000.snappy.parquet
+[2026-11-26 08:33:47 UTC]  13KiB STANDARD silver/trips_clean/city=Tanger/date=2026-11-25/part-00003-9e455bff-fd93-427a-bb7c-7d8c901c3eac.c000.snappy.parquet
+[2026-11-25 14:48:11 UTC] 7.2KiB STANDARD silver/trips_clean/city=Tanger/date=2026-11-25/part-00003-ac7cfb1c-e664-40e9-8c2e-5823edd96f3e.c000.snappy.parquet
+[2026-11-25 13:52:24 UTC] 7.2KiB STANDARD silver/trips_clean/city=Tanger/date=2026-11-25/part-00003-b3c0b774-e2b9-4d64-99b4-d3457b9d327b.c000.snappy.parquet
+[2026-11-26 08:33:41 UTC]  13KiB STANDARD silver/trips_clean/city=Tanger/date=2026-11-25/part-00003-f6ce76fe-9d4e-4360-a70a-3559fcd2431f.c000.snappy.parquet
+[2026-11-25 13:49:13 UTC]  14KiB STANDARD silver/trips_clean/city=Tanger/date=2026-11-25/part-00003-f708306e-8809-46f9-9f3f-3c1700228ef3.c000.snappy.parquet
+[2026-11-26 08:33:31 UTC]  10KiB STANDARD silver/trips_clean/city=Tanger/date=2026-11-25/part-00003-f8c8fa72-da82-41e2-ad67-c22f8e481b4a.c000.snappy.parquet
+[2026-11-26 08:34:18 UTC] 5.9KiB STANDARD silver/trips_clean/city=Tanger/date=2026-11-26/part-00000-e1202b03-e2a6-42dc-bf69-3cb44fcd0c14.c000.snappy.parquet
+[2026-11-26 08:33:47 UTC] 5.9KiB STANDARD silver/trips_clean/city=Tanger/date=2026-11-26/part-00000-e4f90b82-c6a4-4cc0-9b21-32c3a6f2befe.c000.snappy.parquet
+[2026-11-26 08:34:18 UTC] 5.9KiB STANDARD silver/trips_clean/city=Tanger/date=2026-11-26/part-00001-9b9fa0ca-80db-4a78-9317-5a2cc9fc7e46.c000.snappy.parquet
+[2026-11-26 08:33:47 UTC] 5.2KiB STANDARD silver/trips_clean/city=Tanger/date=2026-11-26/part-00001-d1b2eeb3-06bf-4963-a6fb-2420bbb9478e.c000.snappy.parquet
+[2026-11-26 08:34:18 UTC] 5.8KiB STANDARD silver/trips_clean/city=Tanger/date=2026-11-26/part-00002-3e3f1f60-eb38-4354-8d31-e26640c5cf9e.c000.snappy.parquet
+[2026-11-26 08:33:47 UTC] 5.6KiB STANDARD silver/trips_clean/city=Tanger/date=2026-11-26/part-00002-bcc683d7-417b-4016-9d11-d6a0a65d9181.c000.snappy.parquet
+[2026-11-26 08:33:47 UTC] 5.4KiB STANDARD silver/trips_clean/city=Tanger/date=2026-11-26/part-00003-da24c67a-2523-48f0-b354-b48f348d5e78.c000.snappy.parquet
+[2026-11-26 08:34:18 UTC] 5.7KiB STANDARD silver/trips_clean/city=Tanger/date=2026-11-26/part-00003-dd688c1b-9d0b-4452-9927-c527ebff356f.c000.snappy.parquet
+[2026-11-25 13:37:38 UTC]     0B STANDARD silver/trips_history/_SUCCESS
+[2026-11-25 13:37:28 UTC] 288KiB STANDARD silver/trips_history/city=Casablanca/part-00000-1f7028d4-97a6-4263-a1f7-1be236bc38aa.c000.snappy.parquet
+[2026-11-25 13:37:33 UTC] 291KiB STANDARD silver/trips_history/city=Casablanca/part-00001-1f7028d4-97a6-4263-a1f7-1be236bc38aa.c000.snappy.parquet
+[2026-11-25 13:37:29 UTC] 137KiB STANDARD silver/trips_history/city=Marrakech/part-00000-1f7028d4-97a6-4263-a1f7-1be236bc38aa.c000.snappy.parquet
+[2026-11-25 13:37:34 UTC] 139KiB STANDARD silver/trips_history/city=Marrakech/part-00001-1f7028d4-97a6-4263-a1f7-1be236bc38aa.c000.snappy.parquet
+[2026-11-25 13:37:30 UTC] 133KiB STANDARD silver/trips_history/city=Rabat/part-00000-1f7028d4-97a6-4263-a1f7-1be236bc38aa.c000.snappy.parquet
+[2026-11-25 13:37:35 UTC] 135KiB STANDARD silver/trips_history/city=Rabat/part-00001-1f7028d4-97a6-4263-a1f7-1be236bc38aa.c000.snappy.parquet
+[2026-11-25 13:37:31 UTC]  99KiB STANDARD silver/trips_history/city=Tanger/part-00000-1f7028d4-97a6-4263-a1f7-1be236bc38aa.c000.snappy.parquet
+[2026-11-25 13:37:36 UTC]  99KiB STANDARD silver/trips_history/city=Tanger/part-00001-1f7028d4-97a6-4263-a1f7-1be236bc38aa.c000.snappy.parquet
+(liste complete : results/proofs/mc_ls_lake.txt)
+15MiB	1 object	lake/bronze/history
+1.9MiB	32 objects	lake/bronze/trips_raw
+17MiB	33 objects	lake/bronze
+6.2KiB	19 objects	lake/checkpoints/bronze_trips_raw
+136KiB	23 objects	lake/checkpoints/gold_kpi_city_10min
+143KiB	19 objects	lake/checkpoints/gold_kpi_city_sliding
+172KiB	15 objects	lake/checkpoints/gold_user_sessions
+1.1MiB	76 objects	lake/checkpoints/silver_trips_clean
+1.5MiB	152 objects	lake/checkpoints
+445KiB	107 objects	lake/gold/graph_analysis
+253KiB	13 objects	lake/gold/graph_input
+14KiB	5 objects	lake/gold/kpi_city_10min
+18KiB	5 objects	lake/gold/kpi_city_sliding
+2.4KiB	2 objects	lake/gold/user_sessions
+732KiB	132 objects	lake/gold
+70KiB	1 object	lake/ref/stations
+70KiB	1 object	lake/ref
+3.2MiB	237 objects	lake/silver/trips_clean
+1.3MiB	9 objects	lake/silver/trips_history
+4.5MiB	246 objects	lake/silver
+24MiB	564 objects	lake
+
+== kafka-topics.sh --describe ==
+Topic: trips	TopicId: JcNrCrkxTrOdNGP5ArrJqg	PartitionCount: 3	ReplicationFactor: 1	Configs: 
+	Topic: trips	Partition: 0	Leader: 1	Replicas: 1	Isr: 1	Elr: 	LastKnownElr: 
+	Topic: trips	Partition: 1	Leader: 1	Replicas: 1	Isr: 1	Elr: 	LastKnownElr: 
+	Topic: trips	Partition: 2	Leader: 1	Replicas: 1	Isr: 1	Elr: 	LastKnownElr: 
+
+== kafka-consumer-groups.sh --describe ==
+pedali-silver_trips_clean
+pedali-gold_kpi_city_10min
+pedali-gold_user_sessions
+
+GROUP                     TOPIC           PARTITION  CURRENT-OFFSET  LOG-END-OFFSET  LAG             CONSUMER-ID     HOST            CLIENT-ID
+pedali-silver_trips_clean trips           2          16602           16660           58              -               -               -
+pedali-silver_trips_clean trips           1          16679           16733           54              -               -               -
+pedali-silver_trips_clean trips           0          16790           16846           56              -               -               -
+GROUP                      TOPIC           PARTITION  CURRENT-OFFSET  LOG-END-OFFSET  LAG             CONSUMER-ID     HOST            CLIENT-ID
+pedali-gold_kpi_city_10min trips           2          4991            16671           11680           -               -               -
+pedali-gold_kpi_city_10min trips           1          5040            16743           11703           -               -               -
+pedali-gold_kpi_city_10min trips           0          4965            16858           11893           -               -               -
+GROUP                     TOPIC           PARTITION  CURRENT-OFFSET  LOG-END-OFFSET  LAG             CONSUMER-ID     HOST            CLIENT-ID
+pedali-gold_user_sessions trips           2          1673            16680           15007           -               -               -
+pedali-gold_user_sessions trips           1          1681            16760           15079           -               -               -
+pedali-gold_user_sessions trips           0          1645            16865           15220           -               -               -
+== Checkpoint Silver : derniers offsets ==
+offsets/13 :
+v1
+{"batchWatermarkMs":1795681459000,"batchTimestampMs":1795682080046,"conf":{"spark.sql.streaming.stateStore.providerClass":"org.apache.spark.sql.execution.streaming.state.HDFSBackedStateStoreProvider","spark.sql.streaming.join.stateFormatVersion":"2","spark.sql.streaming.stateStore.compression.codec":"lz4","spark.sql.streaming.stateStore.rocksdb.formatVersion":"5","spark.sql.streaming.statefulOperator.useStrictDistribution":"true","spark.sql.streaming.flatMapGroupsWithState.stateFormatVersion":"2","spark.sql.streaming.multipleWatermarkPolicy":"min","spark.sql.streaming.aggregation.stateFormatVersion":"2","spark.sql.shuffle.partitions":"4"}}
+{"trips":{"2":16602,"1":16679,"0":16790}}
+Fichiers ecrits dans results/proofs/

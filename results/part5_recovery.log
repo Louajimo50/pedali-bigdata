@@ -1,0 +1,36 @@
+===== verification 2026-11-26 08:39:38 =====
+batches dans offsets/ : 22 | dans commits/ : 22 | dernier batch commite : 21
+--- offsets/20 ---
+v1
+{"batchWatermarkMs":1795681619000,"batchTimestampMs":1795682264980,"conf":{"spark.sql.streaming.stateStore.providerClass":"org.apache.spark.sql.execution.streaming.state.HDFSBackedStateStoreProvider","spark.sql.streaming.join.stateFormatVersion":"2","spark.sql.streaming.stateStore.compression.codec":"lz4","spark.sql.streaming.stateStore.rocksdb.formatVersion":"5","spark.sql.streaming.statefulOperator.useStrictDistribution":"true","spark.sql.streaming.flatMapGroupsWithState.stateFormatVersion":"2","spark.sql.streaming.multipleWatermarkPolicy":"min","spark.sql.streaming.aggregation.stateFormatVersion":"2","spark.sql.shuffle.partitions":"4"}}
+{"trips":{"2":17703,"1":17757,"0":17926}}
+--- offsets/21 ---
+v1
+{"batchWatermarkMs":1795681664000,"batchTimestampMs":1795682280057,"conf":{"spark.sql.streaming.stateStore.providerClass":"org.apache.spark.sql.execution.streaming.state.HDFSBackedStateStoreProvider","spark.sql.streaming.join.stateFormatVersion":"2","spark.sql.streaming.stateStore.compression.codec":"lz4","spark.sql.streaming.stateStore.rocksdb.formatVersion":"5","spark.sql.streaming.statefulOperator.useStrictDistribution":"true","spark.sql.streaming.flatMapGroupsWithState.stateFormatVersion":"2","spark.sql.streaming.multipleWatermarkPolicy":"min","spark.sql.streaming.aggregation.stateFormatVersion":"2","spark.sql.shuffle.partitions":"4"}}
+{"trips":{"2":17795,"1":17857,"0":18043}}
+offsets de fin traites (par partition) : {'trips': {'2': 17795, '1': 17857, '0': 18043}}
+messages Kafka dans la plage traitee        : 53695
+  dont cles distinctes (trip_id, status)    : 52663  (doublons producteur : 1032)
+lignes dans Silver                          : 52514
+  cles distinctes dans Silver               : 52514
+  DOUBLONS dans Silver                      : 0
+cles Kafka absentes de Silver               : 149
+  dont arrivees avec > 10 min de retard     : 149  (ecartees par le watermark)
+  PERTES inexpliquees                       : 0
+cles dans Silver absentes de Kafka          : 0
+RESULTAT : OK - aucune perte, aucun doublon
+exemples d'evenements ecartes par le watermark :
+   T-61405737 RESERVED        event_time=2026-11-25 13:38:12 retard=15 min 14 s
+   T-61795511 UNLOCKED        event_time=2026-11-25 14:37:23 retard=15 min 14 s
+   T-61794915 ENDED           event_time=2026-11-25 14:36:26 retard=15 min 8 s
+   T-61405236 UNLOCKED        event_time=2026-11-25 13:37:09 retard=15 min 3 s
+   T-61404921 RESERVED        event_time=2026-11-25 13:36:09 retard=15 min 0 s
+lignes Gold kpi_city_10min : 25
+  v6    2026-11-26 08:38:02 MERGE
+  v5    2026-11-26 08:36:58 MERGE
+  v4    2026-11-26 08:35:51 MERGE
+  v3    2026-11-26 08:35:18 MERGE
+  v2    2026-11-26 08:34:49 MERGE
+  v1    2026-11-26 08:34:32 MERGE
+  v0    2026-11-25 13:50:00 WRITE
+

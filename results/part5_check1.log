@@ -1,0 +1,80 @@
+
+==========================================================================================
+  Checkpoint s3a://lake/checkpoints/silver_trips_clean
+==========================================================================================
+batches dans offsets/ : 3 | dans commits/ : 2 | dernier batch commite : 1
+--- offsets/0 ---
+v1
+{"batchWatermarkMs":0,"batchTimestampMs":1795614490177,"conf":{"spark.sql.streaming.stateStore.providerClass":"org.apache.spark.sql.execution.streaming.state.HDFSBackedStateStoreProvider","spark.sql.streaming.join.stateFormatVersion":"2","spark.sql.streaming.stateStore.compression.codec":"lz4","spark.sql.streaming.stateStore.rocksdb.formatVersion":"5","spark.sql.streaming.statefulOperator.useStrictDistribution":"true","spark.sql.streaming.flatMapGroupsWithState.stateFormatVersion":"2","spark.sql.streaming.multipleWatermarkPolicy":"min","spark.sql.streaming.aggregation.stateFormatVersion":"2","spark.sql.shuffle.partitions":"4"}}
+{"trips":{"2":1665,"1":1685,"0":1649}}
+--- offsets/1 ---
+v1
+{"batchWatermarkMs":1795613709000,"batchTimestampMs":1795614560807,"conf":{"spark.sql.streaming.stateStore.providerClass":"org.apache.spark.sql.execution.streaming.state.HDFSBackedStateStoreProvider","spark.sql.streaming.join.stateFormatVersion":"2","spark.sql.streaming.stateStore.compression.codec":"lz4","spark.sql.streaming.stateStore.rocksdb.formatVersion":"5","spark.sql.streaming.statefulOperator.useStrictDistribution":"true","spark.sql.streaming.flatMapGroupsWithState.stateFormatVersion":"2","spark.sql.streaming.multipleWatermarkPolicy":"min","spark.sql.streaming.aggregation.stateFormatVersion":"2","spark.sql.shuffle.partitions":"4"}}
+{"trips":{"2":3333,"1":3370,"0":3295}}
+offsets de fin traites (par partition) : {'trips': {'2': 3333, '1': 3370, '0': 3295}}
+
+==========================================================================================
+  Comptages Kafka vs Silver
+==========================================================================================
+messages Kafka dans la plage traitee        : 9998
+  dont cles distinctes (trip_id, status)    : 9797  (doublons producteur : 201)
+lignes dans Silver                          : 9797
+  cles distinctes dans Silver               : 9797
+  DOUBLONS dans Silver                      : 0
+cles Kafka absentes de Silver               : 0
+  dont arrivees avec > 10 min de retard     : 0  (ecartees par le watermark)
+  PERTES inexpliquees                       : 0
+cles dans Silver absentes de Kafka          : 0
+RESULTAT : OK - aucune perte, aucun doublon
+
+==========================================================================================
+  Silver : repartition par ville / date / statut
+==========================================================================================
++----------+----------+-----+
+|city      |date      |count|
++----------+----------+-----+
+|Casablanca|2026-11-25|4419 |
+|Marrakech |2026-11-25|2146 |
+|Rabat     |2026-11-25|1812 |
+|Tanger    |2026-11-25|1420 |
++----------+----------+-----+
+
+
+==========================================================================================
+  Gold : lake/gold/kpi_city_10min (Delta)
+==========================================================================================
+26/11/25 14:02:49 WARN SparkStringUtils: Truncated the string representation of a plan since it was too large. This behavior can be adjusted by setting 'spark.sql.debug.maxToStringFields'.
++-------------------+-------------------+----------+-----------+-----------+--------------+---------------+----------------------+
+|window_start       |window_end         |city      |ended_trips|revenue_mad|avg_duration_s|avg_distance_km|updated_at            |
++-------------------+-------------------+----------+-----------+-----------+--------------+---------------+----------------------+
+|2026-11-25 13:40:00|2026-11-25 13:50:00|Casablanca|430        |5780.8     |783.3         |2.84           |2026-11-25 13:48:10.22|
+|2026-11-25 13:40:00|2026-11-25 13:50:00|Marrakech |235        |2919.05    |776.1         |2.75           |2026-11-25 13:48:10.22|
+|2026-11-25 13:40:00|2026-11-25 13:50:00|Rabat     |186        |2509.65    |745.5         |2.73           |2026-11-25 13:48:10.22|
+|2026-11-25 13:40:00|2026-11-25 13:50:00|Tanger    |183        |2133.35    |637.2         |2.11           |2026-11-25 13:48:10.22|
+|2026-11-25 13:30:00|2026-11-25 13:40:00|Casablanca|14         |156.3      |704.9         |2.11           |2026-11-25 13:48:10.22|
+|2026-11-25 13:30:00|2026-11-25 13:40:00|Marrakech |10         |93.0       |821.4         |2.53           |2026-11-25 13:48:10.22|
+|2026-11-25 13:30:00|2026-11-25 13:40:00|Rabat     |10         |155.15     |1023.6        |4.25           |2026-11-25 13:48:10.22|
+|2026-11-25 13:30:00|2026-11-25 13:40:00|Tanger    |8          |108.6      |545.3         |2.03           |2026-11-25 13:48:10.22|
+|2026-11-25 13:20:00|2026-11-25 13:30:00|Casablanca|5          |62.4       |629.8         |2.52           |2026-11-25 13:48:10.22|
+|2026-11-25 13:20:00|2026-11-25 13:30:00|Marrakech |2          |33.1       |643.0         |2.35           |2026-11-25 13:48:10.22|
+|2026-11-25 13:20:00|2026-11-25 13:30:00|Rabat     |1          |19.5       |876.0         |3.6            |2026-11-25 13:48:10.22|
+|2026-11-25 13:20:00|2026-11-25 13:30:00|Tanger    |2          |14.25      |721.0         |1.9            |2026-11-25 13:48:10.22|
++-------------------+-------------------+----------+-----------+-----------+--------------+---------------+----------------------+
+
+lignes Gold kpi_city_10min : 12
+
+==========================================================================================
+  DESCRIBE HISTORY
+==========================================================================================
++-------+-------------------+---------+-----------------------------------+------------------------------------------------------------+
+|version|          timestamp|operation|                operationParameters|                                            operationMetrics|
++-------+-------------------+---------+-----------------------------------+------------------------------------------------------------+
+|      0|2026-11-25 13:50:00|    WRITE|{mode -> Append, partitionBy -> []}|{numFiles -> 4, numOutputRows -> 12, numOutputBytes -> 10...|
++-------+-------------------+---------+-----------------------------------+------------------------------------------------------------+
+
+  v0    2026-11-25 13:50:00 WRITE
+
+==========================================================================================
+  Gold : kpi_city_sliding (24 lignes)
+==========================================================================================
+request returned 500 Internal Server Error for API route and version http://%2F%2F.%2Fpipe%2FdockerDesktopLinuxEngine/v1.51/exec/8e74be49261667c7dc0da2e662050800e522369beed1cf50adde207e05252c6a/json, check if the server supports the requested API version

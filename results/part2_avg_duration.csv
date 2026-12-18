@@ -1,0 +1,13 @@
+city,vehicle_type,avg_duration_s
+Casablanca,BIKE,1692.3
+Casablanca,EBIKE,1209.1
+Casablanca,SCOOTER,1262.2
+Marrakech,BIKE,1242.8
+Marrakech,EBIKE,878.2
+Marrakech,SCOOTER,983.7
+Rabat,BIKE,1268.1
+Rabat,EBIKE,938.1
+Rabat,SCOOTER,955.7
+Tanger,BIKE,1318.4
+Tanger,EBIKE,875.5
+Tanger,SCOOTER,1032.3

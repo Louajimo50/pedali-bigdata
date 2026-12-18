@@ -1,0 +1,1148 @@
+root
+ |-- key: binary (nullable = true)
+ |-- value: binary (nullable = true)
+ |-- topic: string (nullable = true)
+ |-- partition: integer (nullable = true)
+ |-- offset: long (nullable = true)
+ |-- timestamp: timestamp (nullable = true)
+ |-- timestampType: integer (nullable = true)
+
+root
+ |-- trip_id: string (nullable = true)
+ |-- user_id: string (nullable = true)
+ |-- vehicle_id: string (nullable = true)
+ |-- vehicle_type: string (nullable = true)
+ |-- start_station: string (nullable = true)
+ |-- end_station: string (nullable = true)
+ |-- city: string (nullable = true)
+ |-- status: string (nullable = true)
+ |-- duration_s: integer (nullable = true)
+ |-- distance_km: double (nullable = true)
+ |-- battery_pct: integer (nullable = true)
+ |-- price_mad: double (nullable = true)
+ |-- event_time: timestamp (nullable = true)
+ |-- partition: integer (nullable = true)
+ |-- offset: long (nullable = true)
+ |-- kafka_ts: timestamp (nullable = true)
+
+26/11/25 13:41:03 WARN ResolveWriteToStream: Temporary checkpoint location created which is deleted normally when the query didn't fail: /tmp/temporary-b8b7c35c-bf36-4dff-8d97-148186ad31f2. If it's required to delete it under any circumstances, please set spark.sql.streaming.forceDeleteTempCheckpointLocation to true. Important to know deleting temp checkpoint folder is best effort.
+26/11/25 13:41:03 WARN ResolveWriteToStream: spark.sql.adaptive.enabled is not supported in streaming DataFrames/Datasets and will be disabled.
+26/11/25 13:41:21 WARN ResolveWriteToStream: spark.sql.adaptive.enabled is not supported in streaming DataFrames/Datasets and will be disabled.
+26/11/25 13:41:39 WARN ResolveWriteToStream: Temporary checkpoint location created which is deleted normally when the query didn't fail: /tmp/temporary-03be2750-597a-4013-811f-e55f14c01584. If it's required to delete it under any circumstances, please set spark.sql.streaming.forceDeleteTempCheckpointLocation to true. Important to know deleting temp checkpoint folder is best effort.
+26/11/25 13:41:39 WARN ResolveWriteToStream: spark.sql.adaptive.enabled is not supported in streaming DataFrames/Datasets and will be disabled.
+26/11/25 13:41:47 WARN ResolveWriteToStream: Temporary checkpoint location created which is deleted normally when the query didn't fail: /tmp/temporary-5bcae2b7-25a8-476b-b4f5-50f8b8a76aac. If it's required to delete it under any circumstances, please set spark.sql.streaming.forceDeleteTempCheckpointLocation to true. Important to know deleting temp checkpoint folder is best effort.
+26/11/25 13:41:47 WARN ResolveWriteToStream: spark.sql.adaptive.enabled is not supported in streaming DataFrames/Datasets and will be disabled.
+26/11/25 13:41:51 WARN ResolveWriteToStream: Temporary checkpoint location created which is deleted normally when the query didn't fail: /tmp/temporary-c8fffe94-7d4a-4676-9043-d08a91c97209. If it's required to delete it under any circumstances, please set spark.sql.streaming.forceDeleteTempCheckpointLocation to true. Important to know deleting temp checkpoint folder is best effort.
+26/11/25 13:41:51 WARN ResolveWriteToStream: spark.sql.adaptive.enabled is not supported in streaming DataFrames/Datasets and will be disabled.
+-------------------------------------------
+Batch: 0
+-------------------------------------------
++----------+----------+---------+------------+-------------+-----------+---------+-------------------+---------+------+
+|trip_id   |city      |status   |vehicle_type|start_station|end_station|price_mad|event_time         |partition|offset|
++----------+----------+---------+------------+-------------+-----------+---------+-------------------+---------+------+
+|T-61400896|Casablanca|UNLOCKED |EBIKE       |S-CAS-067    |NULL       |NULL     |2026-11-25 13:41:15|0        |299   |
+|T-61400901|Casablanca|CANCELLED|BIKE        |S-CAS-009    |NULL       |NULL     |2026-11-25 13:41:16|0        |300   |
+|T-61400968|Rabat     |RESERVED |SCOOTER     |S-RAB-063    |NULL       |NULL     |2026-11-25 13:41:16|0        |301   |
+|T-61400947|Tanger    |UNLOCKED |BIKE        |S-TNG-060    |NULL       |NULL     |2026-11-25 13:41:16|0        |302   |
+|T-61400580|Tanger    |ENDED    |SCOOTER     |S-TNG-007    |S-TNG-046  |15.0     |2026-11-25 13:41:16|0        |303   |
+|T-61400970|Rabat     |RESERVED |EBIKE       |S-RAB-069    |NULL       |NULL     |2026-11-25 13:41:16|0        |304   |
+|T-61400872|Casablanca|UNLOCKED |EBIKE       |S-CAS-002    |NULL       |NULL     |2026-11-25 13:41:16|0        |305   |
+|T-61400950|Rabat     |UNLOCKED |EBIKE       |S-RAB-073    |NULL       |NULL     |2026-11-25 13:41:16|0        |306   |
++----------+----------+---------+------------+-------------+-----------+---------+-------------------+---------+------+
+only showing top 8 rows
+
+26/11/25 13:42:29 WARN ProcessingTimeExecutor: Current batch is falling behind. The trigger interval is 10000 milliseconds, but spent 81866 milliseconds
+[progress] raw_console          batch=0    lignes=30     entree=    0.0/s traite=    0.4/s duree=81756 ms watermark=- ignorees_watermark=0
+[batch 0] T-61401054 retard=855s (pas encore de watermark)
+-------------------------------------------
+Batch: 1
+-------------------------------------------
++----------+----------+--------+------------+-------------+-----------+---------+-------------------+---------+------+
+|trip_id   |city      |status  |vehicle_type|start_station|end_station|price_mad|event_time         |partition|offset|
++----------+----------+--------+------------+-------------+-----------+---------+-------------------+---------+------+
+|T-61400952|Casablanca|UNLOCKED|EBIKE       |S-CAS-019    |NULL       |NULL     |2026-11-25 13:36:19|0        |314   |
+|T-61400982|Casablanca|RESERVED|BIKE        |S-CAS-067    |NULL       |NULL     |2026-11-25 13:41:18|0        |315   |
+|T-61400931|Marrakech |UNLOCKED|EBIKE       |S-MAR-035    |NULL       |NULL     |2026-11-25 13:41:18|0        |316   |
+|T-61400602|Marrakech |ENDED   |SCOOTER     |S-MAR-003    |S-MAR-041  |13.2     |2026-11-25 13:41:18|0        |317   |
+|T-61400985|Rabat     |RESERVED|BIKE        |S-RAB-036    |NULL       |NULL     |2026-11-25 13:41:18|0        |318   |
+|T-61400986|Rabat     |RESERVED|SCOOTER     |S-RAB-051    |NULL       |NULL     |2026-11-25 13:41:18|0        |319   |
+|T-61400808|Marrakech |ENDED   |BIKE        |S-MAR-069    |S-MAR-071  |5.0      |2026-11-25 13:41:19|0        |320   |
+|T-61400815|Casablanca|ENDED   |EBIKE       |S-CAS-033    |S-CAS-039  |10.0     |2026-11-25 13:41:19|0        |321   |
++----------+----------+--------+------------+-------------+-----------+---------+-------------------+---------+------+
+only showing top 8 rows
+
+26/11/25 13:42:37 WARN ProcessingTimeExecutor: Current batch is falling behind. The trigger interval is 20000 milliseconds, but spent 67941 milliseconds
+-------------------------------------------
+Batch: 0
+-------------------------------------------
++-------------------+-------------------+----------+-----+
+|window_start       |window_end         |city      |count|
++-------------------+-------------------+----------+-----+
+|2026-11-25 13:35:00|2026-11-25 13:40:00|Marrakech |2    |
+|2026-11-25 13:40:00|2026-11-25 13:45:00|Rabat     |6    |
+|2026-11-25 13:40:00|2026-11-25 13:45:00|Casablanca|9    |
+|2026-11-25 13:40:00|2026-11-25 13:45:00|Tanger    |6    |
+|2026-11-25 13:30:00|2026-11-25 13:35:00|Marrakech |1    |
+|2026-11-25 13:40:00|2026-11-25 13:45:00|Marrakech |2    |
++-------------------+-------------------+----------+-----+
+
+26/11/25 13:42:40 WARN ProcessingTimeExecutor: Current batch is falling behind. The trigger interval is 10000 milliseconds, but spent 51421 milliseconds
+[progress] raw_console          batch=1    lignes=1192   entree=   14.6/s traite=  142.1/s duree=8388 ms watermark=- ignorees_watermark=0
+[progress] bronze               batch=0    lignes=1390   entree=    0.0/s traite=   20.5/s duree=67936 ms watermark=- ignorees_watermark=0
+[progress] windowed_watermark   batch=0    lignes=26     entree=    0.0/s traite=    0.5/s duree=51394 ms watermark=1970-01-01T00:00:00.000Z ignorees_watermark=0
+-------------------------------------------
+Batch: 2
+-------------------------------------------
++----------+----------+--------+------------+-------------+-----------+---------+-------------------+---------+------+
+|trip_id   |city      |status  |vehicle_type|start_station|end_station|price_mad|event_time         |partition|offset|
++----------+----------+--------+------------+-------------+-----------+---------+-------------------+---------+------+
+|T-61401461|Marrakech |RESERVED|SCOOTER     |S-MAR-006    |NULL       |NULL     |2026-11-25 13:42:29|0        |708   |
+|T-61401344|Rabat     |UNLOCKED|BIKE        |S-RAB-025    |NULL       |NULL     |2026-11-25 13:42:29|0        |709   |
+|T-61401440|Tanger    |UNLOCKED|EBIKE       |S-TNG-006    |NULL       |NULL     |2026-11-25 13:42:29|0        |710   |
+|T-61401393|Marrakech |UNLOCKED|BIKE        |S-MAR-038    |NULL       |NULL     |2026-11-25 13:42:29|0        |711   |
+|T-61401369|Marrakech |UNLOCKED|BIKE        |S-MAR-030    |NULL       |NULL     |2026-11-25 13:42:30|0        |712   |
+|T-61401468|Casablanca|RESERVED|EBIKE       |S-CAS-047    |NULL       |NULL     |2026-11-25 13:42:30|0        |713   |
+|T-61401244|Casablanca|ENDED   |EBIKE       |S-CAS-002    |S-CAS-004  |10.5     |2026-11-25 13:42:30|0        |714   |
+|T-61401469|Tanger    |RESERVED|SCOOTER     |S-TNG-019    |NULL       |NULL     |2026-11-25 13:42:30|0        |715   |
++----------+----------+--------+------------+-------------+-----------+---------+-------------------+---------+------+
+only showing top 8 rows
+
+26/11/25 13:42:44 WARN ProcessingTimeExecutor: Current batch is falling behind. The trigger interval is 10000 milliseconds, but spent 51510 milliseconds
+-------------------------------------------
+Batch: 0
+-------------------------------------------
++----------+--------------+-----+
+|city      |status        |count|
++----------+--------------+-----+
+|Casablanca|CANCELLED     |24   |
+|Casablanca|ENDED         |52   |
+|Casablanca|FAULT_REPORTED|5    |
+|Casablanca|RESERVED      |307  |
+|Casablanca|UNLOCKED      |259  |
+|Marrakech |CANCELLED     |10   |
+|Marrakech |ENDED         |26   |
+|Marrakech |FAULT_REPORTED|2    |
+|Marrakech |RESERVED      |142  |
+|Marrakech |UNLOCKED      |114  |
+|Rabat     |CANCELLED     |6    |
+|Rabat     |ENDED         |19   |
+|Rabat     |FAULT_REPORTED|4    |
+|Rabat     |RESERVED      |109  |
+|Rabat     |UNLOCKED      |90   |
+|Tanger    |CANCELLED     |4    |
+|Tanger    |ENDED         |26   |
+|Tanger    |FAULT_REPORTED|3    |
+|Tanger    |RESERVED      |112  |
+|Tanger    |UNLOCKED      |95   |
++----------+--------------+-----+
+
+26/11/25 13:42:46 WARN ProcessingTimeExecutor: Current batch is falling behind. The trigger interval is 10000 milliseconds, but spent 61553 milliseconds
+-------------------------------------------
+Batch: 3
+-------------------------------------------
++----------+----------+--------+------------+-------------+-----------+---------+-------------------+---------+------+
+|trip_id   |city      |status  |vehicle_type|start_station|end_station|price_mad|event_time         |partition|offset|
++----------+----------+--------+------------+-------------+-----------+---------+-------------------+---------+------+
+|T-61401423|Casablanca|UNLOCKED|BIKE        |S-CAS-063    |NULL       |NULL     |2026-11-25 13:42:37|0        |757   |
+|T-61400661|Casablanca|ENDED   |SCOOTER     |S-CAS-064    |S-CAS-133  |24.9     |2026-11-25 13:42:37|0        |758   |
+|T-61401518|Rabat     |RESERVED|EBIKE       |S-RAB-079    |NULL       |NULL     |2026-11-25 13:42:38|0        |759   |
+|T-61401519|Marrakech |RESERVED|BIKE        |S-MAR-023    |NULL       |NULL     |2026-11-25 13:42:38|0        |760   |
+|T-61401521|Tanger    |RESERVED|EBIKE       |S-TNG-018    |NULL       |NULL     |2026-11-25 13:42:38|0        |761   |
+|T-61401506|Marrakech |UNLOCKED|EBIKE       |S-MAR-054    |NULL       |NULL     |2026-11-25 13:42:38|0        |762   |
+|T-61401523|Casablanca|RESERVED|EBIKE       |S-CAS-012    |NULL       |NULL     |2026-11-25 13:42:38|0        |763   |
+|T-61401445|Casablanca|UNLOCKED|SCOOTER     |S-CAS-010    |NULL       |NULL     |2026-11-25 13:42:39|0        |764   |
++----------+----------+--------+------------+-------------+-----------+---------+-------------------+---------+------+
+only showing top 8 rows
+
+[progress] raw_console          batch=2    lignes=161    entree=   19.2/s traite=   25.8/s duree=6238 ms watermark=- ignorees_watermark=0
+[progress] raw_console          batch=3    lignes=110    entree=   17.6/s traite=   41.8/s duree=2630 ms watermark=- ignorees_watermark=0
+[progress] bronze               batch=1    lignes=926    entree=   13.6/s traite=  115.2/s duree=8036 ms watermark=- ignorees_watermark=0
+[progress] city_status          batch=0    lignes=1409   entree=    0.0/s traite=   22.9/s duree=61547 ms watermark=- ignorees_watermark=0
+[progress] late_events_log      batch=0    lignes=42     entree=    0.0/s traite=    0.8/s duree=51502 ms watermark=- ignorees_watermark=0
+-------------------------------------------
+Batch: 1
+-------------------------------------------
++-------------------+-------------------+----------+-----+
+|window_start       |window_end         |city      |count|
++-------------------+-------------------+----------+-----+
+|2026-11-25 13:35:00|2026-11-25 13:40:00|Tanger    |4    |
+|2026-11-25 13:40:00|2026-11-25 13:45:00|Rabat     |153  |
+|2026-11-25 13:25:00|2026-11-25 13:30:00|Casablanca|5    |
+|2026-11-25 13:25:00|2026-11-25 13:30:00|Rabat     |3    |
+|2026-11-25 13:35:00|2026-11-25 13:40:00|Marrakech |9    |
+|2026-11-25 13:35:00|2026-11-25 13:40:00|Casablanca|2    |
+|2026-11-25 13:40:00|2026-11-25 13:45:00|Tanger    |138  |
+|2026-11-25 13:40:00|2026-11-25 13:45:00|Casablanca|378  |
+|2026-11-25 13:30:00|2026-11-25 13:35:00|Tanger    |3    |
+|2026-11-25 13:25:00|2026-11-25 13:30:00|Tanger    |5    |
+|2026-11-25 13:30:00|2026-11-25 13:35:00|Casablanca|7    |
+|2026-11-25 13:30:00|2026-11-25 13:35:00|Rabat     |2    |
+|2026-11-25 13:40:00|2026-11-25 13:45:00|Marrakech |191  |
+|2026-11-25 13:30:00|2026-11-25 13:35:00|Marrakech |5    |
+|2026-11-25 13:35:00|2026-11-25 13:40:00|Rabat     |2    |
+|2026-11-25 13:25:00|2026-11-25 13:30:00|Marrakech |1    |
++-------------------+-------------------+----------+-----+
+
+[batch 1] T-61401301 RESERVED        Rabat      event_time=13:27:06 arrive=13:42:06 retard=15m00s watermark=13:31:54 -> IGNORE (event_time < watermark)
+[batch 1] T-61401367 RESERVED        Casablanca event_time=13:27:21 arrive=13:42:16 retard=14m55s watermark=13:31:54 -> IGNORE (event_time < watermark)
+[batch 1] T-61401499 UNLOCKED        Casablanca event_time=13:27:52 arrive=13:42:44 retard=14m52s watermark=13:31:54 -> IGNORE (event_time < watermark)
+[batch 1] T-61401398 UNLOCKED        Rabat      event_time=13:28:01 arrive=13:42:36 retard=14m35s watermark=13:31:54 -> IGNORE (event_time < watermark)
+[batch 1] T-61400648 ENDED           Rabat      event_time=13:27:42 arrive=13:42:03 retard=14m21s watermark=13:31:54 -> IGNORE (event_time < watermark)
+[batch 1] T-61401239 FAULT_REPORTED  Tanger     event_time=13:28:04 arrive=13:42:10 retard=14m06s watermark=13:31:54 -> IGNORE (event_time < watermark)
+[batch 1] T-61400509 ENDED           Tanger     event_time=13:28:35 arrive=13:42:20 retard=13m45s watermark=13:31:54 -> IGNORE (event_time < watermark)
+[batch 1] T-61400560 ENDED           Casablanca event_time=13:28:17 arrive=13:42:01 retard=13m44s watermark=13:31:54 -> IGNORE (event_time < watermark)
+[batch 1] T-61400584 ENDED           Casablanca event_time=13:28:24 arrive=13:42:07 retard=13m43s watermark=13:31:54 -> IGNORE (event_time < watermark)
+[batch 1] T-61401197 RESERVED        Tanger     event_time=13:28:24 arrive=13:42:06 retard=13m42s watermark=13:31:54 -> IGNORE (event_time < watermark)
+[batch 1] T-61401494 RESERVED        Casablanca event_time=13:29:43 arrive=13:42:34 retard=12m51s watermark=13:31:54 -> IGNORE (event_time < watermark)
+[batch 1] T-61400587 ENDED           Marrakech  event_time=13:29:59 arrive=13:42:19 retard=12m20s watermark=13:31:54 -> IGNORE (event_time < watermark)
+[batch 1] T-61401310 RESERVED        Tanger     event_time=13:29:56 arrive=13:42:07 retard=12m11s watermark=13:31:54 -> IGNORE (event_time < watermark)
+[batch 1] T-61401329 UNLOCKED        Casablanca event_time=13:30:17 arrive=13:42:17 retard=12m00s watermark=13:31:54 -> IGNORE (event_time < watermark)
+[batch 1] T-61401451 UNLOCKED        Marrakech  event_time=13:30:44 arrive=13:42:34 retard=11m50s watermark=13:31:54 -> IGNORE (event_time < watermark)
+[batch 1] T-61401234 FAULT_REPORTED  Casablanca event_time=13:30:35 arrive=13:42:19 retard=11m44s watermark=13:31:54 -> IGNORE (event_time < watermark)
+[batch 1] T-61401305 UNLOCKED        Tanger     event_time=13:30:48 arrive=13:42:20 retard=11m32s watermark=13:31:54 -> IGNORE (event_time < watermark)
+[batch 1] T-61401235 RESERVED        Rabat      event_time=13:31:05 arrive=13:41:56 retard=10m51s watermark=13:31:54 -> IGNORE (event_time < watermark)
+[batch 1] T-61401199 CANCELLED       Casablanca event_time=13:31:22 arrive=13:42:12 retard=10m50s watermark=13:31:54 -> IGNORE (event_time < watermark)
+[batch 1] T-61401317 RESERVED        Marrakech  event_time=13:31:26 arrive=13:42:08 retard=10m42s watermark=13:31:54 -> IGNORE (event_time < watermark)
+[batch 1] T-61401526 UNLOCKED        Casablanca event_time=13:32:34 arrive=13:42:43 retard=10m09s watermark=13:31:54 -> accepte (encore au-dessus du watermark)
+[batch 1] T-61401293 UNLOCKED        Tanger     event_time=13:32:37 arrive=13:42:10 retard=9m33s watermark=13:31:54 -> accepte (encore au-dessus du watermark)
+[batch 1] T-61401352 UNLOCKED        Casablanca event_time=13:32:53 arrive=13:42:22 retard=9m29s watermark=13:31:54 -> accepte (encore au-dessus du watermark)
+[batch 1] T-61401204 ENDED           Casablanca event_time=13:33:00 arrive=13:42:28 retard=9m28s watermark=13:31:54 -> accepte (encore au-dessus du watermark)
+[batch 1] T-61401288 RESERVED        Tanger     event_time=13:32:42 arrive=13:42:04 retard=9m22s watermark=13:31:54 -> accepte (encore au-dessus du watermark)
+[batch 1] T-61401071 ENDED           Rabat      event_time=13:33:35 arrive=13:42:44 retard=9m09s watermark=13:31:54 -> accepte (encore au-dessus du watermark)
+[batch 1] T-61401158 UNLOCKED        Marrakech  event_time=13:33:05 arrive=13:42:01 retard=8m56s watermark=13:31:54 -> accepte (encore au-dessus du watermark)
+[batch 1] T-61401466 UNLOCKED        Casablanca event_time=13:34:08 arrive=13:42:38 retard=8m30s watermark=13:31:54 -> accepte (encore au-dessus du watermark)
+[batch 1] T-61401366 UNLOCKED        Rabat      event_time=13:34:39 arrive=13:42:31 retard=7m52s watermark=13:31:54 -> accepte (encore au-dessus du watermark)
+[batch 1] T-61401452 RESERVED        Marrakech  event_time=13:34:42 arrive=13:42:27 retard=7m45s watermark=13:31:54 -> accepte (encore au-dessus du watermark)
+[batch 1] T-61401479 CANCELLED       Rabat      event_time=13:35:07 arrive=13:42:42 retard=7m35s watermark=13:31:54 -> accepte (encore au-dessus du watermark)
+[batch 1] T-61401173 UNLOCKED        Casablanca event_time=13:34:47 arrive=13:42:04 retard=7m17s watermark=13:31:54 -> accepte (encore au-dessus du watermark)
+[batch 1] T-61400643 ENDED           Marrakech  event_time=13:35:48 arrive=13:42:09 retard=6m21s watermark=13:31:54 -> accepte (encore au-dessus du watermark)
+[batch 1] T-61401327 UNLOCKED        Marrakech  event_time=13:36:00 arrive=13:42:19 retard=6m19s watermark=13:31:54 -> accepte (encore au-dessus du watermark)
+[batch 1] T-61401363 RESERVED        Rabat      event_time=13:36:13 arrive=13:42:15 retard=6m02s watermark=13:31:54 -> accepte (encore au-dessus du watermark)
+[batch 1] T-61401133 ENDED           Marrakech  event_time=13:36:54 arrive=13:42:33 retard=5m39s watermark=13:31:54 -> accepte (encore au-dessus du watermark)
+[batch 1] T-61401354 RESERVED        Tanger     event_time=13:36:43 arrive=13:42:14 retard=5m31s watermark=13:31:54 -> accepte (encore au-dessus du watermark)
+[batch 1] T-61400960 ENDED           Tanger     event_time=13:37:08 arrive=13:42:30 retard=5m22s watermark=13:31:54 -> accepte (encore au-dessus du watermark)
+[batch 1] T-61401133 ENDED           Marrakech  event_time=13:36:54 arrive=13:42:16 retard=5m22s watermark=13:31:54 -> accepte (encore au-dessus du watermark)
+[batch 1] T-61401028 ENDED           Tanger     event_time=13:37:34 arrive=13:41:54 retard=4m20s watermark=13:31:54 -> accepte (encore au-dessus du watermark)
+[batch 1] T-61401124 ENDED           Tanger     event_time=13:38:21 arrive=13:42:18 retard=3m57s watermark=13:31:54 -> accepte (encore au-dessus du watermark)
+[batch 1] T-61401326 UNLOCKED        Rabat      event_time=13:38:28 arrive=13:42:16 retard=3m48s watermark=13:31:54 -> accepte (encore au-dessus du watermark)
+[batch 1] T-61401367 UNLOCKED        Casablanca event_time=13:38:45 arrive=13:42:32 retard=3m47s watermark=13:31:54 -> accepte (encore au-dessus du watermark)
+[batch 1] T-61401461 UNLOCKED        Marrakech  event_time=13:39:19 arrive=13:42:31 retard=3m12s watermark=13:31:54 -> accepte (encore au-dessus du watermark)
+[batch 1] T-61401257 RESERVED        Casablanca event_time=13:38:52 arrive=13:41:59 retard=3m07s watermark=13:31:54 -> accepte (encore au-dessus du watermark)
+[batch 1] T-61401478 UNLOCKED        Marrakech  event_time=13:39:42 arrive=13:42:37 retard=2m55s watermark=13:31:54 -> accepte (encore au-dessus du watermark)
+[batch 1] T-61401329 RESERVED        Casablanca event_time=13:40:00 arrive=13:42:10 retard=2m10s watermark=13:31:54 -> accepte (encore au-dessus du watermark)
+[batch 1] T-61401191 UNLOCKED        Marrakech  event_time=13:39:53 arrive=13:41:57 retard=2m04s watermark=13:31:54 -> accepte (encore au-dessus du watermark)
+[batch 1] T-61401382 RESERVED        Casablanca event_time=13:40:38 arrive=13:42:17 retard=1m39s watermark=13:31:54 -> accepte (encore au-dessus du watermark)
+[batch 1] T-61401370 RESERVED        Casablanca event_time=13:40:39 arrive=13:42:16 retard=1m37s watermark=13:31:54 -> accepte (encore au-dessus du watermark)
+[batch 1] T-61401274 UNLOCKED        Tanger     event_time=13:40:40 arrive=13:42:13 retard=1m33s watermark=13:31:54 -> accepte (encore au-dessus du watermark)
+[batch 1] T-61401248 RESERVED        Casablanca event_time=13:40:45 arrive=13:41:58 retard=1m13s watermark=13:31:54 -> accepte (encore au-dessus du watermark)
+[batch 1] T-61401244 UNLOCKED        Casablanca event_time=13:40:59 arrive=13:42:04 retard=1m05s watermark=13:31:54 -> accepte (encore au-dessus du watermark)
+-------------------------------------------
+Batch: 4
+-------------------------------------------
++----------+----------+---------+------------+-------------+-----------+---------+-------------------+---------+------+
+|trip_id   |city      |status   |vehicle_type|start_station|end_station|price_mad|event_time         |partition|offset|
++----------+----------+---------+------------+-------------+-----------+---------+-------------------+---------+------+
+|T-61401556|Rabat     |RESERVED |EBIKE       |S-RAB-082    |NULL       |NULL     |2026-11-25 13:42:43|0        |795   |
+|T-61401158|Marrakech |ENDED    |SCOOTER     |S-MAR-011    |S-MAR-052  |13.2     |2026-11-25 13:42:44|0        |796   |
+|T-61401071|Rabat     |ENDED    |EBIKE       |S-RAB-021    |S-RAB-089  |13.0     |2026-11-25 13:33:35|0        |797   |
+|T-61401499|Casablanca|UNLOCKED |EBIKE       |S-CAS-078    |NULL       |NULL     |2026-11-25 13:27:52|0        |798   |
+|T-61401560|Casablanca|RESERVED |BIKE        |S-CAS-001    |NULL       |NULL     |2026-11-25 13:42:44|0        |799   |
+|T-61401472|Tanger    |CANCELLED|BIKE        |S-TNG-038    |NULL       |NULL     |2026-11-25 13:42:44|0        |800   |
+|T-61401562|Tanger    |RESERVED |EBIKE       |S-TNG-019    |NULL       |NULL     |2026-11-25 13:42:44|0        |801   |
+|T-61401469|Tanger    |UNLOCKED |SCOOTER     |S-TNG-019    |NULL       |NULL     |2026-11-25 13:42:44|0        |802   |
++----------+----------+---------+------------+-------------+-----------+---------+-------------------+---------+------+
+only showing top 8 rows
+
+[progress] raw_console          batch=4    lignes=103    entree=   16.8/s traite=   75.7/s duree=1361 ms watermark=- ignorees_watermark=0
+[progress] bronze               batch=2    lignes=139    entree=   17.3/s traite=   33.2/s duree=4189 ms watermark=- ignorees_watermark=0
+[progress] windowed_watermark   batch=1    lignes=882    entree=   17.2/s traite=  124.0/s duree=7110 ms watermark=2026-11-25T13:31:50.000Z ignorees_watermark=0
+[progress] late_events_log      batch=1    lignes=1792   entree=   34.8/s traite=  281.1/s duree=6375 ms watermark=- ignorees_watermark=0
+-------------------------------------------
+Batch: 1
+-------------------------------------------
++----------+--------------+-----+
+|city      |status        |count|
++----------+--------------+-----+
+|Casablanca|CANCELLED     |37   |
+|Casablanca|ENDED         |151  |
+|Casablanca|FAULT_REPORTED|7    |
+|Casablanca|RESERVED      |482  |
+|Casablanca|UNLOCKED      |420  |
+|Marrakech |CANCELLED     |14   |
+|Marrakech |ENDED         |84   |
+|Marrakech |FAULT_REPORTED|5    |
+|Marrakech |RESERVED      |235  |
+|Marrakech |UNLOCKED      |206  |
+|Rabat     |CANCELLED     |10   |
+|Rabat     |ENDED         |53   |
+|Rabat     |FAULT_REPORTED|4    |
+|Rabat     |RESERVED      |188  |
+|Rabat     |UNLOCKED      |159  |
+|Tanger    |CANCELLED     |11   |
+|Tanger    |ENDED         |77   |
+|Tanger    |FAULT_REPORTED|4    |
+|Tanger    |RESERVED      |169  |
+|Tanger    |UNLOCKED      |151  |
++----------+--------------+-----+
+
+[batch 2] T-61401464 UNLOCKED        Rabat      event_time=13:28:16 arrive=13:42:47 retard=14m31s watermark=13:32:44 -> IGNORE (event_time < watermark)
+[batch 2] T-61401467 UNLOCKED        Marrakech  event_time=13:28:43 arrive=13:42:44 retard=14m01s watermark=13:32:44 -> IGNORE (event_time < watermark)
+-------------------------------------------
+Batch: 2
+-------------------------------------------
++-------------------+-------------------+----------+-----+
+|window_start       |window_end         |city      |count|
++-------------------+-------------------+----------+-----+
+|2026-11-25 13:40:00|2026-11-25 13:45:00|Rabat     |181  |
+|2026-11-25 13:40:00|2026-11-25 13:45:00|Tanger    |163  |
+|2026-11-25 13:40:00|2026-11-25 13:45:00|Casablanca|437  |
+|2026-11-25 13:30:00|2026-11-25 13:35:00|Casablanca|8    |
+|2026-11-25 13:30:00|2026-11-25 13:35:00|Rabat     |3    |
+|2026-11-25 13:40:00|2026-11-25 13:45:00|Marrakech |232  |
+|2026-11-25 13:35:00|2026-11-25 13:40:00|Rabat     |3    |
++-------------------+-------------------+----------+-----+
+
+-------------------------------------------
+Batch: 2
+-------------------------------------------
++----------+--------------+-----+
+|city      |status        |count|
++----------+--------------+-----+
+|Casablanca|CANCELLED     |37   |
+|Casablanca|ENDED         |158  |
+|Casablanca|FAULT_REPORTED|7    |
+|Casablanca|RESERVED      |497  |
+|Casablanca|UNLOCKED      |441  |
+|Marrakech |CANCELLED     |14   |
+|Marrakech |ENDED         |87   |
+|Marrakech |FAULT_REPORTED|5    |
+|Marrakech |RESERVED      |245  |
+|Marrakech |UNLOCKED      |213  |
+|Rabat     |CANCELLED     |10   |
+|Rabat     |ENDED         |58   |
+|Rabat     |FAULT_REPORTED|5    |
+|Rabat     |RESERVED      |197  |
+|Rabat     |UNLOCKED      |168  |
+|Tanger    |CANCELLED     |11   |
+|Tanger    |ENDED         |80   |
+|Tanger    |FAULT_REPORTED|4    |
+|Tanger    |RESERVED      |177  |
+|Tanger    |UNLOCKED      |155  |
++----------+--------------+-----+
+
+[progress] city_status          batch=1    lignes=1058   entree=   17.2/s traite=  169.9/s duree=6229 ms watermark=- ignorees_watermark=0
+[progress] city_status          batch=2    lignes=102    entree=   16.4/s traite=   23.7/s duree=4296 ms watermark=- ignorees_watermark=0
+[progress] windowed_watermark   batch=2    lignes=159    entree=   16.3/s traite=   42.7/s duree=3725 ms watermark=2026-11-25T13:32:40.000Z ignorees_watermark=3
+[progress] late_events_log      batch=2    lignes=208    entree=   32.6/s traite=   59.6/s duree=3491 ms watermark=- ignorees_watermark=0
+-------------------------------------------
+Batch: 5
+-------------------------------------------
++----------+----------+--------+------------+-------------+-----------+---------+-------------------+---------+------+
+|trip_id   |city      |status  |vehicle_type|start_station|end_station|price_mad|event_time         |partition|offset|
++----------+----------+--------+------------+-------------+-----------+---------+-------------------+---------+------+
+|T-61401600|Rabat     |RESERVED|BIKE        |S-RAB-044    |NULL       |NULL     |2026-11-25 13:42:50|0        |833   |
+|T-61400727|Rabat     |ENDED   |BIKE        |S-RAB-081    |S-RAB-029  |9.0      |2026-11-25 13:42:50|0        |834   |
+|T-61401601|Casablanca|RESERVED|SCOOTER     |S-CAS-018    |NULL       |NULL     |2026-11-25 13:42:50|0        |835   |
+|T-61401573|Rabat     |UNLOCKED|BIKE        |S-RAB-038    |NULL       |NULL     |2026-11-25 13:42:50|0        |836   |
+|T-61401604|Rabat     |RESERVED|SCOOTER     |S-RAB-011    |NULL       |NULL     |2026-11-25 13:42:50|0        |837   |
+|T-61401331|Rabat     |ENDED   |EBIKE       |S-RAB-021    |S-RAB-019  |10.5     |2026-11-25 13:42:51|0        |838   |
+|T-61401605|Marrakech |RESERVED|EBIKE       |S-MAR-034    |NULL       |NULL     |2026-11-25 13:42:51|0        |839   |
+|T-61401607|Rabat     |RESERVED|EBIKE       |S-RAB-012    |NULL       |NULL     |2026-11-25 13:42:51|0        |840   |
++----------+----------+--------+------------+-------------+-----------+---------+-------------------+---------+------+
+only showing top 8 rows
+
+[batch 3] T-61401628 UNLOCKED        Tanger     event_time=13:29:54 arrive=13:42:59 retard=13m05s watermark=13:32:50 -> IGNORE (event_time < watermark)
+[batch 3] T-61401522 UNLOCKED        Casablanca event_time=13:30:47 arrive=13:42:55 retard=12m08s watermark=13:32:50 -> IGNORE (event_time < watermark)
+[batch 3] T-61401662 RESERVED        Marrakech  event_time=13:34:16 arrive=13:42:59 retard=8m43s watermark=13:32:50 -> accepte (encore au-dessus du watermark)
+[batch 3] T-61401630 RESERVED        Marrakech  event_time=13:34:31 arrive=13:42:54 retard=8m23s watermark=13:32:50 -> accepte (encore au-dessus du watermark)
+[batch 3] T-61401556 UNLOCKED        Rabat      event_time=13:35:31 arrive=13:42:54 retard=7m23s watermark=13:32:50 -> accepte (encore au-dessus du watermark)
+[batch 3] T-61401624 UNLOCKED        Casablanca event_time=13:36:35 arrive=13:42:59 retard=6m24s watermark=13:32:50 -> accepte (encore au-dessus du watermark)
+[batch 3] T-61400540 ENDED           Marrakech  event_time=13:38:41 arrive=13:42:57 retard=4m16s watermark=13:32:50 -> accepte (encore au-dessus du watermark)
+[batch 3] T-61401649 RESERVED        Rabat      event_time=13:38:45 arrive=13:42:57 retard=4m12s watermark=13:32:50 -> accepte (encore au-dessus du watermark)
+-------------------------------------------
+Batch: 3
+-------------------------------------------
++-------------------+-------------------+----------+-----+
+|window_start       |window_end         |city      |count|
++-------------------+-------------------+----------+-----+
+|2026-11-25 13:40:00|2026-11-25 13:45:00|Rabat     |222  |
+|2026-11-25 13:35:00|2026-11-25 13:40:00|Casablanca|3    |
+|2026-11-25 13:35:00|2026-11-25 13:40:00|Marrakech |10   |
+|2026-11-25 13:40:00|2026-11-25 13:45:00|Casablanca|507  |
+|2026-11-25 13:40:00|2026-11-25 13:45:00|Tanger    |188  |
+|2026-11-25 13:30:00|2026-11-25 13:35:00|Casablanca|9    |
+|2026-11-25 13:40:00|2026-11-25 13:45:00|Marrakech |278  |
+|2026-11-25 13:30:00|2026-11-25 13:35:00|Marrakech |7    |
+|2026-11-25 13:35:00|2026-11-25 13:40:00|Rabat     |5    |
++-------------------+-------------------+----------+-----+
+
+-------------------------------------------
+Batch: 3
+-------------------------------------------
++----------+--------------+-----+
+|city      |status        |count|
++----------+--------------+-----+
+|Casablanca|CANCELLED     |38   |
+|Casablanca|ENDED         |181  |
+|Casablanca|FAULT_REPORTED|7    |
+|Casablanca|RESERVED      |516  |
+|Casablanca|UNLOCKED      |455  |
+|Marrakech |CANCELLED     |15   |
+|Marrakech |ENDED         |96   |
+|Marrakech |FAULT_REPORTED|5    |
+|Marrakech |RESERVED      |265  |
+|Marrakech |UNLOCKED      |225  |
+|Rabat     |CANCELLED     |11   |
+|Rabat     |ENDED         |65   |
+|Rabat     |FAULT_REPORTED|5    |
+|Rabat     |RESERVED      |209  |
+|Rabat     |UNLOCKED      |179  |
+|Tanger    |CANCELLED     |11   |
+|Tanger    |ENDED         |89   |
+|Tanger    |FAULT_REPORTED|4    |
+|Tanger    |RESERVED      |182  |
+|Tanger    |UNLOCKED      |162  |
++----------+--------------+-----+
+
+[progress] raw_console          batch=5    lignes=189    entree=   18.9/s traite=   83.8/s duree=2255 ms watermark=- ignorees_watermark=0
+[progress] bronze               batch=3    lignes=266    entree=   18.3/s traite=   59.4/s duree=4477 ms watermark=- ignorees_watermark=0
+[progress] city_status          batch=3    lignes=151    entree=   19.8/s traite=   34.0/s duree=4446 ms watermark=- ignorees_watermark=0
+[progress] windowed_watermark   batch=3    lignes=190    entree=   19.0/s traite=   48.4/s duree=3924 ms watermark=2026-11-25T13:32:49.000Z ignorees_watermark=1
+[progress] late_events_log      batch=3    lignes=356    entree=   39.3/s traite=   85.4/s duree=4168 ms watermark=- ignorees_watermark=0
+-------------------------------------------
+Batch: 6
+-------------------------------------------
++----------+----------+--------+------------+-------------+-----------+---------+-------------------+---------+------+
+|trip_id   |city      |status  |vehicle_type|start_station|end_station|price_mad|event_time         |partition|offset|
++----------+----------+--------+------------+-------------+-----------+---------+-------------------+---------+------+
+|T-61401665|Marrakech |RESERVED|SCOOTER     |S-MAR-037    |NULL       |NULL     |2026-11-25 13:43:00|0        |902   |
+|T-61401605|Marrakech |UNLOCKED|EBIKE       |S-MAR-034    |NULL       |NULL     |2026-11-25 13:43:00|0        |903   |
+|T-61401667|Tanger    |RESERVED|EBIKE       |S-TNG-014    |NULL       |NULL     |2026-11-25 13:43:00|0        |904   |
+|T-61400692|Rabat     |ENDED   |BIKE        |S-RAB-076    |S-RAB-054  |9.75     |2026-11-25 13:43:00|0        |905   |
+|T-61400663|Marrakech |RESERVED|EBIKE       |S-MAR-010    |NULL       |NULL     |2026-11-25 13:43:00|0        |906   |
+|T-61401669|Marrakech |RESERVED|BIKE        |S-MAR-004    |NULL       |NULL     |2026-11-25 13:43:00|0        |907   |
+|T-61401672|Casablanca|RESERVED|SCOOTER     |S-CAS-022    |NULL       |NULL     |2026-11-25 13:37:26|0        |908   |
+|T-61401578|Rabat     |UNLOCKED|EBIKE       |S-RAB-018    |NULL       |NULL     |2026-11-25 13:43:01|0        |909   |
++----------+----------+--------+------------+-------------+-----------+---------+-------------------+---------+------+
+only showing top 8 rows
+
+[batch 4] T-61401626 UNLOCKED        Tanger     event_time=13:28:06 arrive=13:43:06 retard=15m00s watermark=13:33:00 -> IGNORE (event_time < watermark)
+[batch 4] T-61401677 UNLOCKED        Casablanca event_time=13:29:44 arrive=13:43:06 retard=13m22s watermark=13:33:00 -> IGNORE (event_time < watermark)
+[batch 4] T-61401705 RESERVED        Casablanca event_time=13:30:14 arrive=13:43:05 retard=12m51s watermark=13:33:00 -> IGNORE (event_time < watermark)
+[batch 4] T-61401675 RESERVED        Tanger     event_time=13:36:40 arrive=13:43:01 retard=6m21s watermark=13:33:00 -> accepte (encore au-dessus du watermark)
+[batch 4] T-61401672 RESERVED        Casablanca event_time=13:37:26 arrive=13:43:01 retard=5m35s watermark=13:33:00 -> accepte (encore au-dessus du watermark)
+[batch 4] T-61401718 RESERVED        Casablanca event_time=13:40:18 arrive=13:43:07 retard=2m49s watermark=13:33:00 -> accepte (encore au-dessus du watermark)
+[batch 4] T-61401697 RESERVED        Tanger     event_time=13:42:00 arrive=13:43:04 retard=1m04s watermark=13:33:00 -> accepte (encore au-dessus du watermark)
+[progress] raw_console          batch=6    lignes=181    entree=   18.1/s traite=  210.0/s duree=862 ms watermark=- ignorees_watermark=0
+-------------------------------------------
+Batch: 4
+-------------------------------------------
++-------------------+-------------------+----------+-----+
+|window_start       |window_end         |city      |count|
++-------------------+-------------------+----------+-----+
+|2026-11-25 13:35:00|2026-11-25 13:40:00|Tanger    |5    |
+|2026-11-25 13:40:00|2026-11-25 13:45:00|Rabat     |252  |
+|2026-11-25 13:35:00|2026-11-25 13:40:00|Casablanca|4    |
+|2026-11-25 13:40:00|2026-11-25 13:45:00|Casablanca|581  |
+|2026-11-25 13:40:00|2026-11-25 13:45:00|Tanger    |215  |
+|2026-11-25 13:30:00|2026-11-25 13:35:00|Casablanca|10   |
+|2026-11-25 13:40:00|2026-11-25 13:45:00|Marrakech |326  |
++-------------------+-------------------+----------+-----+
+
+-------------------------------------------
+Batch: 4
+-------------------------------------------
++----------+--------------+-----+
+|city      |status        |count|
++----------+--------------+-----+
+|Casablanca|CANCELLED     |40   |
+|Casablanca|ENDED         |202  |
+|Casablanca|FAULT_REPORTED|7    |
+|Casablanca|RESERVED      |545  |
+|Casablanca|UNLOCKED      |479  |
+|Marrakech |CANCELLED     |16   |
+|Marrakech |ENDED         |108  |
+|Marrakech |FAULT_REPORTED|6    |
+|Marrakech |RESERVED      |280  |
+|Marrakech |UNLOCKED      |243  |
+|Rabat     |CANCELLED     |13   |
+|Rabat     |ENDED         |73   |
+|Rabat     |FAULT_REPORTED|6    |
+|Rabat     |RESERVED      |219  |
+|Rabat     |UNLOCKED      |188  |
+|Tanger    |CANCELLED     |12   |
+|Tanger    |ENDED         |98   |
+|Tanger    |FAULT_REPORTED|4    |
+|Tanger    |RESERVED      |193  |
+|Tanger    |UNLOCKED      |170  |
++----------+--------------+-----+
+
+[progress] city_status          batch=4    lignes=182    entree=   18.2/s traite=   26.9/s duree=6770 ms watermark=- ignorees_watermark=0
+[progress] windowed_watermark   batch=4    lignes=184    entree=   18.4/s traite=   49.6/s duree=3706 ms watermark=2026-11-25T13:32:59.000Z ignorees_watermark=2
+[progress] late_events_log      batch=4    lignes=362    entree=   36.2/s traite=  105.2/s duree=3442 ms watermark=- ignorees_watermark=0
+-------------------------------------------
+Batch: 7
+-------------------------------------------
++----------+----------+--------+------------+-------------+-----------+---------+-------------------+---------+------+
+|trip_id   |city      |status  |vehicle_type|start_station|end_station|price_mad|event_time         |partition|offset|
++----------+----------+--------+------------+-------------+-----------+---------+-------------------+---------+------+
+|T-61401529|Casablanca|ENDED   |BIKE        |S-CAS-014    |S-CAS-009  |5.0      |2026-11-25 13:43:09|0        |962   |
+|T-61401068|Casablanca|ENDED   |EBIKE       |S-CAS-054    |S-CAS-005  |16.0     |2026-11-25 13:43:10|0        |963   |
+|T-61401635|Rabat     |RESERVED|BIKE        |S-RAB-071    |NULL       |NULL     |2026-11-25 13:42:55|0        |964   |
+|T-61400631|Tanger    |ENDED   |BIKE        |S-TNG-032    |S-TNG-020  |10.75    |2026-11-25 13:43:10|0        |965   |
+|T-61401693|Casablanca|UNLOCKED|SCOOTER     |S-CAS-129    |NULL       |NULL     |2026-11-25 13:43:10|0        |966   |
+|T-61401734|Rabat     |RESERVED|EBIKE       |S-RAB-006    |NULL       |NULL     |2026-11-25 13:43:10|0        |967   |
+|T-61401022|Casablanca|ENDED   |SCOOTER     |S-CAS-004    |S-CAS-033  |21.3     |2026-11-25 13:43:10|0        |968   |
+|T-61401739|Rabat     |RESERVED|SCOOTER     |S-RAB-040    |NULL       |NULL     |2026-11-25 13:43:10|0        |969   |
++----------+----------+--------+------------+-------------+-----------+---------+-------------------+---------+------+
+only showing top 8 rows
+
+[batch 5] T-61401705 RESERVED        Casablanca event_time=13:30:14 arrive=13:43:11 retard=12m57s watermark=13:33:09 -> IGNORE (event_time < watermark)
+[batch 5] T-61400675 ENDED           Casablanca event_time=13:31:07 arrive=13:43:15 retard=12m08s watermark=13:33:09 -> IGNORE (event_time < watermark)
+[batch 5] T-61401667 UNLOCKED        Tanger     event_time=13:31:17 arrive=13:43:13 retard=11m56s watermark=13:33:09 -> IGNORE (event_time < watermark)
+[batch 5] T-61401327 ENDED           Marrakech  event_time=13:31:41 arrive=13:43:16 retard=11m35s watermark=13:33:09 -> IGNORE (event_time < watermark)
+[batch 5] T-61401701 UNLOCKED        Marrakech  event_time=13:33:03 arrive=13:43:17 retard=10m14s watermark=13:33:09 -> IGNORE (event_time < watermark)
+[batch 5] T-61401787 RESERVED        Casablanca event_time=13:33:41 arrive=13:43:18 retard=9m37s watermark=13:33:09 -> accepte (encore au-dessus du watermark)
+[batch 5] T-61401685 UNLOCKED        Casablanca event_time=13:35:00 arrive=13:43:11 retard=8m11s watermark=13:33:09 -> accepte (encore au-dessus du watermark)
+[batch 5] T-61401781 RESERVED        Tanger     event_time=13:36:36 arrive=13:43:17 retard=6m41s watermark=13:33:09 -> accepte (encore au-dessus du watermark)
+[batch 5] T-61401794 RESERVED        Rabat      event_time=13:38:03 arrive=13:43:19 retard=5m16s watermark=13:33:09 -> accepte (encore au-dessus du watermark)
+[batch 5] T-61401738 RESERVED        Casablanca event_time=13:38:49 arrive=13:43:10 retard=4m21s watermark=13:33:09 -> accepte (encore au-dessus du watermark)
+[batch 5] T-61401481 ENDED           Tanger     event_time=13:39:45 arrive=13:43:13 retard=3m28s watermark=13:33:09 -> accepte (encore au-dessus du watermark)
+-------------------------------------------
+Batch: 5
+-------------------------------------------
++-------------------+-------------------+----------+-----+
+|window_start       |window_end         |city      |count|
++-------------------+-------------------+----------+-----+
+|2026-11-25 13:35:00|2026-11-25 13:40:00|Tanger    |7    |
+|2026-11-25 13:40:00|2026-11-25 13:45:00|Rabat     |283  |
+|2026-11-25 13:35:00|2026-11-25 13:40:00|Casablanca|6    |
+|2026-11-25 13:40:00|2026-11-25 13:45:00|Casablanca|656  |
+|2026-11-25 13:40:00|2026-11-25 13:45:00|Tanger    |246  |
+|2026-11-25 13:30:00|2026-11-25 13:35:00|Tanger    |4    |
+|2026-11-25 13:30:00|2026-11-25 13:35:00|Casablanca|13   |
+|2026-11-25 13:40:00|2026-11-25 13:45:00|Marrakech |369  |
+|2026-11-25 13:30:00|2026-11-25 13:35:00|Marrakech |9    |
+|2026-11-25 13:35:00|2026-11-25 13:40:00|Rabat     |6    |
++-------------------+-------------------+----------+-----+
+
+-------------------------------------------
+Batch: 5
+-------------------------------------------
++----------+--------------+-----+
+|city      |status        |count|
++----------+--------------+-----+
+|Casablanca|CANCELLED     |42   |
+|Casablanca|ENDED         |224  |
+|Casablanca|FAULT_REPORTED|7    |
+|Casablanca|RESERVED      |576  |
+|Casablanca|UNLOCKED      |504  |
+|Marrakech |CANCELLED     |16   |
+|Marrakech |ENDED         |122  |
+|Marrakech |FAULT_REPORTED|6    |
+|Marrakech |RESERVED      |295  |
+|Marrakech |UNLOCKED      |259  |
+|Rabat     |CANCELLED     |13   |
+|Rabat     |ENDED         |82   |
+|Rabat     |FAULT_REPORTED|6    |
+|Rabat     |RESERVED      |228  |
+|Rabat     |UNLOCKED      |201  |
+|Tanger    |CANCELLED     |13   |
+|Tanger    |ENDED         |112  |
+|Tanger    |FAULT_REPORTED|4    |
+|Tanger    |RESERVED      |206  |
+|Tanger    |UNLOCKED      |176  |
++----------+--------------+-----+
+
+[progress] raw_console          batch=7    lignes=192    entree=   19.2/s traite=   37.2/s duree=5168 ms watermark=- ignorees_watermark=0
+[progress] bronze               batch=4    lignes=373    entree=   18.6/s traite=   60.1/s duree=6211 ms watermark=- ignorees_watermark=0
+[progress] city_status          batch=5    lignes=190    entree=   19.0/s traite=   24.3/s duree=7827 ms watermark=- ignorees_watermark=0
+[progress] windowed_watermark   batch=5    lignes=191    entree=   19.1/s traite=   25.9/s duree=7374 ms watermark=2026-11-25T13:33:09.000Z ignorees_watermark=0
+[progress] late_events_log      batch=5    lignes=382    entree=   38.2/s traite=   53.2/s duree=7180 ms watermark=- ignorees_watermark=0
+-------------------------------------------
+Batch: 8
+-------------------------------------------
++----------+----------+--------+------------+-------------+-----------+---------+-------------------+---------+------+
+|trip_id   |city      |status  |vehicle_type|start_station|end_station|price_mad|event_time         |partition|offset|
++----------+----------+--------+------------+-------------+-----------+---------+-------------------+---------+------+
+|T-61401803|Casablanca|RESERVED|EBIKE       |S-CAS-081    |NULL       |NULL     |2026-11-25 13:43:20|0        |1031  |
+|T-61401748|Tanger    |UNLOCKED|SCOOTER     |S-TNG-067    |NULL       |NULL     |2026-11-25 13:43:20|0        |1032  |
+|T-61401744|Casablanca|UNLOCKED|SCOOTER     |S-CAS-021    |NULL       |NULL     |2026-11-25 13:43:21|0        |1033  |
+|T-61401389|Casablanca|ENDED   |SCOOTER     |S-CAS-038    |S-CAS-053  |15.0     |2026-11-25 13:43:21|0        |1034  |
+|T-61400958|Marrakech |ENDED   |BIKE        |S-MAR-006    |S-MAR-036  |9.0      |2026-11-25 13:43:21|0        |1035  |
+|T-61401755|Casablanca|UNLOCKED|EBIKE       |S-CAS-128    |NULL       |NULL     |2026-11-25 13:43:21|0        |1036  |
+|T-61401129|Rabat     |ENDED   |BIKE        |S-RAB-025    |S-RAB-085  |8.0      |2026-11-25 13:43:21|0        |1037  |
+|T-61401730|Tanger    |UNLOCKED|EBIKE       |S-TNG-014    |NULL       |NULL     |2026-11-25 13:43:21|0        |1038  |
++----------+----------+--------+------------+-------------+-----------+---------+-------------------+---------+------+
+only showing top 8 rows
+
+[batch 6] T-61401737 UNLOCKED        Tanger     event_time=13:28:34 arrive=13:43:27 retard=14m53s watermark=13:33:20 -> IGNORE (event_time < watermark)
+[batch 6] T-61401831 UNLOCKED        Rabat      event_time=13:31:52 arrive=13:43:28 retard=11m36s watermark=13:33:20 -> IGNORE (event_time < watermark)
+[batch 6] T-61401339 ENDED           Marrakech  event_time=13:32:28 arrive=13:43:23 retard=10m55s watermark=13:33:20 -> IGNORE (event_time < watermark)
+[batch 6] T-61401752 UNLOCKED        Casablanca event_time=13:32:51 arrive=13:43:23 retard=10m32s watermark=13:33:20 -> IGNORE (event_time < watermark)
+[batch 6] T-61401642 ENDED           Casablanca event_time=13:35:21 arrive=13:43:29 retard=8m08s watermark=13:33:20 -> accepte (encore au-dessus du watermark)
+[batch 6] T-61401792 UNLOCKED        Rabat      event_time=13:35:33 arrive=13:43:26 retard=7m53s watermark=13:33:20 -> accepte (encore au-dessus du watermark)
+[batch 6] T-61401864 RESERVED        Marrakech  event_time=13:36:42 arrive=13:43:29 retard=6m47s watermark=13:33:20 -> accepte (encore au-dessus du watermark)
+[batch 6] T-61401581 ENDED           Casablanca event_time=13:40:46 arrive=13:43:24 retard=2m38s watermark=13:33:20 -> accepte (encore au-dessus du watermark)
+[progress] raw_console          batch=8    lignes=193    entree=   19.3/s traite=  126.1/s duree=1530 ms watermark=- ignorees_watermark=0
+-------------------------------------------
+Batch: 6
+-------------------------------------------
++-------------------+-------------------+----------+-----+
+|window_start       |window_end         |city      |count|
++-------------------+-------------------+----------+-----+
+|2026-11-25 13:40:00|2026-11-25 13:45:00|Rabat     |319  |
+|2026-11-25 13:35:00|2026-11-25 13:40:00|Marrakech |11   |
+|2026-11-25 13:35:00|2026-11-25 13:40:00|Casablanca|7    |
+|2026-11-25 13:40:00|2026-11-25 13:45:00|Casablanca|730  |
+|2026-11-25 13:40:00|2026-11-25 13:45:00|Tanger    |281  |
+|2026-11-25 13:30:00|2026-11-25 13:35:00|Rabat     |4    |
+|2026-11-25 13:30:00|2026-11-25 13:35:00|Casablanca|14   |
+|2026-11-25 13:40:00|2026-11-25 13:45:00|Marrakech |412  |
+|2026-11-25 13:30:00|2026-11-25 13:35:00|Marrakech |10   |
+|2026-11-25 13:35:00|2026-11-25 13:40:00|Rabat     |7    |
++-------------------+-------------------+----------+-----+
+
+-------------------------------------------
+Batch: 6
+-------------------------------------------
++----------+--------------+-----+
+|city      |status        |count|
++----------+--------------+-----+
+|Casablanca|CANCELLED     |43   |
+|Casablanca|ENDED         |240  |
+|Casablanca|FAULT_REPORTED|9    |
+|Casablanca|RESERVED      |603  |
+|Casablanca|UNLOCKED      |533  |
+|Marrakech |CANCELLED     |17   |
+|Marrakech |ENDED         |132  |
+|Marrakech |FAULT_REPORTED|6    |
+|Marrakech |RESERVED      |311  |
+|Marrakech |UNLOCKED      |277  |
+|Rabat     |CANCELLED     |14   |
+|Rabat     |ENDED         |101  |
+|Rabat     |FAULT_REPORTED|6    |
+|Rabat     |RESERVED      |241  |
+|Rabat     |UNLOCKED      |207  |
+|Tanger    |CANCELLED     |13   |
+|Tanger    |ENDED         |121  |
+|Tanger    |FAULT_REPORTED|4    |
+|Tanger    |RESERVED      |216  |
+|Tanger    |UNLOCKED      |193  |
++----------+--------------+-----+
+
+[progress] city_status          batch=6    lignes=195    entree=   19.5/s traite=   26.2/s duree=7432 ms watermark=- ignorees_watermark=0
+[progress] windowed_watermark   batch=6    lignes=195    entree=   19.5/s traite=   26.8/s duree=7280 ms watermark=2026-11-25T13:33:20.000Z ignorees_watermark=1
+[progress] late_events_log      batch=6    lignes=388    entree=   38.8/s traite=   53.6/s duree=7238 ms watermark=- ignorees_watermark=0
+-------------------------------------------
+Batch: 9
+-------------------------------------------
++----------+----------+--------+------------+-------------+-----------+---------+-------------------+---------+------+
+|trip_id   |city      |status  |vehicle_type|start_station|end_station|price_mad|event_time         |partition|offset|
++----------+----------+--------+------------+-------------+-----------+---------+-------------------+---------+------+
+|T-61401304|Casablanca|ENDED   |BIKE        |S-CAS-149    |S-CAS-006  |7.5      |2026-11-25 13:43:30|0        |1088  |
+|T-61401840|Casablanca|UNLOCKED|BIKE        |S-CAS-139    |NULL       |NULL     |2026-11-25 13:43:30|0        |1089  |
+|T-61401791|Marrakech |UNLOCKED|BIKE        |S-MAR-053    |NULL       |NULL     |2026-11-25 13:43:30|0        |1090  |
+|T-61401593|Casablanca|ENDED   |EBIKE       |S-CAS-076    |S-CAS-083  |11.0     |2026-11-25 13:43:30|0        |1091  |
+|T-61401869|Tanger    |RESERVED|EBIKE       |S-TNG-033    |NULL       |NULL     |2026-11-25 13:43:30|0        |1092  |
+|T-61401135|Casablanca|ENDED   |EBIKE       |S-CAS-152    |S-CAS-069  |16.0     |2026-11-25 13:43:30|0        |1093  |
+|T-61401871|Rabat     |RESERVED|BIKE        |S-RAB-042    |NULL       |NULL     |2026-11-25 13:43:30|0        |1094  |
+|T-61401872|Tanger    |RESERVED|SCOOTER     |S-TNG-011    |NULL       |NULL     |2026-11-25 13:43:31|0        |1095  |
++----------+----------+--------+------------+-------------+-----------+---------+-------------------+---------+------+
+only showing top 8 rows
+
+[batch 7] T-61400920 ENDED           Rabat      event_time=13:30:27 arrive=13:43:33 retard=13m06s watermark=13:33:29 -> IGNORE (event_time < watermark)
+[batch 7] T-61401769 CANCELLED       Casablanca event_time=13:30:36 arrive=13:43:37 retard=13m01s watermark=13:33:29 -> IGNORE (event_time < watermark)
+[batch 7] T-61401790 UNLOCKED        Rabat      event_time=13:36:24 arrive=13:43:33 retard=7m09s watermark=13:33:29 -> accepte (encore au-dessus du watermark)
+[batch 7] T-61401238 ENDED           Marrakech  event_time=13:38:49 arrive=13:43:36 retard=4m47s watermark=13:33:29 -> accepte (encore au-dessus du watermark)
+[batch 7] T-61401887 RESERVED        Casablanca event_time=13:39:06 arrive=13:43:33 retard=4m27s watermark=13:33:29 -> accepte (encore au-dessus du watermark)
+[batch 7] T-61401847 UNLOCKED        Casablanca event_time=13:39:38 arrive=13:43:39 retard=4m01s watermark=13:33:29 -> accepte (encore au-dessus du watermark)
+-------------------------------------------
+Batch: 7
+-------------------------------------------
++-------------------+-------------------+----------+-----+
+|window_start       |window_end         |city      |count|
++-------------------+-------------------+----------+-----+
+|2026-11-25 13:40:00|2026-11-25 13:45:00|Rabat     |347  |
+|2026-11-25 13:35:00|2026-11-25 13:40:00|Casablanca|9    |
+|2026-11-25 13:35:00|2026-11-25 13:40:00|Marrakech |12   |
+|2026-11-25 13:40:00|2026-11-25 13:45:00|Casablanca|805  |
+|2026-11-25 13:40:00|2026-11-25 13:45:00|Tanger    |302  |
+|2026-11-25 13:30:00|2026-11-25 13:35:00|Rabat     |5    |
+|2026-11-25 13:30:00|2026-11-25 13:35:00|Casablanca|15   |
+|2026-11-25 13:40:00|2026-11-25 13:45:00|Marrakech |461  |
+|2026-11-25 13:35:00|2026-11-25 13:40:00|Rabat     |8    |
++-------------------+-------------------+----------+-----+
+
+[progress] raw_console          batch=9    lignes=180    entree=   18.0/s traite=   89.5/s duree=2012 ms watermark=- ignorees_watermark=0
+[progress] windowed_watermark   batch=7    lignes=179    entree=   17.9/s traite=   51.7/s duree=3462 ms watermark=2026-11-25T13:33:29.000Z ignorees_watermark=0
+[progress] late_events_log      batch=7    lignes=358    entree=   35.8/s traite=   64.4/s duree=5562 ms watermark=- ignorees_watermark=0
+-------------------------------------------
+Batch: 7
+-------------------------------------------
++----------+--------------+-----+
+|city      |status        |count|
++----------+--------------+-----+
+|Casablanca|CANCELLED     |47   |
+|Casablanca|ENDED         |265  |
+|Casablanca|FAULT_REPORTED|9    |
+|Casablanca|RESERVED      |634  |
+|Casablanca|UNLOCKED      |552  |
+|Marrakech |CANCELLED     |19   |
+|Marrakech |ENDED         |150  |
+|Marrakech |FAULT_REPORTED|6    |
+|Marrakech |RESERVED      |329  |
+|Marrakech |UNLOCKED      |289  |
+|Rabat     |CANCELLED     |14   |
+|Rabat     |ENDED         |110  |
+|Rabat     |FAULT_REPORTED|6    |
+|Rabat     |RESERVED      |251  |
+|Rabat     |UNLOCKED      |217  |
+|Tanger    |CANCELLED     |14   |
+|Tanger    |ENDED         |125  |
+|Tanger    |FAULT_REPORTED|4    |
+|Tanger    |RESERVED      |223  |
+|Tanger    |UNLOCKED      |202  |
++----------+--------------+-----+
+
+-------------------------------------------
+Batch: 10
+-------------------------------------------
++----------+----------+---------+------------+-------------+-----------+---------+-------------------+---------+------+
+|trip_id   |city      |status   |vehicle_type|start_station|end_station|price_mad|event_time         |partition|offset|
++----------+----------+---------+------------+-------------+-----------+---------+-------------------+---------+------+
+|T-61401932|Rabat     |RESERVED |BIKE        |S-RAB-011    |NULL       |NULL     |2026-11-25 13:43:40|0        |1153  |
+|T-61401801|Rabat     |UNLOCKED |BIKE        |S-RAB-018    |NULL       |NULL     |2026-11-25 13:43:28|0        |1154  |
+|T-61401332|Rabat     |ENDED    |EBIKE       |S-RAB-087    |S-RAB-068  |14.5     |2026-11-25 13:37:57|0        |1155  |
+|T-61401632|Casablanca|ENDED    |BIKE        |S-CAS-073    |S-CAS-079  |5.75     |2026-11-25 13:43:40|0        |1156  |
+|T-61401936|Rabat     |RESERVED |EBIKE       |S-RAB-004    |NULL       |NULL     |2026-11-25 13:43:40|0        |1157  |
+|T-61401937|Casablanca|RESERVED |EBIKE       |S-CAS-092    |NULL       |NULL     |2026-11-25 13:43:40|0        |1158  |
+|T-61401939|Rabat     |RESERVED |SCOOTER     |S-RAB-013    |NULL       |NULL     |2026-11-25 13:43:41|0        |1159  |
+|T-61401875|Casablanca|CANCELLED|EBIKE       |S-CAS-156    |NULL       |NULL     |2026-11-25 13:43:41|0        |1160  |
++----------+----------+---------+------------+-------------+-----------+---------+-------------------+---------+------+
+only showing top 8 rows
+
+[progress] raw_console          batch=10   lignes=187    entree=   18.7/s traite=  270.2/s duree=692 ms watermark=- ignorees_watermark=0
+[batch 8] T-61401985 RESERVED        Tanger     event_time=13:31:45 arrive=13:43:47 retard=12m02s watermark=13:33:39 -> IGNORE (event_time < watermark)
+[batch 8] T-61401335 ENDED           Casablanca event_time=13:36:04 arrive=13:43:42 retard=7m38s watermark=13:33:39 -> accepte (encore au-dessus du watermark)
+[batch 8] T-61401870 FAULT_REPORTED  Marrakech  event_time=13:37:37 arrive=13:43:41 retard=6m04s watermark=13:33:39 -> accepte (encore au-dessus du watermark)
+[batch 8] T-61401332 ENDED           Rabat      event_time=13:37:57 arrive=13:43:40 retard=5m43s watermark=13:33:39 -> accepte (encore au-dessus du watermark)
+[progress] bronze               batch=5    lignes=372    entree=   18.6/s traite=   41.8/s duree=8903 ms watermark=- ignorees_watermark=0
+[progress] city_status          batch=7    lignes=179    entree=   17.9/s traite=   27.9/s duree=6422 ms watermark=- ignorees_watermark=0
+-------------------------------------------
+Batch: 8
+-------------------------------------------
++-------------------+-------------------+----------+-----+
+|window_start       |window_end         |city      |count|
++-------------------+-------------------+----------+-----+
+|2026-11-25 13:40:00|2026-11-25 13:45:00|Rabat     |386  |
+|2026-11-25 13:35:00|2026-11-25 13:40:00|Marrakech |13   |
+|2026-11-25 13:35:00|2026-11-25 13:40:00|Casablanca|10   |
+|2026-11-25 13:40:00|2026-11-25 13:45:00|Casablanca|881  |
+|2026-11-25 13:40:00|2026-11-25 13:45:00|Tanger    |331  |
+|2026-11-25 13:30:00|2026-11-25 13:35:00|Tanger    |5    |
+|2026-11-25 13:40:00|2026-11-25 13:45:00|Marrakech |500  |
+|2026-11-25 13:35:00|2026-11-25 13:40:00|Rabat     |9    |
++-------------------+-------------------+----------+-----+
+
+-------------------------------------------
+Batch: 8
+-------------------------------------------
++----------+--------------+-----+
+|city      |status        |count|
++----------+--------------+-----+
+|Casablanca|CANCELLED     |49   |
+|Casablanca|ENDED         |282  |
+|Casablanca|FAULT_REPORTED|10   |
+|Casablanca|RESERVED      |663  |
+|Casablanca|UNLOCKED      |580  |
+|Marrakech |CANCELLED     |20   |
+|Marrakech |ENDED         |163  |
+|Marrakech |FAULT_REPORTED|8    |
+|Marrakech |RESERVED      |341  |
+|Marrakech |UNLOCKED      |301  |
+|Rabat     |CANCELLED     |14   |
+|Rabat     |ENDED         |117  |
+|Rabat     |FAULT_REPORTED|6    |
+|Rabat     |RESERVED      |267  |
+|Rabat     |UNLOCKED      |235  |
+|Tanger    |CANCELLED     |14   |
+|Tanger    |ENDED         |138  |
+|Tanger    |FAULT_REPORTED|4    |
+|Tanger    |RESERVED      |232  |
+|Tanger    |UNLOCKED      |210  |
++----------+--------------+-----+
+
+[progress] city_status          batch=8    lignes=188    entree=   18.8/s traite=   65.8/s duree=2857 ms watermark=- ignorees_watermark=0
+[progress] windowed_watermark   batch=8    lignes=187    entree=   18.7/s traite=   85.8/s duree=2180 ms watermark=2026-11-25T13:33:40.000Z ignorees_watermark=0
+[progress] late_events_log      batch=8    lignes=376    entree=   37.6/s traite=  131.3/s duree=2864 ms watermark=- ignorees_watermark=0
+-------------------------------------------
+Batch: 11
+-------------------------------------------
++----------+----------+--------+------------+-------------+-----------+---------+-------------------+---------+------+
+|trip_id   |city      |status  |vehicle_type|start_station|end_station|price_mad|event_time         |partition|offset|
++----------+----------+--------+------------+-------------+-----------+---------+-------------------+---------+------+
+|T-61401972|Tanger    |UNLOCKED|EBIKE       |S-TNG-013    |NULL       |NULL     |2026-11-25 13:43:50|0        |1217  |
+|T-61401683|Casablanca|ENDED   |EBIKE       |S-CAS-087    |S-CAS-082  |11.5     |2026-11-25 13:43:50|0        |1218  |
+|T-61401601|Casablanca|ENDED   |SCOOTER     |S-CAS-018    |S-CAS-017  |12.3     |2026-11-25 13:43:36|0        |1219  |
+|T-61402003|Casablanca|RESERVED|SCOOTER     |S-CAS-006    |NULL       |NULL     |2026-11-25 13:43:50|0        |1220  |
+|T-61401891|Tanger    |UNLOCKED|BIKE        |S-TNG-049    |NULL       |NULL     |2026-11-25 13:43:50|0        |1221  |
+|T-61402006|Casablanca|RESERVED|BIKE        |S-CAS-082    |NULL       |NULL     |2026-11-25 13:43:50|0        |1222  |
+|T-61401730|Tanger    |ENDED   |EBIKE       |S-TNG-014    |S-TNG-018  |10.5     |2026-11-25 13:43:50|0        |1223  |
+|T-61402007|Marrakech |RESERVED|SCOOTER     |S-MAR-039    |NULL       |NULL     |2026-11-25 13:43:51|0        |1224  |
++----------+----------+--------+------------+-------------+-----------+---------+-------------------+---------+------+
+only showing top 8 rows
+
+[batch 9] T-61401839 ENDED           Tanger     event_time=13:29:59 arrive=13:43:58 retard=13m59s watermark=13:33:49 -> IGNORE (event_time < watermark)
+[batch 9] T-61401912 CANCELLED       Casablanca event_time=13:32:21 arrive=13:43:52 retard=11m31s watermark=13:33:49 -> IGNORE (event_time < watermark)
+[batch 9] T-61402015 RESERVED        Tanger     event_time=13:35:41 arrive=13:43:52 retard=8m11s watermark=13:33:49 -> accepte (encore au-dessus du watermark)
+[batch 9] T-61402032 RESERVED        Tanger     event_time=13:38:47 arrive=13:43:54 retard=5m07s watermark=13:33:49 -> accepte (encore au-dessus du watermark)
+[batch 9] T-61402002 UNLOCKED        Casablanca event_time=13:39:30 arrive=13:43:57 retard=4m27s watermark=13:33:49 -> accepte (encore au-dessus du watermark)
+[batch 9] T-61401246 ENDED           Casablanca event_time=13:39:58 arrive=13:43:56 retard=3m58s watermark=13:33:49 -> accepte (encore au-dessus du watermark)
+[batch 9] T-61401474 ENDED           Casablanca event_time=13:41:30 arrive=13:43:56 retard=2m26s watermark=13:33:49 -> accepte (encore au-dessus du watermark)
+[progress] raw_console          batch=11   lignes=208    entree=   20.8/s traite=  184.4/s duree=1128 ms watermark=- ignorees_watermark=0
+-------------------------------------------
+Batch: 9
+-------------------------------------------
++-------------------+-------------------+----------+-----+
+|window_start       |window_end         |city      |count|
++-------------------+-------------------+----------+-----+
+|2026-11-25 13:35:00|2026-11-25 13:40:00|Tanger    |9    |
+|2026-11-25 13:40:00|2026-11-25 13:45:00|Rabat     |426  |
+|2026-11-25 13:35:00|2026-11-25 13:40:00|Casablanca|12   |
+|2026-11-25 13:40:00|2026-11-25 13:45:00|Tanger    |361  |
+|2026-11-25 13:40:00|2026-11-25 13:45:00|Casablanca|981  |
+|2026-11-25 13:30:00|2026-11-25 13:35:00|Casablanca|16   |
+|2026-11-25 13:40:00|2026-11-25 13:45:00|Marrakech |532  |
++-------------------+-------------------+----------+-----+
+
+-------------------------------------------
+Batch: 9
+-------------------------------------------
++----------+--------------+-----+
+|city      |status        |count|
++----------+--------------+-----+
+|Casablanca|CANCELLED     |52   |
+|Casablanca|ENDED         |311  |
+|Casablanca|FAULT_REPORTED|10   |
+|Casablanca|RESERVED      |700  |
+|Casablanca|UNLOCKED      |614  |
+|Marrakech |CANCELLED     |20   |
+|Marrakech |ENDED         |176  |
+|Marrakech |FAULT_REPORTED|10   |
+|Marrakech |RESERVED      |347  |
+|Marrakech |UNLOCKED      |312  |
+|Rabat     |CANCELLED     |15   |
+|Rabat     |ENDED         |132  |
+|Rabat     |FAULT_REPORTED|7    |
+|Rabat     |RESERVED      |278  |
+|Rabat     |UNLOCKED      |247  |
+|Tanger    |CANCELLED     |14   |
+|Tanger    |ENDED         |148  |
+|Tanger    |FAULT_REPORTED|5    |
+|Tanger    |RESERVED      |246  |
+|Tanger    |UNLOCKED      |218  |
++----------+--------------+-----+
+
+-------------------------------------------
+Batch: 12
+-------------------------------------------
++----------+----------+--------+------------+-------------+-----------+---------+-------------------+---------+------+
+|trip_id   |city      |status  |vehicle_type|start_station|end_station|price_mad|event_time         |partition|offset|
++----------+----------+--------+------------+-------------+-----------+---------+-------------------+---------+------+
+|T-61402066|Casablanca|RESERVED|SCOOTER     |S-CAS-028    |NULL       |NULL     |2026-11-25 13:44:00|0        |1295  |
+|T-61401995|Rabat     |UNLOCKED|SCOOTER     |S-RAB-012    |NULL       |NULL     |2026-11-25 13:44:00|0        |1296  |
+|T-61401739|Rabat     |ENDED   |SCOOTER     |S-RAB-040    |S-RAB-009  |13.2     |2026-11-25 13:44:00|0        |1297  |
+|T-61402069|Casablanca|RESERVED|EBIKE       |S-CAS-055    |NULL       |NULL     |2026-11-25 13:44:00|0        |1298  |
+|T-61401510|Marrakech |ENDED   |BIKE        |S-MAR-046    |S-MAR-041  |7.5      |2026-11-25 13:44:00|0        |1299  |
+|T-61402003|Casablanca|UNLOCKED|SCOOTER     |S-CAS-006    |NULL       |NULL     |2026-11-25 13:44:00|0        |1300  |
+|T-61402072|Casablanca|RESERVED|EBIKE       |S-CAS-146    |NULL       |NULL     |2026-11-25 13:44:01|0        |1301  |
+|T-61401854|Rabat     |UNLOCKED|BIKE        |S-RAB-020    |NULL       |NULL     |2026-11-25 13:43:41|0        |1302  |
++----------+----------+--------+------------+-------------+-----------+---------+-------------------+---------+------+
+only showing top 8 rows
+
+[batch 10] T-61402085 UNLOCKED        Casablanca event_time=13:29:06 arrive=13:44:06 retard=15m00s watermark=13:33:59 -> IGNORE (event_time < watermark)
+[batch 10] T-61401215 ENDED           Rabat      event_time=13:31:16 arrive=13:44:04 retard=12m48s watermark=13:33:59 -> IGNORE (event_time < watermark)
+[batch 10] T-61401985 RESERVED        Tanger     event_time=13:31:45 arrive=13:44:02 retard=12m17s watermark=13:33:59 -> IGNORE (event_time < watermark)
+[batch 10] T-61402087 RESERVED        Casablanca event_time=13:31:54 arrive=13:44:03 retard=12m09s watermark=13:33:59 -> IGNORE (event_time < watermark)
+[batch 10] T-61402103 RESERVED        Tanger     event_time=13:33:16 arrive=13:44:05 retard=10m49s watermark=13:33:59 -> IGNORE (event_time < watermark)
+[batch 10] T-61402093 RESERVED        Marrakech  event_time=13:33:18 arrive=13:44:04 retard=10m46s watermark=13:33:59 -> IGNORE (event_time < watermark)
+[batch 10] T-61402107 RESERVED        Rabat      event_time=13:33:36 arrive=13:44:07 retard=10m31s watermark=13:33:59 -> IGNORE (event_time < watermark)
+[batch 10] T-61401328 ENDED           Rabat      event_time=13:33:52 arrive=13:44:05 retard=10m13s watermark=13:33:59 -> IGNORE (event_time < watermark)
+[batch 10] T-61400950 ENDED           Rabat      event_time=13:38:48 arrive=13:44:09 retard=5m21s watermark=13:33:59 -> accepte (encore au-dessus du watermark)
+[batch 10] T-61401858 ENDED           Tanger     event_time=13:41:26 arrive=13:44:07 retard=2m41s watermark=13:33:59 -> accepte (encore au-dessus du watermark)
+[batch 10] T-61400946 ENDED           Rabat      event_time=13:42:07 arrive=13:44:03 retard=1m56s watermark=13:33:59 -> accepte (encore au-dessus du watermark)
+[batch 10] T-61402089 RESERVED        Tanger     event_time=13:42:37 arrive=13:44:03 retard=1m26s watermark=13:33:59 -> accepte (encore au-dessus du watermark)
+[batch 10] T-61401480 ENDED           Casablanca event_time=13:42:46 arrive=13:44:08 retard=1m22s watermark=13:33:59 -> accepte (encore au-dessus du watermark)
+[progress] raw_console          batch=12   lignes=201    entree=   20.1/s traite=  119.2/s duree=1686 ms watermark=- ignorees_watermark=0
+[progress] bronze               batch=6    lignes=397    entree=   19.9/s traite=   42.8/s duree=9280 ms watermark=- ignorees_watermark=0
+-------------------------------------------
+Batch: 10
+-------------------------------------------
+[progress] city_status          batch=9    lignes=208    entree=   20.8/s traite=   22.9/s duree=9083 ms watermark=- ignorees_watermark=0
+[progress] windowed_watermark   batch=9    lignes=208    entree=   20.8/s traite=   25.6/s duree=8138 ms watermark=2026-11-25T13:33:49.000Z ignorees_watermark=1
+[progress] late_events_log      batch=9    lignes=416    entree=   41.6/s traite=   46.7/s duree=8907 ms watermark=- ignorees_watermark=0
++----------+--------------+-----+
+|city      |status        |count|
++----------+--------------+-----+
+|Casablanca|CANCELLED     |55   |
+|Casablanca|ENDED         |336  |
+|Casablanca|FAULT_REPORTED|11   |
+|Casablanca|RESERVED      |730  |
+|Casablanca|UNLOCKED      |648  |
+|Marrakech |CANCELLED     |22   |
+|Marrakech |ENDED         |195  |
+|Marrakech |FAULT_REPORTED|10   |
+|Marrakech |RESERVED      |359  |
+|Marrakech |UNLOCKED      |318  |
+|Rabat     |CANCELLED     |15   |
+|Rabat     |ENDED         |146  |
+|Rabat     |FAULT_REPORTED|7    |
+|Rabat     |RESERVED      |291  |
+|Rabat     |UNLOCKED      |257  |
+|Tanger    |CANCELLED     |16   |
+|Tanger    |ENDED         |155  |
+|Tanger    |FAULT_REPORTED|5    |
+|Tanger    |RESERVED      |258  |
+|Tanger    |UNLOCKED      |229  |
++----------+--------------+-----+
+
+-------------------------------------------
+Batch: 10
+-------------------------------------------
++-------------------+-------------------+----------+-----+
+|window_start       |window_end         |city      |count|
++-------------------+-------------------+----------+-----+
+|2026-11-25 13:40:00|2026-11-25 13:45:00|Rabat     |459  |
+|2026-11-25 13:40:00|2026-11-25 13:45:00|Casablanca|1072 |
+|2026-11-25 13:40:00|2026-11-25 13:45:00|Tanger    |391  |
+|2026-11-25 13:30:00|2026-11-25 13:35:00|Tanger    |7    |
+|2026-11-25 13:30:00|2026-11-25 13:35:00|Casablanca|17   |
+|2026-11-25 13:30:00|2026-11-25 13:35:00|Rabat     |8    |
+|2026-11-25 13:40:00|2026-11-25 13:45:00|Marrakech |570  |
+|2026-11-25 13:30:00|2026-11-25 13:35:00|Marrakech |11   |
+|2026-11-25 13:35:00|2026-11-25 13:40:00|Rabat     |10   |
++-------------------+-------------------+----------+-----+
+
+[progress] city_status          batch=10   lignes=201    entree=   20.1/s traite=   73.7/s duree=2727 ms watermark=- ignorees_watermark=0
+[progress] windowed_watermark   batch=10   lignes=201    entree=   20.1/s traite=   72.0/s duree=2792 ms watermark=2026-11-25T13:33:59.000Z ignorees_watermark=1
+[progress] late_events_log      batch=10   lignes=406    entree=   40.6/s traite=  131.7/s duree=3082 ms watermark=- ignorees_watermark=0
+-------------------------------------------
+Batch: 13
+-------------------------------------------
++----------+----------+--------+------------+-------------+-----------+---------+-------------------+---------+------+
+|trip_id   |city      |status  |vehicle_type|start_station|end_station|price_mad|event_time         |partition|offset|
++----------+----------+--------+------------+-------------+-----------+---------+-------------------+---------+------+
+|T-61402060|Casablanca|UNLOCKED|EBIKE       |S-CAS-132    |NULL       |NULL     |2026-11-25 13:44:10|0        |1370  |
+|T-61402051|Casablanca|UNLOCKED|SCOOTER     |S-CAS-125    |NULL       |NULL     |2026-11-25 13:44:10|0        |1371  |
+|T-61400650|Marrakech |ENDED   |BIKE        |S-MAR-080    |S-MAR-065  |13.0     |2026-11-25 13:44:10|0        |1372  |
+|T-61402135|Rabat     |RESERVED|BIKE        |S-RAB-062    |NULL       |NULL     |2026-11-25 13:44:10|0        |1373  |
+|T-61401110|Marrakech |ENDED   |BIKE        |S-MAR-051    |S-MAR-044  |10.25    |2026-11-25 13:44:11|0        |1374  |
+|T-61402063|Casablanca|UNLOCKED|BIKE        |S-CAS-158    |NULL       |NULL     |2026-11-25 13:44:11|0        |1375  |
+|T-61402065|Tanger    |UNLOCKED|SCOOTER     |S-TNG-014    |NULL       |NULL     |2026-11-25 13:44:11|0        |1376  |
+|T-61402142|Rabat     |RESERVED|EBIKE       |S-RAB-009    |NULL       |NULL     |2026-11-25 13:44:11|0        |1377  |
++----------+----------+--------+------------+-------------+-----------+---------+-------------------+---------+------+
+only showing top 8 rows
+
+-------------------------------------------
+Batch: 11
+-------------------------------------------
++-------------------+-------------------+----------+-----+
+|window_start       |window_end         |city      |count|
++-------------------+-------------------+----------+-----+
+|2026-11-25 13:40:00|2026-11-25 13:45:00|Rabat     |492  |
+|2026-11-25 13:35:00|2026-11-25 13:40:00|Marrakech |14   |
+|2026-11-25 13:40:00|2026-11-25 13:45:00|Casablanca|1143 |
+|2026-11-25 13:40:00|2026-11-25 13:45:00|Tanger    |422  |
+|2026-11-25 13:30:00|2026-11-25 13:35:00|Tanger    |8    |
+|2026-11-25 13:30:00|2026-11-25 13:35:00|Casablanca|18   |
+|2026-11-25 13:40:00|2026-11-25 13:45:00|Marrakech |611  |
+|2026-11-25 13:30:00|2026-11-25 13:35:00|Marrakech |12   |
+|2026-11-25 13:35:00|2026-11-25 13:40:00|Rabat     |12   |
++-------------------+-------------------+----------+-----+
+
+[progress] raw_console          batch=13   lignes=182    entree=   18.2/s traite=  145.1/s duree=1254 ms watermark=- ignorees_watermark=0
+[batch 11] T-61402054 UNLOCKED        Casablanca event_time=13:30:56 arrive=13:44:14 retard=13m18s watermark=13:34:10 -> IGNORE (event_time < watermark)
+[batch 11] T-61401768 ENDED           Tanger     event_time=13:34:25 arrive=13:44:10 retard=9m45s watermark=13:34:10 -> accepte (encore au-dessus du watermark)
+[batch 11] T-61402169 RESERVED        Marrakech  event_time=13:34:47 arrive=13:44:15 retard=9m28s watermark=13:34:10 -> accepte (encore au-dessus du watermark)
+[batch 11] T-61402172 UNLOCKED        Rabat      event_time=13:36:58 arrive=13:44:19 retard=7m21s watermark=13:34:10 -> accepte (encore au-dessus du watermark)
+[batch 11] T-61402132 UNLOCKED        Marrakech  event_time=13:37:02 arrive=13:44:14 retard=7m12s watermark=13:34:10 -> accepte (encore au-dessus du watermark)
+[batch 11] T-61402145 RESERVED        Rabat      event_time=13:37:43 arrive=13:44:12 retard=6m29s watermark=13:34:10 -> accepte (encore au-dessus du watermark)
+[batch 11] T-61402139 RESERVED        Marrakech  event_time=13:40:59 arrive=13:44:11 retard=3m12s watermark=13:34:10 -> accepte (encore au-dessus du watermark)
+[progress] windowed_watermark   batch=11   lignes=182    entree=   18.2/s traite=   68.7/s duree=2648 ms watermark=2026-11-25T13:34:09.000Z ignorees_watermark=0
+-------------------------------------------
+Batch: 11
+-------------------------------------------
++----------+--------------+-----+
+|city      |status        |count|
++----------+--------------+-----+
+|Casablanca|CANCELLED     |56   |
+|Casablanca|ENDED         |354  |
+|Casablanca|FAULT_REPORTED|12   |
+|Casablanca|RESERVED      |756  |
+|Casablanca|UNLOCKED      |674  |
+|Marrakech |CANCELLED     |22   |
+|Marrakech |ENDED         |213  |
+|Marrakech |FAULT_REPORTED|10   |
+|Marrakech |RESERVED      |371  |
+|Marrakech |UNLOCKED      |331  |
+|Rabat     |CANCELLED     |15   |
+|Rabat     |ENDED         |154  |
+|Rabat     |FAULT_REPORTED|7    |
+|Rabat     |RESERVED      |307  |
+|Rabat     |UNLOCKED      |268  |
+|Tanger    |CANCELLED     |17   |
+|Tanger    |ENDED         |163  |
+|Tanger    |FAULT_REPORTED|5    |
+|Tanger    |RESERVED      |270  |
+|Tanger    |UNLOCKED      |240  |
++----------+--------------+-----+
+
+[progress] bronze               batch=7    lignes=382    entree=   19.1/s traite=   95.3/s duree=4009 ms watermark=- ignorees_watermark=0
+[progress] city_status          batch=11   lignes=182    entree=   18.2/s traite=   49.7/s duree=3660 ms watermark=- ignorees_watermark=0
+[progress] late_events_log      batch=11   lignes=360    entree=   36.0/s traite=   92.1/s duree=3910 ms watermark=- ignorees_watermark=0
+-------------------------------------------
+Batch: 14
+-------------------------------------------
++----------+----------+---------+------------+-------------+-----------+---------+-------------------+---------+------+
+|trip_id   |city      |status   |vehicle_type|start_station|end_station|price_mad|event_time         |partition|offset|
++----------+----------+---------+------------+-------------+-----------+---------+-------------------+---------+------+
+|T-61402198|Casablanca|RESERVED |BIKE        |S-CAS-037    |NULL       |NULL     |2026-11-25 13:44:20|0        |1430  |
+|T-61402199|Rabat     |RESERVED |SCOOTER     |S-RAB-016    |NULL       |NULL     |2026-11-25 13:44:20|0        |1431  |
+|T-61402169|Marrakech |CANCELLED|EBIKE       |S-MAR-046    |NULL       |NULL     |2026-11-25 13:44:20|0        |1432  |
+|T-61402097|Casablanca|UNLOCKED |SCOOTER     |S-CAS-139    |NULL       |NULL     |2026-11-25 13:44:20|0        |1433  |
+|T-61402176|Casablanca|UNLOCKED |EBIKE       |S-CAS-010    |NULL       |NULL     |2026-11-25 13:36:43|0        |1434  |
+|T-61402058|Casablanca|ENDED    |EBIKE       |S-CAS-077    |S-CAS-086  |10.0     |2026-11-25 13:44:21|0        |1435  |
+|T-61402125|Tanger    |UNLOCKED |EBIKE       |S-TNG-047    |NULL       |NULL     |2026-11-25 13:44:21|0        |1436  |
+|T-61402093|Marrakech |UNLOCKED |SCOOTER     |S-MAR-051    |NULL       |NULL     |2026-11-25 13:44:21|0        |1437  |
++----------+----------+---------+------------+-------------+-----------+---------+-------------------+---------+------+
+only showing top 8 rows
+
+-------------------------------------------
+Batch: 12
+-------------------------------------------
++-------------------+-------------------+----------+-----+
+|window_start       |window_end         |city      |count|
++-------------------+-------------------+----------+-----+
+|2026-11-25 13:35:00|2026-11-25 13:40:00|Tanger    |10   |
+|2026-11-25 13:40:00|2026-11-25 13:45:00|Rabat     |532  |
+|2026-11-25 13:35:00|2026-11-25 13:40:00|Casablanca|15   |
+|2026-11-25 13:40:00|2026-11-25 13:45:00|Casablanca|1222 |
+|2026-11-25 13:40:00|2026-11-25 13:45:00|Tanger    |455  |
+|2026-11-25 13:30:00|2026-11-25 13:35:00|Casablanca|19   |
+|2026-11-25 13:30:00|2026-11-25 13:35:00|Rabat     |9    |
+|2026-11-25 13:40:00|2026-11-25 13:45:00|Marrakech |647  |
++-------------------+-------------------+----------+-----+
+
+26/11/25 13:44:55 WARN ProcessingTimeExecutor: Current batch is falling behind. The trigger interval is 10000 milliseconds, but spent 25895 milliseconds
+[progress] raw_console          batch=14   lignes=194    entree=   19.4/s traite=  288.7/s duree=672 ms watermark=- ignorees_watermark=0
+[progress] windowed_watermark   batch=12   lignes=194    entree=   19.4/s traite=    7.5/s duree=25892 ms watermark=2026-11-25T13:34:19.000Z ignorees_watermark=0
+26/11/25 13:44:57 ERROR WriteToDataSourceV2Exec: Data source write support MicroBatchWrite[epoch: 15, writer: ConsoleWriter[numRows=8, truncate=false]] is aborting.
+26/11/25 13:44:57 ERROR WriteToDataSourceV2Exec: Data source write support MicroBatchWrite[epoch: 15, writer: ConsoleWriter[numRows=8, truncate=false]] aborted.
+26/11/25 13:44:58 ERROR FileFormatWriter: Aborting job 3ed1a3c9-b8e9-408e-a956-08e204178efe.
+java.lang.InterruptedException
+	at java.base/java.util.concurrent.locks.AbstractQueuedSynchronizer.acquireSharedInterruptibly(AbstractQueuedSynchronizer.java:1048)
+	at scala.concurrent.impl.Promise$DefaultPromise.tryAwait(Promise.scala:242)
+	at scala.concurrent.impl.Promise$DefaultPromise.ready(Promise.scala:258)
+	at scala.concurrent.impl.Promise$DefaultPromise.ready(Promise.scala:187)
+	at org.apache.spark.util.ThreadUtils$.awaitReady(ThreadUtils.scala:342)
+	at org.apache.spark.scheduler.DAGScheduler.runJob(DAGScheduler.scala:980)
+	at org.apache.spark.SparkContext.runJob(SparkContext.scala:2393)
+	at org.apache.spark.sql.execution.datasources.FileFormatWriter$.$anonfun$executeWrite$1(FileFormatWriter.scala:241)
+	at org.apache.spark.sql.execution.datasources.FileFormatWriter$.writeAndCommit(FileFormatWriter.scala:271)
+	at org.apache.spark.sql.execution.datasources.FileFormatWriter$.executeWrite(FileFormatWriter.scala:212)
+	at org.apache.spark.sql.execution.datasources.FileFormatWriter$.write(FileFormatWriter.scala:193)
+	at org.apache.spark.sql.execution.streaming.FileStreamSink.addBatch(FileStreamSink.scala:171)
+	at org.apache.spark.sql.execution.streaming.MicroBatchExecution.$anonfun$runBatch$17(MicroBatchExecution.scala:732)
+	at org.apache.spark.sql.execution.SQLExecution$.$anonfun$withNewExecutionId$6(SQLExecution.scala:125)
+	at org.apache.spark.sql.execution.SQLExecution$.withSQLConfPropagated(SQLExecution.scala:201)
+	at org.apache.spark.sql.execution.SQLExecution$.$anonfun$withNewExecutionId$1(SQLExecution.scala:108)
+	at org.apache.spark.sql.SparkSession.withActive(SparkSession.scala:900)
+	at org.apache.spark.sql.execution.SQLExecution$.withNewExecutionId(SQLExecution.scala:66)
+	at org.apache.spark.sql.execution.streaming.MicroBatchExecution.$anonfun$runBatch$16(MicroBatchExecution.scala:729)
+	at org.apache.spark.sql.execution.streaming.ProgressReporter.reportTimeTaken(ProgressReporter.scala:427)
+	at org.apache.spark.sql.execution.streaming.ProgressReporter.reportTimeTaken$(ProgressReporter.scala:425)
+	at org.apache.spark.sql.execution.streaming.StreamExecution.reportTimeTaken(StreamExecution.scala:67)
+	at org.apache.spark.sql.execution.streaming.MicroBatchExecution.runBatch(MicroBatchExecution.scala:729)
+	at org.apache.spark.sql.execution.streaming.MicroBatchExecution.$anonfun$runActivatedStream$2(MicroBatchExecution.scala:286)
+	at scala.runtime.java8.JFunction0$mcV$sp.apply(JFunction0$mcV$sp.java:23)
+	at org.apache.spark.sql.execution.streaming.ProgressReporter.reportTimeTaken(ProgressReporter.scala:427)
+	at org.apache.spark.sql.execution.streaming.ProgressReporter.reportTimeTaken$(ProgressReporter.scala:425)
+	at org.apache.spark.sql.execution.streaming.StreamExecution.reportTimeTaken(StreamExecution.scala:67)
+	at org.apache.spark.sql.execution.streaming.MicroBatchExecution.$anonfun$runActivatedStream$1(MicroBatchExecution.scala:249)
+	at org.apache.spark.sql.execution.streaming.ProcessingTimeExecutor.execute(TriggerExecutor.scala:67)
+	at org.apache.spark.sql.execution.streaming.MicroBatchExecution.runActivatedStream(MicroBatchExecution.scala:239)
+	at org.apache.spark.sql.execution.streaming.StreamExecution.$anonfun$runStream$1(StreamExecution.scala:311)
+	at scala.runtime.java8.JFunction0$mcV$sp.apply(JFunction0$mcV$sp.java:23)
+	at org.apache.spark.sql.SparkSession.withActive(SparkSession.scala:900)
+	at org.apache.spark.sql.execution.streaming.StreamExecution.org$apache$spark$sql$execution$streaming$StreamExecution$$runStream(StreamExecution.scala:289)
+	at org.apache.spark.sql.execution.streaming.StreamExecution$$anon$1.$anonfun$run$1(StreamExecution.scala:211)
+	at scala.runtime.java8.JFunction0$mcV$sp.apply(JFunction0$mcV$sp.java:23)
+	at org.apache.spark.JobArtifactSet$.withActiveJobArtifactState(JobArtifactSet.scala:94)
+	at org.apache.spark.sql.execution.streaming.StreamExecution$$anon$1.run(StreamExecution.scala:211)
+26/11/25 13:44:58 WARN TaskSetManager: Lost task 2.0 in stage 149.0 (TID 436) (172.21.0.7 executor 0): java.lang.IllegalStateException: Error reading delta file file:/tmp/temporary-03be2750-597a-4013-811f-e55f14c01584/state/0/2/1.delta of HDFSStateStoreProvider[id = (op=0,part=2),dir = file:/tmp/temporary-03be2750-597a-4013-811f-e55f14c01584/state/0/2]: file:/tmp/temporary-03be2750-597a-4013-811f-e55f14c01584/state/0/2/1.delta does not exist
+	at org.apache.spark.sql.execution.streaming.state.HDFSBackedStateStoreProvider.updateFromDeltaFile(HDFSBackedStateStoreProvider.scala:464)
+	at org.apache.spark.sql.execution.streaming.state.HDFSBackedStateStoreProvider.$anonfun$loadMap$4(HDFSBackedStateStoreProvider.scala:420)
+	at scala.runtime.java8.JFunction1$mcVJ$sp.apply(JFunction1$mcVJ$sp.java:23)
+	at scala.collection.immutable.NumericRange.foreach(NumericRange.scala:75)
+	at org.apache.spark.sql.execution.streaming.state.HDFSBackedStateStoreProvider.$anonfun$loadMap$2(HDFSBackedStateStoreProvider.scala:419)
+	at org.apache.spark.util.Utils$.timeTakenMs(Utils.scala:552)
+	at org.apache.spark.sql.execution.streaming.state.HDFSBackedStateStoreProvider.loadMap(HDFSBackedStateStoreProvider.scala:391)
+	at org.apache.spark.sql.execution.streaming.state.HDFSBackedStateStoreProvider.getLoadedMapForStore(HDFSBackedStateStoreProvider.scala:224)
+	at org.apache.spark.sql.execution.streaming.state.HDFSBackedStateStoreProvider.getReadStore(HDFSBackedStateStoreProvider.scala:215)
+	at org.apache.spark.sql.execution.streaming.state.StateStore$.getReadOnly(StateStore.scala:492)
+	at org.apache.spark.sql.execution.streaming.state.ReadStateStoreRDD.compute(StateStoreRDD.scala:92)
+	at org.apache.spark.rdd.RDD.computeOrReadCheckpoint(RDD.scala:367)
+	at org.apache.spark.rdd.RDD.iterator(RDD.scala:331)
+	at org.apache.spark.rdd.MapPartitionsRDD.compute(MapPartitionsRDD.scala:52)
+	at org.apache.spark.rdd.RDD.computeOrReadCheckpoint(RDD.scala:367)
+	at org.apache.spark.rdd.RDD.iterator(RDD.scala:331)
+	at org.apache.spark.sql.execution.streaming.state.StateStoreRDD.compute(StateStoreRDD.scala:123)
+	at org.apache.spark.rdd.RDD.computeOrReadCheckpoint(RDD.scala:367)
+	at org.apache.spark.rdd.RDD.iterator(RDD.scala:331)
+	at org.apache.spark.rdd.MapPartitionsRDD.compute(MapPartitionsRDD.scala:52)
+	at org.apache.spark.rdd.RDD.computeOrReadCheckpoint(RDD.scala:367)
+	at org.apache.spark.rdd.RDD.iterator(RDD.scala:331)
+	at org.apache.spark.rdd.MapPartitionsRDD.compute(MapPartitionsRDD.scala:52)
+	at org.apache.spark.rdd.RDD.computeOrReadCheckpoint(RDD.scala:367)
+	at org.apache.spark.rdd.RDD.iterator(RDD.scala:331)
+	at org.apache.spark.shuffle.ShuffleWriteProcessor.write(ShuffleWriteProcessor.scala:59)
+	at org.apache.spark.scheduler.ShuffleMapTask.runTask(ShuffleMapTask.scala:104)
+	at org.apache.spark.scheduler.ShuffleMapTask.runTask(ShuffleMapTask.scala:54)
+	at org.apache.spark.TaskContext.runTaskWithListeners(TaskContext.scala:166)
+	at org.apache.spark.scheduler.Task.run(Task.scala:141)
+	at org.apache.spark.executor.Executor$TaskRunner.$anonfun$run$4(Executor.scala:620)
+	at org.apache.spark.util.SparkErrorUtils.tryWithSafeFinally(SparkErrorUtils.scala:64)
+	at org.apache.spark.util.SparkErrorUtils.tryWithSafeFinally$(SparkErrorUtils.scala:61)
+	at org.apache.spark.util.Utils$.tryWithSafeFinally(Utils.scala:94)
+	at org.apache.spark.executor.Executor$TaskRunner.run(Executor.scala:623)
+	at java.base/java.util.concurrent.ThreadPoolExecutor.runWorker(ThreadPoolExecutor.java:1136)
+	at java.base/java.util.concurrent.ThreadPoolExecutor$Worker.run(ThreadPoolExecutor.java:635)
+	at java.base/java.lang.Thread.run(Thread.java:840)
+Caused by: java.io.FileNotFoundException: File file:/tmp/temporary-03be2750-597a-4013-811f-e55f14c01584/state/0/2/1.delta does not exist
+	at org.apache.hadoop.fs.RawLocalFileSystem.deprecatedGetFileStatus(RawLocalFileSystem.java:779)
+	at org.apache.hadoop.fs.RawLocalFileSystem.getFileLinkStatusInternal(RawLocalFileSystem.java:1100)
+	at org.apache.hadoop.fs.RawLocalFileSystem.getFileStatus(RawLocalFileSystem.java:769)
+	at org.apache.hadoop.fs.RawLocalFileSystem.open(RawLocalFileSystem.java:274)
+	at org.apache.hadoop.fs.DelegateToFileSystem.open(DelegateToFileSystem.java:192)
+	at org.apache.hadoop.fs.AbstractFileSystem.open(AbstractFileSystem.java:670)
+	at org.apache.hadoop.fs.FilterFs.open(FilterFs.java:227)
+	at org.apache.hadoop.fs.FileContext$6.next(FileContext.java:874)
+	at org.apache.hadoop.fs.FileContext$6.next(FileContext.java:870)
+	at org.apache.hadoop.fs.FSLinkResolver.resolve(FSLinkResolver.java:90)
+	at org.apache.hadoop.fs.FileContext.open(FileContext.java:876)
+	at org.apache.spark.sql.execution.streaming.AbstractFileContextBasedCheckpointFileManager.open(CheckpointFileManager.scala:323)
+	at org.apache.spark.sql.execution.streaming.state.HDFSBackedStateStoreProvider.updateFromDeltaFile(HDFSBackedStateStoreProvider.scala:460)
+	... 37 more
+
+26/11/25 13:44:58 ERROR WriteToDataSourceV2Exec: Data source write support MicroBatchWrite[epoch: 12, writer: ConsoleWriter[numRows=30, truncate=false]] is aborting.
+26/11/25 13:44:58 ERROR WriteToDataSourceV2Exec: Data source write support MicroBatchWrite[epoch: 12, writer: ConsoleWriter[numRows=30, truncate=false]] aborted.
+26/11/25 13:44:58 WARN TaskSetManager: Lost task 0.0 in stage 152.0 (TID 442) (172.21.0.7 executor 0): TaskKilled (Stage cancelled: Job 88 cancelled part of cancelled job group a972af77-30e8-4d30-a23c-4d10ec5c8c74)
+26/11/25 13:44:58 ERROR WriteToDataSourceV2Exec: Data source write support MicroBatchWrite[epoch: 13, writer: ConsoleWriter[numRows=20, truncate=false]] is aborting.
+26/11/25 13:44:58 ERROR WriteToDataSourceV2Exec: Data source write support MicroBatchWrite[epoch: 13, writer: ConsoleWriter[numRows=20, truncate=false]] aborted.
+26/11/25 13:44:58 WARN TaskSetManager: Lost task 0.0 in stage 153.0 (TID 444) (172.21.0.7 executor 0): TaskKilled (Stage cancelled: Job 89 cancelled part of cancelled job group 70805299-5e7a-4a3b-a478-07f458a114d9)
+26/11/25 13:44:59 WARN TaskSetManager: Lost task 2.1 in stage 149.0 (TID 443) (172.21.0.9 executor 1): TaskKilled (Stage cancelled: Job 86 cancelled part of cancelled job group 4a75f5bd-1546-4e56-9dfb-aa672506fe8f)
+
+==========================================================================================
+  Arret des requetes
+==========================================================================================

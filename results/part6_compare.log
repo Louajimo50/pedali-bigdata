@@ -1,0 +1,43 @@
+
+==========================================================================================
+  Degres : GraphFrames vs GraphX
+==========================================================================================
+stations comparees : 400
+  inDegree   ecart max = 0 | stations differentes = 0
+  outDegree  ecart max = 0 | stations differentes = 0
+  degree     ecart max = 0 | stations differentes = 0
+  in_trips   ecart max = 0 | stations differentes = 0
+  out_trips  ecart max = 0 | stations differentes = 0
+
+==========================================================================================
+  PageRank : GraphFrames vs GraphX (meme graphe, 20 iterations, reset 0.15)
+==========================================================================================
+somme des scores : GraphFrames = 400.00, GraphX = 400.00 (nombre de sommets = 400)
+ecart absolu max apres normalisation : 1.25e-09
+correlation de Pearson  : 1.000000
+correlation de Spearman : 1.000000
+Spearman PageRank non pondere vs pondere (GraphX multigraphe) : 0.938
+top 10 identiques : True
+ rang                              GraphFrames            GraphX                      GraphX pondere
+    1            S-RAB-004 Rabat-Agdal (2.203) S-RAB-004 (2.203)      S-CAS-006 Casa-Port 02 (2.476)
+    2           S-CAS-007 Casa-Port 03 (2.088) S-CAS-007 (2.088)       S-RAB-004 Rabat-Agdal (2.452)
+    3           S-CAS-006 Casa-Port 02 (1.925) S-CAS-006 (1.925) S-MAR-001 Gare de Marrakech (2.401)
+    4         S-RAB-002 Rabat-Ville 02 (1.919) S-RAB-002 (1.919)    S-RAB-002 Rabat-Ville 02 (2.357)
+    5           S-CAS-008 Casa-Port 04 (1.917) S-CAS-008 (1.917)       S-RAB-001 Rabat-Ville (2.327)
+    6      S-MAR-001 Gare de Marrakech (1.893) S-MAR-001 (1.893)      S-MAR-004 Jemaa el-Fna (2.280)
+    7            S-RAB-001 Rabat-Ville (1.889) S-RAB-001 (1.889)      S-MAR-014 Palais Bahia (2.249)
+    8            S-CAS-039 Gauthier 08 (1.872) S-CAS-039 (1.872)  S-MAR-010 Jardin Majorelle (2.246)
+    9            S-CAS-037 Gauthier 06 (1.847) S-CAS-037 (1.847)      S-CAS-007 Casa-Port 03 (2.241)
+   10 S-TNG-008 Centre-ville - Bd Past (1.827) S-TNG-008 (1.827)      S-CAS-008 Casa-Port 04 (2.155)
+
+==========================================================================================
+  Temps d'execution
+==========================================================================================
+etape                      GraphFrames      GraphX
+degres                          4.98 s      2.42 s
+PageRank (20 it.)              21.53 s      6.66 s
+motif aller-retour              3.47 s         -  
+motif boucle 3 stations         2.00 s         -  
+composantes connexes               -        0.64 s
+plus courts chemins                -        0.73 s
+  -> /opt/pedali/results/part6_comparison.txt

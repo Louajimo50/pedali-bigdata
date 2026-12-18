@@ -1,0 +1,17 @@
+== kafka-consumer-groups.sh --describe ==
+pedali-silver_trips_clean
+pedali-gold_kpi_city_10min
+pedali-gold_user_sessions
+
+GROUP                     TOPIC           PARTITION  CURRENT-OFFSET  LOG-END-OFFSET  LAG             CONSUMER-ID     HOST            CLIENT-ID
+pedali-silver_trips_clean trips           2          16602           16660           58              -               -               -
+pedali-silver_trips_clean trips           1          16679           16733           54              -               -               -
+pedali-silver_trips_clean trips           0          16790           16846           56              -               -               -
+GROUP                      TOPIC           PARTITION  CURRENT-OFFSET  LOG-END-OFFSET  LAG             CONSUMER-ID     HOST            CLIENT-ID
+pedali-gold_kpi_city_10min trips           2          4991            16671           11680           -               -               -
+pedali-gold_kpi_city_10min trips           1          5040            16743           11703           -               -               -
+pedali-gold_kpi_city_10min trips           0          4965            16858           11893           -               -               -
+GROUP                     TOPIC           PARTITION  CURRENT-OFFSET  LOG-END-OFFSET  LAG             CONSUMER-ID     HOST            CLIENT-ID
+pedali-gold_user_sessions trips           2          1673            16680           15007           -               -               -
+pedali-gold_user_sessions trips           1          1681            16760           15079           -               -               -
+pedali-gold_user_sessions trips           0          1645            16865           15220           -               -               -

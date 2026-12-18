@@ -1,0 +1,69 @@
+26/11/25 14:46:17 WARN ResolveWriteToStream: spark.sql.adaptive.enabled is not supported in streaming DataFrames/Datasets and will be disabled.
+[listener] demarrage silver_trips_clean id=bb00d0be-f312-4c0c-8bb5-d5aa09da15be runId=3afb4113-96d2-484e-b3e7-4d11d76992dc
+26/11/25 14:46:19 WARN OffsetSeqMetadata: Updating the value of conf 'spark.sql.shuffle.partitions' in current session from '2' to '4'.
+26/11/25 14:46:20 WARN ResolveWriteToStream: spark.sql.adaptive.enabled is not supported in streaming DataFrames/Datasets and will be disabled.
+[listener] demarrage gold_kpi_city_10min id=b663678b-257a-4675-97d0-943fff574777 runId=e00b52ef-36df-4d3b-aad9-1af4354d35e4
+26/11/25 14:46:25 WARN OffsetSeqMetadata: Updating the value of conf 'spark.sql.shuffle.partitions' in current session from '2' to '4'.
+
+==========================================================================================
+  Pipeline demarre : silver_trips_clean, gold_kpi_city_10min
+==========================================================================================
+Spark UI : http://localhost:4040/StreamingQuery/  |  Ctrl+C pour arreter proprement
+26/11/25 14:48:30 WARN ProcessingTimeExecutor: Current batch is falling behind. The trigger interval is 20000 milliseconds, but spent 131257 milliseconds
+[14:48:44] silver_trips_clean     batch=2    lignes=1135   debit=    8.7 l/s latence=131155 ms etat=10871  ignorees_wm=3   wm=2026-11-25T13:39:12.000Z
+26/11/25 14:49:15 WARN ProcessingTimeExecutor: Current batch is falling behind. The trigger interval is 20000 milliseconds, but spent 44627 milliseconds
+[14:49:28] silver_trips_clean     batch=3    lignes=4999   debit=  112.1 l/s latence= 44608 ms etat=15706  ignorees_wm=54  wm=2026-11-25T13:40:08.000Z
+26/11/25 14:49:39 WARN ProcessingTimeExecutor: Current batch is falling behind. The trigger interval is 20000 milliseconds, but spent 24747 milliseconds
+26/11/25 14:49:40 WARN SparkStringUtils: Truncated the string representation of a plan since it was too large. This behavior can be adjusted by setting 'spark.sql.debug.maxToStringFields'.
+[14:49:40] silver_trips_clean     batch=4    lignes=4999   debit=  202.3 l/s latence= 24708 ms etat=20493  ignorees_wm=1   wm=2026-11-25T13:44:26.000Z
+[14:50:00] silver_trips_clean     batch=5    lignes=4999   debit=  300.7 l/s latence= 16625 ms etat=25200  ignorees_wm=2   wm=2026-11-25T13:48:38.000Z
+[14:50:11] silver_trips_clean     batch=6    lignes=4999   debit=  388.4 l/s latence= 12872 ms etat=27509  ignorees_wm=3   wm=2026-11-25T13:52:51.000Z
+26/11/25 14:50:40 WARN ProcessingTimeExecutor: Current batch is falling behind. The trigger interval is 20000 milliseconds, but spent 31524 milliseconds
+[14:50:41] silver_trips_clean     batch=7    lignes=4998   debit=  162.0 l/s latence= 30859 ms etat=27956  ignorees_wm=2   wm=2026-11-25T13:56:55.000Z
+26/11/25 14:52:06 ERROR FileFormatWriter: Aborting job ee15fab7-750a-4baf-b922-9d50c18949c1.
+java.lang.InterruptedException
+	at java.base/java.util.concurrent.locks.AbstractQueuedSynchronizer.acquireSharedInterruptibly(AbstractQueuedSynchronizer.java:1048)
+	at scala.concurrent.impl.Promise$DefaultPromise.tryAwait(Promise.scala:242)
+	at scala.concurrent.impl.Promise$DefaultPromise.ready(Promise.scala:258)
+	at scala.concurrent.impl.Promise$DefaultPromise.ready(Promise.scala:187)
+	at org.apache.spark.util.ThreadUtils$.awaitReady(ThreadUtils.scala:342)
+	at org.apache.spark.scheduler.DAGScheduler.runJob(DAGScheduler.scala:980)
+	at org.apache.spark.SparkContext.runJob(SparkContext.scala:2393)
+	at org.apache.spark.sql.execution.datasources.FileFormatWriter$.$anonfun$executeWrite$1(FileFormatWriter.scala:241)
+	at org.apache.spark.sql.execution.datasources.FileFormatWriter$.writeAndCommit(FileFormatWriter.scala:271)
+	at org.apache.spark.sql.execution.datasources.FileFormatWriter$.executeWrite(FileFormatWriter.scala:212)
+	at org.apache.spark.sql.execution.datasources.FileFormatWriter$.write(FileFormatWriter.scala:193)
+	at org.apache.spark.sql.execution.streaming.FileStreamSink.addBatch(FileStreamSink.scala:171)
+	at org.apache.spark.sql.execution.streaming.MicroBatchExecution.$anonfun$runBatch$17(MicroBatchExecution.scala:732)
+	at org.apache.spark.sql.execution.SQLExecution$.$anonfun$withNewExecutionId$6(SQLExecution.scala:125)
+	at org.apache.spark.sql.execution.SQLExecution$.withSQLConfPropagated(SQLExecution.scala:201)
+	at org.apache.spark.sql.execution.SQLExecution$.$anonfun$withNewExecutionId$1(SQLExecution.scala:108)
+	at org.apache.spark.sql.SparkSession.withActive(SparkSession.scala:900)
+	at org.apache.spark.sql.execution.SQLExecution$.withNewExecutionId(SQLExecution.scala:66)
+	at org.apache.spark.sql.execution.streaming.MicroBatchExecution.$anonfun$runBatch$16(MicroBatchExecution.scala:729)
+	at org.apache.spark.sql.execution.streaming.ProgressReporter.reportTimeTaken(ProgressReporter.scala:427)
+	at org.apache.spark.sql.execution.streaming.ProgressReporter.reportTimeTaken$(ProgressReporter.scala:425)
+	at org.apache.spark.sql.execution.streaming.StreamExecution.reportTimeTaken(StreamExecution.scala:67)
+	at org.apache.spark.sql.execution.streaming.MicroBatchExecution.runBatch(MicroBatchExecution.scala:729)
+	at org.apache.spark.sql.execution.streaming.MicroBatchExecution.$anonfun$runActivatedStream$2(MicroBatchExecution.scala:286)
+	at scala.runtime.java8.JFunction0$mcV$sp.apply(JFunction0$mcV$sp.java:23)
+	at org.apache.spark.sql.execution.streaming.ProgressReporter.reportTimeTaken(ProgressReporter.scala:427)
+	at org.apache.spark.sql.execution.streaming.ProgressReporter.reportTimeTaken$(ProgressReporter.scala:425)
+	at org.apache.spark.sql.execution.streaming.StreamExecution.reportTimeTaken(StreamExecution.scala:67)
+	at org.apache.spark.sql.execution.streaming.MicroBatchExecution.$anonfun$runActivatedStream$1(MicroBatchExecution.scala:249)
+	at org.apache.spark.sql.execution.streaming.ProcessingTimeExecutor.execute(TriggerExecutor.scala:67)
+	at org.apache.spark.sql.execution.streaming.MicroBatchExecution.runActivatedStream(MicroBatchExecution.scala:239)
+	at org.apache.spark.sql.execution.streaming.StreamExecution.$anonfun$runStream$1(StreamExecution.scala:311)
+	at scala.runtime.java8.JFunction0$mcV$sp.apply(JFunction0$mcV$sp.java:23)
+	at org.apache.spark.sql.SparkSession.withActive(SparkSession.scala:900)
+	at org.apache.spark.sql.execution.streaming.StreamExecution.org$apache$spark$sql$execution$streaming$StreamExecution$$runStream(StreamExecution.scala:289)
+	at org.apache.spark.sql.execution.streaming.StreamExecution$$anon$1.$anonfun$run$1(StreamExecution.scala:211)
+	at scala.runtime.java8.JFunction0$mcV$sp.apply(JFunction0$mcV$sp.java:23)
+	at org.apache.spark.JobArtifactSet$.withActiveJobArtifactState(JobArtifactSet.scala:94)
+	at org.apache.spark.sql.execution.streaming.StreamExecution$$anon$1.run(StreamExecution.scala:211)
+[listener] fin bb00d0be-f312-4c0c-8bb5-d5aa09da15be exception=None
+
+==========================================================================================
+  Requetes arretees - le prochain lancement reprendra aux offsets du checkpoint
+==========================================================================================
+[listener] fin b663678b-257a-4675-97d0-943fff574777 exception=None

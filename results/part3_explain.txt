@@ -1,0 +1,145 @@
+=== Jointure par defaut (stations diffuse) ===
+== Parsed Logical Plan ==
+'Sort ['city ASC NULLS FIRST, 'revenue_mad DESC NULLS LAST], true
++- Aggregate [zone_type#30, city#6], [zone_type#30, city#6, count(1) AS ended_trips#601L, round(sum(price_mad#11), 2) AS revenue_mad#603, round((avg(duration_s#8) / cast(60 as double)), 1) AS avg_duration_min#605]
+   +- Join Inner, (start_station#4 = station_id#26)
+      :- Filter (status#7 = ENDED)
+      :  +- Deduplicate [trip_id#0, status#7]
+      :     +- Filter (isnotnull(trip_id#0) AND isnotnull(event_time#12))
+      :        +- Relation [trip_id#0,user_id#1,vehicle_id#2,vehicle_type#3,start_station#4,end_station#5,city#6,status#7,duration_s#8,distance_km#9,battery_pct#10,price_mad#11,event_time#12] json
+      +- Project [station_id#26, district#29, zone_type#30, capacity#31]
+         +- Relation [station_id#26,name#27,city#28,district#29,zone_type#30,capacity#31,lat#32,lon#33] json
+
+== Analyzed Logical Plan ==
+zone_type: string, city: string, ended_trips: bigint, revenue_mad: double, avg_duration_min: double
+Sort [city#6 ASC NULLS FIRST, revenue_mad#603 DESC NULLS LAST], true
++- Aggregate [zone_type#30, city#6], [zone_type#30, city#6, count(1) AS ended_trips#601L, round(sum(price_mad#11), 2) AS revenue_mad#603, round((avg(duration_s#8) / cast(60 as double)), 1) AS avg_duration_min#605]
+   +- Join Inner, (start_station#4 = station_id#26)
+      :- Filter (status#7 = ENDED)
+      :  +- Deduplicate [trip_id#0, status#7]
+      :     +- Filter (isnotnull(trip_id#0) AND isnotnull(event_time#12))
+      :        +- Relation [trip_id#0,user_id#1,vehicle_id#2,vehicle_type#3,start_station#4,end_station#5,city#6,status#7,duration_s#8,distance_km#9,battery_pct#10,price_mad#11,event_time#12] json
+      +- Project [station_id#26, district#29, zone_type#30, capacity#31]
+         +- Relation [station_id#26,name#27,city#28,district#29,zone_type#30,capacity#31,lat#32,lon#33] json
+
+== Optimized Logical Plan ==
+Sort [city#739 ASC NULLS FIRST, revenue_mad#603 DESC NULLS LAST], true
++- Aggregate [zone_type#30, city#739], [zone_type#30, city#739, count(1) AS ended_trips#601L, round(sum(price_mad#747), 2) AS revenue_mad#603, round((avg(duration_s#741) / 60.0), 1) AS avg_duration_min#605]
+   +- Project [city#739, duration_s#741, price_mad#747, zone_type#30]
+      +- Join Inner, (start_station#735 = station_id#26)
+         :- Filter isnotnull(start_station#735)
+         :  +- Aggregate [trip_id#0, status#7], [first(start_station#4, false) AS start_station#735, first(city#6, false) AS city#739, first(duration_s#8, false) AS duration_s#741, first(price_mad#11, false) AS price_mad#747]
+         :     +- Project [trip_id#0, start_station#4, city#6, status#7, duration_s#8, price_mad#11]
+         :        +- Filter (isnotnull(status#7) AND ((isnotnull(trip_id#0) AND isnotnull(event_time#12)) AND (status#7 = ENDED)))
+         :           +- Relation [trip_id#0,user_id#1,vehicle_id#2,vehicle_type#3,start_station#4,end_station#5,city#6,status#7,duration_s#8,distance_km#9,battery_pct#10,price_mad#11,event_time#12] json
+         +- Project [station_id#26, zone_type#30]
+            +- Filter isnotnull(station_id#26)
+               +- Relation [station_id#26,name#27,city#28,district#29,zone_type#30,capacity#31,lat#32,lon#33] json
+
+== Physical Plan ==
+AdaptiveSparkPlan isFinalPlan=true
++- == Final Plan ==
+   *(6) Sort [city#739 ASC NULLS FIRST, revenue_mad#603 DESC NULLS LAST], true, 0
+   +- AQEShuffleRead coalesced
+      +- ShuffleQueryStage 3
+         +- Exchange rangepartitioning(city#739 ASC NULLS FIRST, revenue_mad#603 DESC NULLS LAST, 6), ENSURE_REQUIREMENTS, [plan_id=1563]
+            +- *(5) HashAggregate(keys=[zone_type#30, city#739], functions=[count(1), sum(price_mad#747), avg(duration_s#741)], output=[zone_type#30, city#739, ended_trips#601L, revenue_mad#603, avg_duration_min#605])
+               +- AQEShuffleRead coalesced
+                  +- ShuffleQueryStage 2
+                     +- Exchange hashpartitioning(zone_type#30, city#739, 6), ENSURE_REQUIREMENTS, [plan_id=1522]
+                        +- *(4) HashAggregate(keys=[zone_type#30, city#739], functions=[partial_count(1), partial_sum(price_mad#747), partial_avg(duration_s#741)], output=[zone_type#30, city#739, count#652L, sum#753, sum#754, count#755L])
+                           +- *(4) Project [city#739, duration_s#741, price_mad#747, zone_type#30]
+                              +- *(4) BroadcastHashJoin [start_station#735], [station_id#26], Inner, BuildRight, false
+                                 :- *(4) Filter isnotnull(start_station#735)
+                                 :  +- SortAggregate(key=[trip_id#0, status#7], functions=[first(start_station#4, false), first(city#6, false), first(duration_s#8, false), first(price_mad#11, false)], output=[start_station#735, city#739, duration_s#741, price_mad#747])
+                                 :     +- *(3) Sort [trip_id#0 ASC NULLS FIRST, status#7 ASC NULLS FIRST], false, 0
+                                 :        +- AQEShuffleRead coalesced
+                                 :           +- ShuffleQueryStage 0
+                                 :              +- Exchange hashpartitioning(trip_id#0, status#7, 6), ENSURE_REQUIREMENTS, [plan_id=1401]
+                                 :                 +- SortAggregate(key=[trip_id#0, status#7], functions=[partial_first(start_station#4, false), partial_first(city#6, false), partial_first(duration_s#8, false), partial_first(price_mad#11, false)], output=[trip_id#0, status#7, first#764, valueSet#765, first#766, valueSet#767, first#768, valueSet#769, first#770, valueSet#771])
+                                 :                    +- *(1) Sort [trip_id#0 ASC NULLS FIRST, status#7 ASC NULLS FIRST], false, 0
+                                 :                       +- *(1) Project [trip_id#0, start_station#4, city#6, status#7, duration_s#8, price_mad#11]
+                                 :                          +- *(1) Filter (((isnotnull(status#7) AND isnotnull(trip_id#0)) AND isnotnull(event_time#12)) AND (status#7 = ENDED))
+                                 :                             +- FileScan json [trip_id#0,start_station#4,city#6,status#7,duration_s#8,price_mad#11,event_time#12] Batched: false, DataFilters: [isnotnull(status#7), isnotnull(trip_id#0), isnotnull(event_time#12), (status#7 = ENDED)], Format: JSON, Location: InMemoryFileIndex(1 paths)[s3a://lake/bronze/history/trips_history.jsonl], PartitionFilters: [], PushedFilters: [IsNotNull(status), IsNotNull(trip_id), IsNotNull(event_time), EqualTo(status,ENDED)], ReadSchema: struct<trip_id:string,start_station:string,city:string,status:string,duration_s:int,price_mad:dou...
+                                 +- BroadcastQueryStage 1
+                                    +- BroadcastExchange HashedRelationBroadcastMode(List(input[0, string, false]),false), [plan_id=1421]
+                                       +- *(2) Filter isnotnull(station_id#26)
+                                          +- FileScan json [station_id#26,zone_type#30] Batched: false, DataFilters: [isnotnull(station_id#26)], Format: JSON, Location: InMemoryFileIndex(1 paths)[s3a://lake/ref/stations/stations.json], PartitionFilters: [], PushedFilters: [IsNotNull(station_id)], ReadSchema: struct<station_id:string,zone_type:string>
++- == Initial Plan ==
+   Sort [city#739 ASC NULLS FIRST, revenue_mad#603 DESC NULLS LAST], true, 0
+   +- Exchange rangepartitioning(city#739 ASC NULLS FIRST, revenue_mad#603 DESC NULLS LAST, 6), ENSURE_REQUIREMENTS, [plan_id=1360]
+      +- HashAggregate(keys=[zone_type#30, city#739], functions=[count(1), sum(price_mad#747), avg(duration_s#741)], output=[zone_type#30, city#739, ended_trips#601L, revenue_mad#603, avg_duration_min#605])
+         +- Exchange hashpartitioning(zone_type#30, city#739, 6), ENSURE_REQUIREMENTS, [plan_id=1357]
+            +- HashAggregate(keys=[zone_type#30, city#739], functions=[partial_count(1), partial_sum(price_mad#747), partial_avg(duration_s#741)], output=[zone_type#30, city#739, count#652L, sum#753, sum#754, count#755L])
+               +- Project [city#739, duration_s#741, price_mad#747, zone_type#30]
+                  +- BroadcastHashJoin [start_station#735], [station_id#26], Inner, BuildRight, false
+                     :- Filter isnotnull(start_station#735)
+                     :  +- SortAggregate(key=[trip_id#0, status#7], functions=[first(start_station#4, false), first(city#6, false), first(duration_s#8, false), first(price_mad#11, false)], output=[start_station#735, city#739, duration_s#741, price_mad#747])
+                     :     +- Sort [trip_id#0 ASC NULLS FIRST, status#7 ASC NULLS FIRST], false, 0
+                     :        +- Exchange hashpartitioning(trip_id#0, status#7, 6), ENSURE_REQUIREMENTS, [plan_id=1347]
+                     :           +- SortAggregate(key=[trip_id#0, status#7], functions=[partial_first(start_station#4, false), partial_first(city#6, false), partial_first(duration_s#8, false), partial_first(price_mad#11, false)], output=[trip_id#0, status#7, first#764, valueSet#765, first#766, valueSet#767, first#768, valueSet#769, first#770, valueSet#771])
+                     :              +- Sort [trip_id#0 ASC NULLS FIRST, status#7 ASC NULLS FIRST], false, 0
+                     :                 +- Project [trip_id#0, start_station#4, city#6, status#7, duration_s#8, price_mad#11]
+                     :                    +- Filter (((isnotnull(status#7) AND isnotnull(trip_id#0)) AND isnotnull(event_time#12)) AND (status#7 = ENDED))
+                     :                       +- FileScan json [trip_id#0,start_station#4,city#6,status#7,duration_s#8,price_mad#11,event_time#12] Batched: false, DataFilters: [isnotnull(status#7), isnotnull(trip_id#0), isnotnull(event_time#12), (status#7 = ENDED)], Format: JSON, Location: InMemoryFileIndex(1 paths)[s3a://lake/bronze/history/trips_history.jsonl], PartitionFilters: [], PushedFilters: [IsNotNull(status), IsNotNull(trip_id), IsNotNull(event_time), EqualTo(status,ENDED)], ReadSchema: struct<trip_id:string,start_station:string,city:string,status:string,duration_s:int,price_mad:dou...
+                     +- BroadcastExchange HashedRelationBroadcastMode(List(input[0, string, false]),false), [plan_id=1352]
+                        +- Filter isnotnull(station_id#26)
+                           +- FileScan json [station_id#26,zone_type#30] Batched: false, DataFilters: [isnotnull(station_id#26)], Format: JSON, Location: InMemoryFileIndex(1 paths)[s3a://lake/ref/stations/stations.json], PartitionFilters: [], PushedFilters: [IsNotNull(station_id)], ReadSchema: struct<station_id:string,zone_type:string>
+
+
+=== Meme jointure, broadcast desactive ===
+== Parsed Logical Plan ==
+'Aggregate ['zone_type, 'city], ['zone_type, 'city, count(1) AS ended_trips#1474L, round(sum('price_mad), 2) AS revenue_mad#1476]
++- Join Inner, (start_station#4 = station_id#26)
+   :- Filter (status#7 = ENDED)
+   :  +- Deduplicate [trip_id#0, status#7]
+   :     +- Filter (isnotnull(trip_id#0) AND isnotnull(event_time#12))
+   :        +- Relation [trip_id#0,user_id#1,vehicle_id#2,vehicle_type#3,start_station#4,end_station#5,city#6,status#7,duration_s#8,distance_km#9,battery_pct#10,price_mad#11,event_time#12] json
+   +- Project [station_id#26, district#29, zone_type#30, capacity#31]
+      +- Relation [station_id#26,name#27,city#28,district#29,zone_type#30,capacity#31,lat#32,lon#33] json
+
+== Analyzed Logical Plan ==
+zone_type: string, city: string, ended_trips: bigint, revenue_mad: double
+Aggregate [zone_type#30, city#6], [zone_type#30, city#6, count(1) AS ended_trips#1474L, round(sum(price_mad#11), 2) AS revenue_mad#1476]
++- Join Inner, (start_station#4 = station_id#26)
+   :- Filter (status#7 = ENDED)
+   :  +- Deduplicate [trip_id#0, status#7]
+   :     +- Filter (isnotnull(trip_id#0) AND isnotnull(event_time#12))
+   :        +- Relation [trip_id#0,user_id#1,vehicle_id#2,vehicle_type#3,start_station#4,end_station#5,city#6,status#7,duration_s#8,distance_km#9,battery_pct#10,price_mad#11,event_time#12] json
+   +- Project [station_id#26, district#29, zone_type#30, capacity#31]
+      +- Relation [station_id#26,name#27,city#28,district#29,zone_type#30,capacity#31,lat#32,lon#33] json
+
+== Optimized Logical Plan ==
+Aggregate [zone_type#30, city#1492], [zone_type#30, city#1492, count(1) AS ended_trips#1474L, round(sum(price_mad#1500), 2) AS revenue_mad#1476]
++- Project [city#1492, price_mad#1500, zone_type#30]
+   +- Join Inner, (start_station#1488 = station_id#26)
+      :- Filter isnotnull(start_station#1488)
+      :  +- Aggregate [trip_id#0, status#7], [first(start_station#4, false) AS start_station#1488, first(city#6, false) AS city#1492, first(price_mad#11, false) AS price_mad#1500]
+      :     +- Project [trip_id#0, start_station#4, city#6, status#7, price_mad#11]
+      :        +- Filter (isnotnull(status#7) AND ((isnotnull(trip_id#0) AND isnotnull(event_time#12)) AND (status#7 = ENDED)))
+      :           +- Relation [trip_id#0,user_id#1,vehicle_id#2,vehicle_type#3,start_station#4,end_station#5,city#6,status#7,duration_s#8,distance_km#9,battery_pct#10,price_mad#11,event_time#12] json
+      +- Project [station_id#26, zone_type#30]
+         +- Filter isnotnull(station_id#26)
+            +- Relation [station_id#26,name#27,city#28,district#29,zone_type#30,capacity#31,lat#32,lon#33] json
+
+== Physical Plan ==
+*(8) HashAggregate(keys=[zone_type#30, city#1492], functions=[count(1), sum(price_mad#1500)], output=[zone_type#30, city#1492, ended_trips#1474L, revenue_mad#1476])
++- Exchange hashpartitioning(zone_type#30, city#1492, 6), ENSURE_REQUIREMENTS, [plan_id=2508]
+   +- *(7) HashAggregate(keys=[zone_type#30, city#1492], functions=[partial_count(1), partial_sum(price_mad#1500)], output=[zone_type#30, city#1492, count#1505L, sum#1506])
+      +- *(7) Project [city#1492, price_mad#1500, zone_type#30]
+         +- *(7) SortMergeJoin [start_station#1488], [station_id#26], Inner
+            :- *(4) Sort [start_station#1488 ASC NULLS FIRST], false, 0
+            :  +- Exchange hashpartitioning(start_station#1488, 6), ENSURE_REQUIREMENTS, [plan_id=2491]
+            :     +- *(3) Filter isnotnull(start_station#1488)
+            :        +- SortAggregate(key=[trip_id#0, status#7], functions=[first(start_station#4, false), first(city#6, false), first(price_mad#11, false)], output=[start_station#1488, city#1492, price_mad#1500])
+            :           +- *(2) Sort [trip_id#0 ASC NULLS FIRST, status#7 ASC NULLS FIRST], false, 0
+            :              +- Exchange hashpartitioning(trip_id#0, status#7, 6), ENSURE_REQUIREMENTS, [plan_id=2483]
+            :                 +- SortAggregate(key=[trip_id#0, status#7], functions=[partial_first(start_station#4, false), partial_first(city#6, false), partial_first(price_mad#11, false)], output=[trip_id#0, status#7, first#1513, valueSet#1514, first#1515, valueSet#1516, first#1517, valueSet#1518])
+            :                    +- *(1) Sort [trip_id#0 ASC NULLS FIRST, status#7 ASC NULLS FIRST], false, 0
+            :                       +- *(1) Project [trip_id#0, start_station#4, city#6, status#7, price_mad#11]
+            :                          +- *(1) Filter (((isnotnull(status#7) AND isnotnull(trip_id#0)) AND isnotnull(event_time#12)) AND (status#7 = ENDED))
+            :                             +- FileScan json [trip_id#0,start_station#4,city#6,status#7,price_mad#11,event_time#12] Batched: false, DataFilters: [isnotnull(status#7), isnotnull(trip_id#0), isnotnull(event_time#12), (status#7 = ENDED)], Format: JSON, Location: InMemoryFileIndex(1 paths)[s3a://lake/bronze/history/trips_history.jsonl], PartitionFilters: [], PushedFilters: [IsNotNull(status), IsNotNull(trip_id), IsNotNull(event_time), EqualTo(status,ENDED)], ReadSchema: struct<trip_id:string,start_station:string,city:string,status:string,price_mad:double,event_time:...
+            +- *(6) Sort [station_id#26 ASC NULLS FIRST], false, 0
+               +- Exchange hashpartitioning(station_id#26, 6), ENSURE_REQUIREMENTS, [plan_id=2499]
+                  +- *(5) Filter isnotnull(station_id#26)
+                     +- FileScan json [station_id#26,zone_type#30] Batched: false, DataFilters: [isnotnull(station_id#26)], Format: JSON, Location: InMemoryFileIndex(1 paths)[s3a://lake/ref/stations/stations.json], PartitionFilters: [], PushedFilters: [IsNotNull(station_id)], ReadSchema: struct<station_id:string,zone_type:string>

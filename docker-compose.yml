@@ -1,0 +1,185 @@
+# Pedali.ma - plateforme Big Data (POC)
+# Kafka (KRaft) + Spark 3.5 standalone (1 Master, 2 Workers) + MinIO + Jupyter/PySpark
+# + Spark History Server + tableau de bord d'exploitation (Streamlit).
+#
+#   docker compose up -d --build
+#
+name: pedali
+
+x-spark-common: &spark-common
+  image: pedali/spark:3.5.3
+  build: ./docker/spark
+  volumes:
+    - ./:/opt/pedali
+    - spark-events:/opt/spark-events
+  networks: [pedali]
+
+services:
+
+  # ------------------------------------------------------------------ Kafka
+  kafka:
+    image: apache/kafka:3.9.0
+    hostname: kafka
+    ports:
+      - "9094:9094"            # acces depuis la machine hote (localhost:9094)
+    environment:
+      KAFKA_NODE_ID: 1
+      KAFKA_PROCESS_ROLES: broker,controller
+      KAFKA_LISTENERS: PLAINTEXT://:9092,CONTROLLER://:9093,EXTERNAL://:9094
+      KAFKA_ADVERTISED_LISTENERS: PLAINTEXT://kafka:9092,EXTERNAL://localhost:9094
+      KAFKA_CONTROLLER_LISTENER_NAMES: CONTROLLER
+      KAFKA_LISTENER_SECURITY_PROTOCOL_MAP: CONTROLLER:PLAINTEXT,PLAINTEXT:PLAINTEXT,EXTERNAL:PLAINTEXT
+      KAFKA_CONTROLLER_QUORUM_VOTERS: 1@kafka:9093
+      KAFKA_OFFSETS_TOPIC_REPLICATION_FACTOR: 1
+      KAFKA_TRANSACTION_STATE_LOG_REPLICATION_FACTOR: 1
+      KAFKA_TRANSACTION_STATE_LOG_MIN_ISR: 1
+      KAFKA_GROUP_INITIAL_REBALANCE_DELAY_MS: 0
+      KAFKA_NUM_PARTITIONS: 3
+      KAFKA_AUTO_CREATE_TOPICS_ENABLE: "false"
+      KAFKA_LOG_RETENTION_HOURS: 168
+      KAFKA_HEAP_OPTS: "-Xms256m -Xmx384m"
+    volumes:
+      - kafka-data:/var/lib/kafka/data
+    healthcheck:
+      test: ["CMD-SHELL", "/opt/kafka/bin/kafka-broker-api-versions.sh --bootstrap-server localhost:9092 > /dev/null 2>&1"]
+      interval: 10s
+      timeout: 10s
+      retries: 12
+    networks: [pedali]
+
+  # Cree le topic "trips" (3 partitions) puis s'arrete
+  kafka-init:
+    image: apache/kafka:3.9.0
+    depends_on:
+      kafka:
+        condition: service_healthy
+    entrypoint: ["/bin/sh", "-c"]
+    command:
+      - |
+        /opt/kafka/bin/kafka-topics.sh --bootstrap-server kafka:9092 --create --if-not-exists \
+          --topic trips --partitions 3 --replication-factor 1
+        /opt/kafka/bin/kafka-topics.sh --bootstrap-server kafka:9092 --describe --topic trips
+    networks: [pedali]
+
+  # ------------------------------------------------------------------ MinIO
+  # Les images officielles minio/minio ne sont plus distribuees : on utilise
+  # l'archive Bitnami (MinIO 2025-07-23), identique fonctionnellement.
+  minio:
+    image: bitnamilegacy/minio:2025.7.23
+    hostname: minio
+    ports:
+      - "9000:9000"            # API S3
+      - "9001:9001"            # console web
+    environment:
+      MINIO_ROOT_USER: minioadmin
+      MINIO_ROOT_PASSWORD: minioadmin
+      MINIO_DEFAULT_BUCKETS: lake
+    volumes:
+      - minio-data:/bitnami/minio/data
+    networks: [pedali]
+
+  # Client MinIO : cree le bucket "lake", y depose le referentiel stations,
+  # puis reste disponible pour  docker compose exec mc mc ls --recursive local/lake/
+  mc:
+    image: bitnamilegacy/minio-client:2025.7.21
+    depends_on: [minio]
+    environment:
+      MC_HOST_local: http://minioadmin:minioadmin@minio:9000
+    volumes:
+      - ./data:/data
+    entrypoint: ["/bin/bash", "-c"]
+    command:
+      - |
+        # MinIO (Bitnami) redemarre une fois apres sa 1re initialisation : on reessaie
+        for i in $$(seq 1 40); do
+          mc mb --ignore-existing local/lake > /dev/null 2>&1 \
+            && mc cp /data/stations.json local/lake/ref/stations/stations.json > /dev/null 2>&1 \
+            && break
+          echo "attente MinIO..."; sleep 3
+        done
+        echo "Bucket lake pret :"; mc ls --recursive local/lake
+        tail -f /dev/null
+    networks: [pedali]
+
+  # ------------------------------------------------------------------ Spark
+  spark-master:
+    <<: *spark-common
+    hostname: spark-master
+    command: ["/opt/spark/bin/spark-class", "org.apache.spark.deploy.master.Master",
+              "--host", "spark-master", "--port", "7077", "--webui-port", "8080"]
+    environment:
+      SPARK_DAEMON_MEMORY: 256m
+    ports:
+      - "8080:8080"
+      - "7077:7077"
+
+  spark-worker-1:
+    <<: *spark-common
+    hostname: spark-worker-1
+    depends_on: [spark-master]
+    command: ["/opt/spark/bin/spark-class", "org.apache.spark.deploy.worker.Worker",
+              "--cores", "2", "--memory", "1g", "--webui-port", "8081",
+              "spark://spark-master:7077"]
+    environment:
+      SPARK_DAEMON_MEMORY: 192m
+    ports:
+      - "8081:8081"
+
+  spark-worker-2:
+    <<: *spark-common
+    hostname: spark-worker-2
+    depends_on: [spark-master]
+    command: ["/opt/spark/bin/spark-class", "org.apache.spark.deploy.worker.Worker",
+              "--cores", "2", "--memory", "1g", "--webui-port", "8081",
+              "spark://spark-master:7077"]
+    environment:
+      SPARK_DAEMON_MEMORY: 192m
+    ports:
+      - "8082:8081"
+
+  spark-history:
+    <<: *spark-common
+    hostname: spark-history
+    command: ["/opt/spark/bin/spark-class", "org.apache.spark.deploy.history.HistoryServer"]
+    environment:
+      SPARK_DAEMON_MEMORY: 256m
+    ports:
+      - "18080:18080"
+
+  # Jupyter + PySpark : c'est ici que tournent les drivers (client mode)
+  jupyter:
+    <<: *spark-common
+    hostname: jupyter
+    depends_on: [spark-master, kafka, minio]
+    command: ["jupyter", "lab", "--ip=0.0.0.0", "--port=8888", "--no-browser",
+              "--allow-root", "--ServerApp.token=pedali", "--notebook-dir=/opt/pedali"]
+    ports:
+      - "8888:8888"
+      - "4040:4040"            # Spark UI du driver (DAG, stages, SQL)
+      - "4041:4041"
+      - "4042:4042"
+
+  # ------------------------------------------------------------------ Tableau de bord
+  dashboard:
+    build: ./dashboard
+    image: pedali/dashboard:1.0
+    depends_on: [minio]
+    environment:
+      S3_ENDPOINT: http://minio:9000
+      S3_KEY: minioadmin
+      S3_SECRET: minioadmin
+    volumes:
+      - ./dashboard:/app
+      - ./results:/results:ro
+    ports:
+      - "8501:8501"
+    networks: [pedali]
+
+volumes:
+  kafka-data:
+  minio-data:
+  spark-events:
+
+networks:
+  pedali:
+    name: pedali

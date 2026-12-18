@@ -1,0 +1,217 @@
+26/11/26 08:43:03 WARN SparkContext: Spark is not running in local mode, therefore the checkpoint directory must not be on the local filesystem. Directory '/tmp/pedali-graph-checkpoints' appears to be on the local filesystem.
+
+==========================================================================================
+  1. Preparation (source Silver = history)
+==========================================================================================
+trajets termines : 15153 sur 8 jours | orphelins exclus : 23 | boucles (depart = arrivee) traitees a part : 209
++-----------+-----+
+|end_station|count|
++-----------+-----+
+|  S-MAR-914|    1|
+|  S-MAR-918|    1|
+|  S-MAR-903|    1|
+|  S-MAR-908|    1|
+|  S-MAR-979|    1|
++-----------+-----+
+only showing top 5 rows
+
+tables exportees dans s3a://lake/gold/graph_input/ (15.6 s)
+
+==========================================================================================
+  2. GraphFrame(vertices, edges) et controles
+==========================================================================================
+sommets : 400 | aretes (couples de stations) : 10895 | trajets portes : 14921
++----------+--------+------+-------+
+|      city|stations|aretes|trajets|
++----------+--------+------+-------+
+|Casablanca|     160|  5164|   6657|
+| Marrakech|      80|  2019|   3170|
+|     Rabat|      90|  2261|   2970|
+|    Tanger|      70|  1451|   2124|
++----------+--------+------+-------+
+
+  Casablanca  sommets=160  aretes=5164  trajets=6657
+  Marrakech   sommets=80   aretes=2019  trajets=3170
+  Rabat       sommets=90   aretes=2261  trajets=2970
+  Tanger      sommets=70   aretes=1451  trajets=2124
+controle : aretes orphelines restantes = 0 | aretes inter-villes = 0
+
+==========================================================================================
+  3a. Motif aller-retour (a)-[e1]->(b); (b)-[e2]->(a)
+==========================================================================================
+allers-retours trouves : 2128
++----------+---------+-------------------+---------+-------------------+------------+------------+-----------+---------+
+|city      |station_a|name_a             |station_b|name_b             |trips_a_to_b|trips_b_to_a|total_trips|asymmetry|
++----------+---------+-------------------+---------+-------------------+------------+------------+-----------+---------+
+|Marrakech |S-MAR-004|Jemaa el-Fna       |S-MAR-014|Palais Bahia       |1           |128         |129        |0.984    |
+|Casablanca|S-CAS-009|Sidi Maarouf       |S-CAS-013|Sidi Maarouf 05    |7           |5           |12         |0.167    |
+|Casablanca|S-CAS-006|Casa-Port 02       |S-CAS-008|Casa-Port 04       |5           |6           |11         |0.091    |
+|Tanger    |S-TNG-036|Cap Spartel        |S-TNG-038|Cap Spartel 03     |7           |4           |11         |0.273    |
+|Tanger    |S-TNG-002|Tanger-Ville 02    |S-TNG-003|Tanger-Ville 03    |4           |7           |11         |0.273    |
+|Casablanca|S-CAS-001|Casa-Voyageurs     |S-CAS-004|Casa-Voyageurs 04  |3           |7           |10         |0.4      |
+|Casablanca|S-CAS-003|Casa-Voyageurs 03  |S-CAS-004|Casa-Voyageurs 04  |4           |6           |10         |0.2      |
+|Casablanca|S-CAS-005|Casa-Port          |S-CAS-006|Casa-Port 02       |3           |7           |10         |0.4      |
+|Tanger    |S-TNG-013|Tanger Free Zone   |S-TNG-016|Tanger Free Zone 04|2           |8           |10         |0.6      |
+|Tanger    |S-TNG-016|Tanger Free Zone 04|S-TNG-017|Tanger Free Zone 05|5           |5           |10         |0.0      |
++----------+---------+-------------------+---------+-------------------+------------+------------+-----------+---------+
+only showing top 10 rows
+
+
+==========================================================================================
+  3b. Boucles de 3 stations (a)->(b)->(c)->(a) (>= 3 trajets par arete)
+==========================================================================================
+boucles de 3 stations trouvees : 61
++----------+---------+---------+---------+-----------------------------------------------------------------------------------------------------+--------+--------+--------+---------+
+|city      |station_a|station_b|station_c|loop                                                                                                 |trips_ab|trips_bc|trips_ca|min_trips|
++----------+---------+---------+---------+-----------------------------------------------------------------------------------------------------+--------+--------+--------+---------+
+|Marrakech |S-MAR-004|S-MAR-010|S-MAR-014|Jemaa el-Fna -> Jardin Majorelle -> Palais Bahia -> Jemaa el-Fna                                     |127     |128     |128     |127      |
+|Tanger    |S-TNG-014|S-TNG-016|S-TNG-017|Tanger Free Zone 02 -> Tanger Free Zone 04 -> Tanger Free Zone 05 -> Tanger Free Zone 02             |5       |5       |6       |5        |
+|Marrakech |S-MAR-039|S-MAR-066|S-MAR-043|Hivernage 04 -> Sidi Youssef Ben Ali -> Avenue Mohammed VI -> Hivernage 04                           |4       |4       |4       |4        |
+|Rabat     |S-RAB-001|S-RAB-010|S-RAB-002|Rabat-Ville -> Centre-ville 05 -> Rabat-Ville 02 -> Rabat-Ville                                      |5       |4       |4       |4        |
+|Casablanca|S-CAS-002|S-CAS-004|S-CAS-003|Casa-Voyageurs 02 -> Casa-Voyageurs 04 -> Casa-Voyageurs 03 -> Casa-Voyageurs 02                     |4       |6       |4       |4        |
+|Casablanca|S-CAS-001|S-CAS-003|S-CAS-004|Casa-Voyageurs -> Casa-Voyageurs 03 -> Casa-Voyageurs 04 -> Casa-Voyageurs                           |4       |4       |7       |4        |
+|Tanger    |S-TNG-013|S-TNG-015|S-TNG-070|Tanger Free Zone -> Tanger Free Zone 03 -> Universite Abdelmalek Essaadi 07 -> Tanger Free Zone      |4       |5       |4       |4        |
+|Casablanca|S-CAS-001|S-CAS-007|S-CAS-004|Casa-Voyageurs -> Casa-Port 03 -> Casa-Voyageurs 04 -> Casa-Voyageurs                                |3       |4       |7       |3        |
+|Tanger    |S-TNG-014|S-TNG-067|S-TNG-017|Tanger Free Zone 02 -> Universite Abdelmalek Essaadi 04 -> Tanger Free Zone 05 -> Tanger Free Zone 02|4       |3       |6       |3        |
+|Tanger    |S-TNG-016|S-TNG-067|S-TNG-017|Tanger Free Zone 04 -> Universite Abdelmalek Essaadi 04 -> Tanger Free Zone 05 -> Tanger Free Zone 04|4       |3       |5       |3        |
++----------+---------+---------+---------+-----------------------------------------------------------------------------------------------------+--------+--------+--------+---------+
+only showing top 10 rows
+
+
+==========================================================================================
+  3c. Corridors tres frequentes
+==========================================================================================
+corridors (>= 99e percentile = 4 trajets) : 205
++----------+---------+-------------------+---------------+---------+--------------------------+---------------+-----+-----------+----------+--------------+
+|city      |src      |src_name           |src_zone       |dst      |dst_name                  |dst_zone       |trips|trips_matin|trips_soir|avg_duration_s|
++----------+---------+-------------------+---------------+---------+--------------------------+---------------+-----+-----------+----------+--------------+
+|Marrakech |S-MAR-014|Palais Bahia       |tourisme       |S-MAR-004|Jemaa el-Fna              |tourisme       |128  |20         |36        |390.8         |
+|Marrakech |S-MAR-010|Jardin Majorelle   |tourisme       |S-MAR-014|Palais Bahia              |tourisme       |128  |21         |39        |1079.0        |
+|Marrakech |S-MAR-004|Jemaa el-Fna       |tourisme       |S-MAR-010|Jardin Majorelle          |tourisme       |127  |28         |44        |852.2         |
+|Tanger    |S-TNG-016|Tanger Free Zone 04|centre_affaires|S-TNG-013|Tanger Free Zone          |centre_affaires|8    |2          |2         |278.8         |
+|Casablanca|S-CAS-073|Hay Hassani        |residentiel    |S-CAS-087|Hay Hassani 15            |residentiel    |8    |2          |1         |236.1         |
+|Casablanca|S-CAS-009|Sidi Maarouf       |centre_affaires|S-CAS-013|Sidi Maarouf 05           |centre_affaires|7    |2          |2         |298.7         |
+|Tanger    |S-TNG-036|Cap Spartel        |tourisme       |S-TNG-038|Cap Spartel 03            |tourisme       |7    |0          |2         |230.6         |
+|Tanger    |S-TNG-003|Tanger-Ville 03    |gare           |S-TNG-002|Tanger-Ville 02           |gare           |7    |2          |1         |310.6         |
+|Casablanca|S-CAS-004|Casa-Voyageurs 04  |gare           |S-CAS-001|Casa-Voyageurs            |gare           |7    |1          |1         |285.7         |
+|Casablanca|S-CAS-006|Casa-Port 02       |gare           |S-CAS-005|Casa-Port                 |gare           |7    |2          |1         |250.1         |
+|Casablanca|S-CAS-004|Casa-Voyageurs 04  |gare           |S-CAS-003|Casa-Voyageurs 03         |gare           |6    |1          |1         |481.7         |
+|Rabat     |S-RAB-014|Centre-ville 09    |centre_affaires|S-RAB-013|Centre-ville 08           |centre_affaires|6    |0          |2         |285.2         |
+|Casablanca|S-CAS-018|Sidi Maarouf 10    |centre_affaires|S-CAS-014|Sidi Maarouf 06           |centre_affaires|6    |4          |0         |324.5         |
+|Casablanca|S-CAS-073|Hay Hassani        |residentiel    |S-CAS-026|Casablanca Finance City 05|centre_affaires|6    |1          |3         |754.2         |
+|Casablanca|S-CAS-073|Hay Hassani        |residentiel    |S-CAS-027|Casablanca Finance City 06|centre_affaires|6    |2          |3         |673.3         |
++----------+---------+-------------------+---------------+---------+--------------------------+---------------+-----+-----------+----------+--------------+
+only showing top 15 rows
+
+
+==========================================================================================
+  4. Degres et solde net (arrivees - departs)
+==========================================================================================
++---------+--------------------------+----------+---------------+--------+--------+---------+------+--------+---------+---------+
+|id       |name                      |city      |zone_type      |capacity|inDegree|outDegree|degree|in_trips|out_trips|net_trips|
++---------+--------------------------+----------+---------------+--------+--------+---------+------+--------+---------+---------+
+|S-CAS-007|Casa-Port 03              |Casablanca|gare           |33      |68      |63       |131   |92      |96       |-4       |
+|S-CAS-006|Casa-Port 02              |Casablanca|gare           |37      |63      |57       |120   |104     |99       |5        |
+|S-CAS-008|Casa-Port 04              |Casablanca|gare           |34      |63      |57       |120   |92      |82       |10       |
+|S-CAS-003|Casa-Voyageurs 03         |Casablanca|gare           |33      |57      |62       |119   |86      |80       |6        |
+|S-CAS-004|Casa-Voyageurs 04         |Casablanca|gare           |36      |65      |54       |119   |94      |86       |8        |
+|S-CAS-001|Casa-Voyageurs            |Casablanca|gare           |31      |58      |59       |117   |88      |85       |3        |
+|S-CAS-031|Casablanca Finance City 10|Casablanca|centre_affaires|24      |54      |59       |113   |75      |72       |3        |
+|S-CAS-025|Casablanca Finance City 04|Casablanca|centre_affaires|20      |54      |56       |110   |70      |73       |-3       |
++---------+--------------------------+----------+---------------+--------+--------+---------+------+--------+---------+---------+
+only showing top 8 rows
+
++----------+-------+----------------+-----+
+|      city| period|            role|count|
++----------+-------+----------------+-----+
+|Casablanca|journee|  puits (sature)|    3|
+|Casablanca|journee|source (se vide)|    3|
+|Casablanca|  matin|  puits (sature)|    1|
+|Casablanca|  matin|source (se vide)|   15|
+|Casablanca|   soir|  puits (sature)|   11|
+|Casablanca|   soir|source (se vide)|    2|
+| Marrakech|journee|  puits (sature)|    1|
+| Marrakech|journee|source (se vide)|    2|
+| Marrakech|  matin|source (se vide)|   12|
+| Marrakech|   soir|  puits (sature)|    4|
+|     Rabat|  matin|source (se vide)|    7|
+|     Rabat|   soir|  puits (sature)|    6|
+|    Tanger|  matin|source (se vide)|    4|
+|    Tanger|   soir|  puits (sature)|    2|
++----------+-------+----------------+-----+
+
+stations qui se vident le plus (toutes periodes) :
+  S-CAS-073 Hay Hassani                  Casablanca departs=160  arrivees=0    solde/jour=-20.0
+  S-CAS-010 Sidi Maarouf 02              Casablanca departs=75   arrivees=49   solde/jour=-3.25
+  S-RAB-024 Hay Riad 10                  Rabat      departs=46   arrivees=22   solde/jour=-3.0
+  S-CAS-017 Sidi Maarouf 09              Casablanca departs=61   arrivees=38   solde/jour=-2.88
+  S-MAR-074 Targa                        Marrakech  departs=35   arrivees=12   solde/jour=-2.88
+
+==========================================================================================
+  5. PageRank GraphFrames (resetProbability = 0.15, 20 iterations)
+==========================================================================================
++---------+----------------------------+----------+---------------+--------+
+|id       |name                        |city      |zone_type      |pagerank|
++---------+----------------------------+----------+---------------+--------+
+|S-RAB-004|Rabat-Agdal                 |Rabat     |gare           |2.203034|
+|S-CAS-007|Casa-Port 03                |Casablanca|gare           |2.087613|
+|S-CAS-006|Casa-Port 02                |Casablanca|gare           |1.924995|
+|S-RAB-002|Rabat-Ville 02              |Rabat     |gare           |1.918833|
+|S-CAS-008|Casa-Port 04                |Casablanca|gare           |1.916807|
+|S-MAR-001|Gare de Marrakech           |Marrakech |gare           |1.893294|
+|S-RAB-001|Rabat-Ville                 |Rabat     |gare           |1.889163|
+|S-CAS-039|Gauthier 08                 |Casablanca|centre_affaires|1.871939|
+|S-CAS-037|Gauthier 06                 |Casablanca|centre_affaires|1.846611|
+|S-TNG-008|Centre-ville - Bd Pasteur 05|Tanger    |centre_affaires|1.826988|
++---------+----------------------------+----------+---------------+--------+
+only showing top 10 rows
+
+26/11/26 08:45:19 WARN CacheManager: Asked to cache already cached data.
+
+==========================================================================================
+  6. Recommandation de reequilibrage
+==========================================================================================
+stations a traiter : 73 (45 a reapprovisionner, 28 a delester) | mouvements camion proposes : 89
+origine des vehicules : a delester=24, depot=7, excedent=82
+Top 12 des stations prioritaires :
+      city  period        id                       name  net_per_day  capacity  net_ratio  priority           action
+Casablanca journee S-CAS-073                Hay Hassani        -8.63        20     -0.432     0.623 reapprovisionner
+Casablanca    soir S-CAS-073                Hay Hassani        -5.75        20     -0.288     0.415 reapprovisionner
+Casablanca   matin S-CAS-073                Hay Hassani        -5.63        20     -0.282     0.407 reapprovisionner
+Casablanca journee S-CAS-045                  Maarif 03         3.13        16      0.196     0.233         delester
+ Marrakech    soir S-MAR-058                 Massira 02         2.75        12      0.229     0.211         delester
+Casablanca    soir S-CAS-137               Bourgogne 09         2.63        13      0.202     0.205         delester
+Casablanca   matin S-CAS-100               Ain Sebaa 03        -1.75        10     -0.175     0.188 reapprovisionner
+     Rabat   matin S-RAB-077               Takaddoum 05        -2.13        12     -0.178     0.175 reapprovisionner
+Casablanca   matin S-CAS-025 Casablanca Finance City 04         2.75        20      0.138     0.170         delester
+ Marrakech   matin S-MAR-079                   Targa 06        -2.75        18     -0.153     0.165 reapprovisionner
+Casablanca    soir S-CAS-131               Bourgogne 03         2.50        18      0.139     0.156         delester
+     Rabat   matin S-RAB-054                 Souissi 02        -1.75        12     -0.146     0.156 reapprovisionner
+Top 12 des mouvements camion (station a delester -> station a reapprovisionner) :
+      city  period from_station                  from_name  from_role to_station      to_name  vehicles  distance_km
+Casablanca journee    S-CAS-045                  Maarif 03 a delester  S-CAS-073  Hay Hassani         4         4.60
+Casablanca journee    S-CAS-048                  Maarif 06 a delester  S-CAS-073  Hay Hassani         2         4.72
+Casablanca journee    S-CAS-037                Gauthier 06 a delester  S-CAS-073  Hay Hassani         3         5.79
+Casablanca    soir    S-CAS-085             Hay Hassani 13 a delester  S-CAS-073  Hay Hassani         2         0.40
+Casablanca    soir    S-CAS-089                   Oulfa 02 a delester  S-CAS-073  Hay Hassani         2         2.19
+Casablanca    soir    S-CAS-076             Hay Hassani 04 a delester  S-CAS-073  Hay Hassani         2         0.38
+Casablanca   matin    S-CAS-024 Casablanca Finance City 03   excedent  S-CAS-073  Hay Hassani         2         1.69
+Casablanca   matin    S-CAS-025 Casablanca Finance City 04 a delester  S-CAS-073  Hay Hassani         3         2.13
+Casablanca   matin    S-CAS-027 Casablanca Finance City 06   excedent  S-CAS-073  Hay Hassani         1         1.81
+Casablanca   matin    S-CAS-002          Casa-Voyageurs 02   excedent  S-CAS-100 Ain Sebaa 03         1         6.09
+Casablanca   matin    S-CAS-004          Casa-Voyageurs 04   excedent  S-CAS-100 Ain Sebaa 03         1         6.45
+     Rabat   matin    S-RAB-003             Rabat-Ville 03   excedent  S-RAB-077 Takaddoum 05         2         2.92
+
+==========================================================================================
+  7. Verification des scenarios injectes
+==========================================================================================
+[station qui se vide] S-CAS-073 (Hay Hassani) : departs=160 arrivees=0 solde/jour=-20.0 -> rang 1 des soldes les plus negatifs de Casablanca OK
+[boucle touristique] S-MAR-004 -> S-MAR-010 -> S-MAR-014 -> S-MAR-004 retrouvee : Jemaa el-Fna -> Jardin Majorelle -> Palais Bahia -> Jemaa el-Fna (min 127 trajets/arete, rang 1/61 des boucles) OK
+[flux pendulaires] periode journee  residentiel->travail=911 travail->residentiel=679 ratio=1.34
+[flux pendulaires] periode matin    residentiel->travail=1436 travail->residentiel=165 ratio=8.70
+[flux pendulaires] periode soir     residentiel->travail=383 travail->residentiel=1517 ratio=0.25
+[flux pendulaires] solde net des stations d'emploi : matin=+1212, soir=-1159, journee=+219  (positif le matin, negatif le soir attendu)
+[vehicule defectueux] top signalements : V-SC-0666=31, V-BK-0481=3, V-BK-0942=2 OK
+  -> /opt/pedali/results/part6_graphframes_report.txt
+
+Resultats Parquet : s3a://lake/gold/graph_analysis/result_type=*/city=*/

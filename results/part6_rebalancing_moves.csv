@@ -1,0 +1,90 @@
+city,period,from_station,from_name,from_role,to_station,to_name,vehicles,distance_km,priority
+Casablanca,journee,S-CAS-045,Maarif 03,a delester,S-CAS-073,Hay Hassani,4,4.6,0.623
+Casablanca,journee,S-CAS-048,Maarif 06,a delester,S-CAS-073,Hay Hassani,2,4.72,0.623
+Casablanca,journee,S-CAS-037,Gauthier 06,a delester,S-CAS-073,Hay Hassani,3,5.79,0.623
+Casablanca,journee,S-CAS-159,Habous 04,excedent,S-CAS-100,Ain Sebaa 03,1,7.6,0.121
+Casablanca,journee,S-CAS-156,Habous,excedent,S-CAS-100,Ain Sebaa 03,1,7.61,0.121
+Casablanca,journee,S-CAS-021,Sidi Maarouf 13,excedent,S-CAS-009,Sidi Maarouf,2,0.42,0.119
+Casablanca,journee,S-CAS-019,Sidi Maarouf 11,excedent,S-CAS-009,Sidi Maarouf,1,0.42,0.119
+Casablanca,matin,S-CAS-025,Casablanca Finance City 04,a delester,S-CAS-073,Hay Hassani,3,2.13,0.407
+Casablanca,matin,S-CAS-024,Casablanca Finance City 03,excedent,S-CAS-073,Hay Hassani,2,1.69,0.407
+Casablanca,matin,S-CAS-027,Casablanca Finance City 06,excedent,S-CAS-073,Hay Hassani,1,1.81,0.407
+Casablanca,matin,S-CAS-002,Casa-Voyageurs 02,excedent,S-CAS-100,Ain Sebaa 03,1,6.09,0.188
+Casablanca,matin,S-CAS-004,Casa-Voyageurs 04,excedent,S-CAS-100,Ain Sebaa 03,1,6.45,0.188
+Casablanca,matin,S-CAS-146,Universite Hassan II 08,excedent,S-CAS-123,Sbata 04,1,3.4,0.153
+Casablanca,matin,S-CAS-145,Universite Hassan II 07,excedent,S-CAS-123,Sbata 04,1,3.54,0.153
+Casablanca,matin,S-CAS-039,Gauthier 08,excedent,S-CAS-129,Bourgogne,2,1.2,0.146
+Casablanca,matin,S-CAS-028,Casablanca Finance City 07,excedent,S-CAS-077,Hay Hassani 05,1,1.52,0.143
+Casablanca,matin,S-CAS-031,Casablanca Finance City 10,excedent,S-CAS-077,Hay Hassani 05,2,1.66,0.143
+Casablanca,matin,S-CAS-004,Casa-Voyageurs 04,excedent,S-CAS-115,Hay Mohammadi 07,1,3.06,0.123
+Casablanca,matin,S-CAS-159,Habous 04,excedent,S-CAS-115,Hay Mohammadi 07,1,4.07,0.123
+Casablanca,matin,S-CAS-008,Casa-Port 04,excedent,S-CAS-113,Hay Mohammadi 05,1,5.52,0.114
+Casablanca,matin,S-CAS-005,Casa-Port,excedent,S-CAS-113,Hay Mohammadi 05,1,5.52,0.114
+Casablanca,matin,S-CAS-142,Universite Hassan II 04,excedent,S-CAS-127,Sbata 08,1,3.64,0.112
+Casablanca,matin,S-CAS-140,Universite Hassan II 02,excedent,S-CAS-127,Sbata 08,1,3.9,0.112
+Casablanca,matin,S-CAS-014,Sidi Maarouf 06,excedent,S-CAS-092,Oulfa 05,1,4.7,0.109
+Casablanca,matin,S-CAS-020,Sidi Maarouf 12,excedent,S-CAS-092,Oulfa 05,1,4.73,0.109
+Casablanca,matin,S-CAS-007,Casa-Port 03,excedent,S-CAS-111,Hay Mohammadi 03,2,5.3,0.105
+Casablanca,matin,S-CAS-006,Casa-Port 02,excedent,S-CAS-102,Ain Sebaa 05,1,8.34,0.101
+Casablanca,matin,S-CAS-038,Gauthier 07,excedent,S-CAS-102,Ain Sebaa 05,1,9.01,0.101
+Casablanca,matin,S-CAS-013,Sidi Maarouf 05,excedent,S-CAS-097,Oulfa 10,1,4.73,0.094
+Casablanca,matin,S-CAS-012,Sidi Maarouf 04,excedent,S-CAS-097,Oulfa 10,1,4.76,0.094
+Casablanca,matin,S-CAS-047,Maarif 05,excedent,S-CAS-078,Hay Hassani 06,1,4.19,0.094
+Casablanca,matin,S-CAS-012,Sidi Maarouf 04,excedent,S-CAS-078,Hay Hassani 06,1,4.43,0.094
+Casablanca,matin,S-CAS-144,Universite Hassan II 06,excedent,S-CAS-122,Sbata 03,1,3.81,0.091
+Casablanca,matin,S-CAS-143,Universite Hassan II 05,excedent,S-CAS-122,Sbata 03,1,3.85,0.091
+Casablanca,matin,S-CAS-041,Gauthier 10,excedent,S-CAS-117,Hay Mohammadi 09,1,6.16,0.086
+Casablanca,soir,S-CAS-076,Hay Hassani 04,a delester,S-CAS-073,Hay Hassani,2,0.38,0.415
+Casablanca,soir,S-CAS-085,Hay Hassani 13,a delester,S-CAS-073,Hay Hassani,2,0.4,0.415
+Casablanca,soir,S-CAS-089,Oulfa 02,a delester,S-CAS-073,Hay Hassani,2,2.19,0.415
+Casablanca,soir,S-CAS-131,Bourgogne 03,a delester,S-CAS-010,Sidi Maarouf 02,3,7.18,0.148
+Casablanca,soir,S-CAS-137,Bourgogne 09,a delester,S-CAS-010,Sidi Maarouf 02,1,7.34,0.148
+Marrakech,journee,S-MAR-009,Jemaa el-Fna 06,a delester,S-MAR-010,Jardin Majorelle,2,2.37,0.133
+Marrakech,journee,S-MAR-053,Universite Cadi Ayyad 04,excedent,S-MAR-010,Jardin Majorelle,1,1.01,0.133
+Marrakech,journee,S-MAR-004,Jemaa el-Fna,excedent,S-MAR-067,Sidi Youssef Ben Ali 02,1,2.34,0.097
+Marrakech,journee,S-MAR-040,Hivernage 05,excedent,S-MAR-067,Sidi Youssef Ben Ali 02,1,3.98,0.097
+Marrakech,matin,S-MAR-054,Universite Cadi Ayyad 05,excedent,S-MAR-079,Targa 06,1,3.03,0.165
+Marrakech,matin,S-MAR-056,Universite Cadi Ayyad 07,excedent,S-MAR-079,Targa 06,1,3.05,0.165
+Marrakech,matin,S-MAR-055,Universite Cadi Ayyad 06,excedent,S-MAR-079,Targa 06,1,3.35,0.165
+Marrakech,matin,S-MAR-053,Universite Cadi Ayyad 04,excedent,S-MAR-074,Targa,1,3.71,0.154
+Marrakech,matin,S-MAR-002,Gare de Marrakech 02,excedent,S-MAR-074,Targa,1,4.14,0.154
+Marrakech,matin,S-MAR-001,Gare de Marrakech,excedent,S-MAR-074,Targa,1,4.18,0.154
+Marrakech,matin,S-MAR-040,Hivernage 05,excedent,S-MAR-069,Sidi Youssef Ben Ali 04,1,4.24,0.152
+Marrakech,matin,S-MAR-041,Hivernage 06,excedent,S-MAR-069,Sidi Youssef Ben Ali 04,1,4.24,0.152
+Marrakech,matin,S-MAR-039,Hivernage 04,excedent,S-MAR-069,Sidi Youssef Ben Ali 04,1,4.39,0.152
+Marrakech,matin,S-MAR-046,Avenue Mohammed VI 04,excedent,S-MAR-065,Massira 09,1,3.75,0.138
+Marrakech,matin,S-MAR-043,Avenue Mohammed VI,excedent,S-MAR-065,Massira 09,1,3.97,0.138
+Marrakech,matin,S-MAR-039,Hivernage 04,excedent,S-MAR-066,Sidi Youssef Ben Ali,1,4.31,0.134
+Marrakech,matin,S-MAR-036,Hivernage,excedent,S-MAR-066,Sidi Youssef Ben Ali,1,4.32,0.134
+Marrakech,matin,S-MAR-048,Avenue Mohammed VI 06,excedent,S-MAR-061,Massira 05,1,4.11,0.132
+Marrakech,matin,S-MAR-038,Hivernage 03,excedent,S-MAR-061,Massira 05,1,4.32,0.132
+Marrakech,matin,S-MAR-037,Hivernage 02,excedent,S-MAR-060,Massira 04,1,4.7,0.124
+Marrakech,matin,S-MAR-036,Hivernage,excedent,S-MAR-060,Massira 04,1,4.99,0.124
+Marrakech,matin,S-MAR-001,Gare de Marrakech,excedent,S-MAR-060,Massira 04,1,4.99,0.124
+Marrakech,matin,S-MAR-001,Gare de Marrakech,excedent,S-MAR-075,Targa 02,1,4.21,0.116
+Marrakech,matin,S-MAR-003,Gare de Marrakech 03,excedent,S-MAR-075,Targa 02,1,4.34,0.116
+Marrakech,matin,S-MAR-042,Hivernage 07,excedent,S-MAR-064,Massira 08,1,4.81,0.116
+Marrakech,matin,DEPOT,Depot / atelier,depot,S-MAR-064,Massira 08,1,,0.116
+Marrakech,matin,DEPOT,Depot / atelier,depot,S-MAR-058,Massira 02,2,,0.116
+Marrakech,matin,DEPOT,Depot / atelier,depot,S-MAR-059,Massira 03,2,,0.114
+Marrakech,matin,DEPOT,Depot / atelier,depot,S-MAR-072,Sidi Youssef Ben Ali 07,2,,0.105
+Rabat,matin,S-RAB-003,Rabat-Ville 03,excedent,S-RAB-077,Takaddoum 05,2,2.92,0.175
+Rabat,matin,S-RAB-001,Rabat-Ville,excedent,S-RAB-077,Takaddoum 05,1,2.94,0.175
+Rabat,matin,S-RAB-090,Madinat Al Irfane 09,excedent,S-RAB-054,Souissi 02,1,2.92,0.156
+Rabat,matin,S-RAB-004,Rabat-Agdal,excedent,S-RAB-054,Souissi 02,1,3.34,0.156
+Rabat,matin,S-RAB-005,Rabat-Agdal 02,excedent,S-RAB-070,Yacoub El Mansour 09,1,2.19,0.113
+Rabat,matin,S-RAB-083,Madinat Al Irfane 02,excedent,S-RAB-070,Yacoub El Mansour 09,1,2.41,0.113
+Rabat,matin,S-RAB-002,Rabat-Ville 02,excedent,S-RAB-074,Takaddoum 02,2,3.1,0.11
+Rabat,matin,S-RAB-082,Madinat Al Irfane,excedent,S-RAB-053,Souissi,1,3.23,0.098
+Rabat,matin,S-RAB-014,Centre-ville 09,excedent,S-RAB-076,Takaddoum 04,1,3.41,0.097
+Rabat,matin,S-RAB-013,Centre-ville 08,excedent,S-RAB-076,Takaddoum 04,1,3.48,0.097
+Rabat,matin,S-RAB-088,Madinat Al Irfane 07,excedent,S-RAB-060,Souissi 08,1,3.6,0.097
+Rabat,matin,S-RAB-025,Hay Riad 11,excedent,S-RAB-060,Souissi 08,1,3.89,0.097
+Tanger,matin,S-TNG-008,Centre-ville - Bd Pasteur 05,excedent,S-TNG-055,Beni Makada,1,3.1,0.153
+Tanger,matin,S-TNG-005,Centre-ville - Bd Pasteur 02,excedent,S-TNG-055,Beni Makada,1,3.31,0.153
+Tanger,matin,S-TNG-011,Centre-ville - Bd Pasteur 08,excedent,S-TNG-051,Iberia 05,1,1.03,0.129
+Tanger,matin,S-TNG-004,Centre-ville - Bd Pasteur,excedent,S-TNG-051,Iberia 05,1,1.31,0.129
+Tanger,matin,S-TNG-002,Tanger-Ville 02,excedent,S-TNG-063,Beni Makada 09,1,3.48,0.12
+Tanger,matin,S-TNG-001,Tanger-Ville,excedent,S-TNG-063,Beni Makada 09,1,3.49,0.12
+Tanger,matin,S-TNG-004,Centre-ville - Bd Pasteur,excedent,S-TNG-039,Marshan,1,1.55,0.099
+Tanger,matin,S-TNG-012,Centre-ville - Bd Pasteur 09,excedent,S-TNG-039,Marshan,1,1.66,0.099

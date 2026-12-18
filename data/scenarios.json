@@ -1,0 +1,36 @@
+{
+  "description": "Scenarios injectes par producer.py (a retrouver dans les Parties 5 et 6)",
+  "main_stations": {
+    "Casablanca": "S-CAS-001",
+    "Rabat": "S-RAB-001",
+    "Marrakech": "S-MAR-001",
+    "Tanger": "S-TNG-001"
+  },
+  "draining_station": "S-CAS-073",
+  "tourist_loop": [
+    "S-MAR-004",
+    "S-MAR-010",
+    "S-MAR-014"
+  ],
+  "faulty_vehicle": "V-SC-0666",
+  "commute": {
+    "morning_hours_local": [
+      7,
+      8,
+      9
+    ],
+    "evening_hours_local": [
+      17,
+      18,
+      19
+    ],
+    "home_zones": [
+      "residentiel"
+    ],
+    "work_zones": [
+      "centre_affaires",
+      "gare",
+      "universite"
+    ]
+  }
+}

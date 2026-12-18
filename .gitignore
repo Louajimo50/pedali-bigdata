@@ -1,0 +1,23 @@
+# donnees generees (regenerables avec producer.py)
+data/trips_history.jsonl
+# sorties volumineuses / temporaires
+results/*.jsonl
+results/producer.log
+spark-warehouse/
+metastore_db/
+derby.log
+.ipynb_checkpoints/
+__pycache__/
+*.pyc
+graphx/target/
+graphx/project/target/
+.idea/
+.vscode/
+# enonce du module (document de l'enseignant)
+Projet Pedali.pdf
+# livraison : seuls les PDF finaux et les scripts de generation sont versionnes
+livraison/Pedali_Jalon1/
+livraison/*.zip
+livraison/_*.html
+livraison/Rapport_Jalon1_Pedali.pdf
+livraison/build_pdf.py

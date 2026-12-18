@@ -1,0 +1,20 @@
+{
+  "p2_rdd_avg_duration": 0.986,
+  "p2_rdd_avg_duration_aggbykey": 1.38,
+  "p2_rdd_count": 31.359,
+  "p2_rdd_full_pipeline": 3.18,
+  "p2_rdd_revenue_by_city": 1.38,
+  "p3_df_full_pipeline": 3.16,
+  "p3_df_revenue_by_city": 7.476,
+  "p3_join_broadcast": 0.769,
+  "p3_join_sortmerge": 29.054,
+  "p3_join_zone_city": 2.882,
+  "p3_sql_revenue_by_city": 4.168,
+  "p3_udf_python": 39.848,
+  "p3_when_otherwise": 6.65,
+  "p3_write_silver": 96.216,
+  "p6_gf_degrees": 4.98,
+  "p6_gf_motif_roundtrip": 3.474,
+  "p6_gf_motif_triangle": 1.999,
+  "p6_gf_pagerank": 21.533
+}
