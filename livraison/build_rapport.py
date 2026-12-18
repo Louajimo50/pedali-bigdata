@@ -41,7 +41,7 @@ body = re.sub(r"<h([12])>(.*?)</h\1>", head, body)
 
 # --- figures --------------------------------------------------------------------------------
 figs = []  # (id, legende)
-WIDTH = {"00_architecture": "92%", "01_spark": "78%", "02_dag": "36%", "network": "50%"}
+WIDTH = {"00_architecture": "74%", "01_spark": "62%", "02_dag": "29%", "network": "42%"}
 def fig(mo):
     src, alt = mo.group(1), html.unescape(mo.group(2))
     path = (MD.parent / src).resolve()
@@ -95,12 +95,12 @@ COVER = f"""
 """
 
 CSS = """
-@page { size: A4; margin: 14mm 14.5mm 14mm 14.5mm;
+@page { size: A4; margin: 12mm 13mm 12.5mm 13mm;
   @bottom-left { content: "Pedali.ma — Rapport de projet"; font: 8pt 'Segoe UI', sans-serif; color: #7a8190; }
   @bottom-right { content: counter(page); font: 8.5pt 'Segoe UI', sans-serif; color: #1f3a5f; }
   @top-right { content: "EMSI — Écosystème Big Data 2"; font: 8pt 'Segoe UI', sans-serif; color: #7a8190; } }
 @page :first { margin: 0; @bottom-left { content: none } @bottom-right { content: none } @top-right { content: none } }
-body { font-family: 'Segoe UI', Calibri, Arial, sans-serif; font-size: 9.7pt; line-height: 1.38; color: #1d2230; margin: 0; }
+body { font-family: 'Segoe UI', Calibri, Arial, sans-serif; font-size: 9.3pt; line-height: 1.33; color: #1d2230; margin: 0; }
 
 /* page de garde */
 .cover { height: 297mm; width: 210mm; box-sizing: border-box; padding: 20mm 22mm 18mm; display: flex; flex-direction: column;
@@ -130,21 +130,21 @@ body { font-family: 'Segoe UI', Calibri, Arial, sans-serif; font-size: 9.7pt; li
 .toc h2.lof { margin-top: 12px; }
 
 /* corps */
-h1 { font-size: 14pt; color: #1f3a5f; border-bottom: 2px solid #1f3a5f; padding-bottom: 2px; margin: 12px 0 6px; page-break-after: avoid; }
+h1 { font-size: 13.5pt; color: #1f3a5f; border-bottom: 2px solid #1f3a5f; padding-bottom: 2px; margin: 10px 0 5px; page-break-after: avoid; }
 h1.chap { page-break-before: auto; }
-h2 { font-size: 11pt; color: #1f3a5f; margin: 8px 0 3px; page-break-after: avoid; }
-p { margin: 2px 0 5px; text-align: justify; hyphens: auto; }
+h2 { font-size: 10.6pt; color: #1f3a5f; margin: 6px 0 2px; page-break-after: avoid; }
+p { margin: 2px 0 4px; text-align: justify; hyphens: auto; }
 ul, ol { margin: 3px 0 7px 16px; padding-left: 4px; } li { margin: 2px 0; text-align: justify; }
 code { font-family: Consolas, 'Courier New', monospace; font-size: 8.8pt; background: #eef1f6; padding: 0 2px; border-radius: 2px; }
-pre { font-family: Consolas, monospace; font-size: 8.2pt; line-height: 1.3; background: #f5f7fa; border: 1px solid #d9dfe7;
+pre { font-family: Consolas, monospace; font-size: 7.9pt; line-height: 1.3; background: #f5f7fa; border: 1px solid #d9dfe7;
       border-left: 3px solid #1f3a5f; padding: 5px 8px; white-space: pre-wrap; page-break-inside: avoid; margin: 5px 0 7px; }
 pre code { background: none; padding: 0; font-size: inherit; }
-table { border-collapse: collapse; width: 100%; margin: 2px 0 7px; font-size: 8.8pt; page-break-inside: avoid; }
-th, td { border: 1px solid #cdd4de; padding: 2px 5px; vertical-align: top; }
+table { border-collapse: collapse; width: 100%; margin: 2px 0 6px; font-size: 8.5pt; page-break-inside: avoid; }
+th, td { border: 1px solid #cdd4de; padding: 1.5px 5px; vertical-align: top; }
 th { background: #1f3a5f; color: #fff; text-align: left; font-weight: 600; }
 tr:nth-child(even) td { background: #f5f7fa; }
 p.tcap { font-size: 9pt; font-weight: 600; color: #1f3a5f; margin: 8px 0 2px; text-align: left; page-break-after: avoid; }
-figure { margin: 5px auto 7px; text-align: center; page-break-inside: avoid; }
+figure { margin: 4px auto 5px; text-align: center; page-break-inside: avoid; }
 figure img { border: 1px solid #cdd4de; max-width: 100%; }
 figcaption { font-size: 8.8pt; color: #3d4658; font-style: italic; margin-top: 3px; }
 strong { color: #10172a; }

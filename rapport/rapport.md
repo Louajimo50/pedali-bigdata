@@ -55,12 +55,9 @@ traitements doivent retrouver sans qu'ils y soient codés en dur :
 - une **boucle touristique** à Marrakech (`S-MAR-004 → S-MAR-010 → S-MAR-014 → S-MAR-004`) ;
 - un **véhicule défectueux** qui accumule les signalements de panne (`V-SC-0666`).
 
-## 1.4 Organisation du rapport
-
-Le chapitre 2 présente l'architecture et l'environnement technique. Les chapitres 3 à 8 suivent les six parties de
-l'énoncé : mise en place du cluster, traitement batch avec les RDD, Spark SQL, Structured Streaming, pipeline de
-production, puis analyse de graphes. Le chapitre 9 dresse le bilan, les limites et les perspectives. Les captures
-d'écran et les sorties brutes exigées sont rassemblées dans un document séparé, l'**annexe de preuves**.
+Les chapitres 3 à 8 suivent les six parties de l'énoncé. Les captures exigées (A1 à A9) sont rassemblées dans
+l'**annexe de preuves** (`Annexe_Preuves_Pedali.pdf`) et le code est publié sur
+https://github.com/Louajimo50/pedali-bigdata.
 
 # 2. Architecture et environnement technique
 
@@ -103,9 +100,6 @@ téléchargement au lancement.
 | Delta Lake | `delta-spark` 3.2.1, compatible avec Spark 3.5 |
 | GraphFrames / GraphX | GraphFrames 0.8.3-spark3.5-s_2.12 ; GraphX intégré à Spark |
 | Restitution | Jupyter Lab 4.2.5 (driver Spark), tableau de bord Streamlit 1.39 |
-
-Le poste de développement ne dispose que de 8 Go de RAM, dont environ 4 Go alloués à Docker. Les réglages mémoire ont
-été choisis en conséquence (driver de 768 Mo, executors de 640 Mo) et un seul job Spark est exécuté à la fois.
 
 # 3. Partie 1 — Mise en place du cluster et positionnement de Spark
 
@@ -267,11 +261,9 @@ L'appel à `explain(True)` sur la jointure met en évidence les trois niveaux de
 | Tranche de durée sur environ 300 000 lignes | — | UDF 39,8 s / `when` 6,7 s |
 | Jointure avec les stations | — | broadcast 0,8 s / SortMerge 29,1 s |
 
-À volume égal et sans cache, les deux API sont au même niveau sur ce petit fichier de 15 Mo, car le coût est dominé par
-la lecture et le parsing du JSON. Les écarts importants viennent des optimisations : l'expression native est six fois
-plus rapide que l'UDF, et le choix de la jointure diffusée divise le temps par 38. Sur un volume plus important,
-l'avantage du DataFrame s'accentue grâce à la lecture colonnaire du Parquet, au pushdown et à l'absence de
-sérialisation vers Python.
+Sans cache, les deux API sont au même niveau sur ce petit fichier de 15 Mo, dont le coût est dominé par la lecture du
+JSON. Les grands écarts viennent des optimisations (UDF six fois plus lente, jointure diffusée 38 fois plus rapide) ;
+sur un volume plus important, l'avantage du DataFrame s'accentue grâce au Parquet colonnaire et au pushdown.
 
 # 6. Partie 4 — Structured Streaming depuis Kafka
 
@@ -350,11 +342,9 @@ versions : un `WRITE` à la création, puis un `MERGE` par micro-batch (versions
 
 ## 7.2 Débit et latence
 
-Le premier lancement démarre sur un arriéré de 10 000 messages : le batch 0 (5 000 lignes, démarrage compris) dure 77 s
-et le batch 1 traite 113 lignes par seconde. En régime établi, après la reprise, la requête Silver traite **112 à 388
-lignes par seconde**, soit 5 à 20 fois le débit du producteur. Les requêtes Gold, qui exécutent un `MERGE` Delta, sont
-nettement plus lentes (150 à 185 s pour leur premier batch), car les quatre requêtes se partagent les quatre cœurs du
-cluster.
+En régime établi, la requête Silver traite **112 à 388 lignes par seconde**, soit 5 à 20 fois le débit du producteur ;
+le premier batch, qui absorbe un arriéré de 10 000 messages et le démarrage, dure 77 s. Les requêtes Gold, qui exécutent
+un `MERGE` Delta, sont plus lentes (150 à 185 s pour leur premier batch), car quatre requêtes se partagent quatre cœurs.
 
 ## 7.3 Reprise après arrêt
 
@@ -533,43 +523,17 @@ concentre 31 signalements de panne, contre 3 au plus pour les autres véhicules.
 
 - **Données synthétiques** : les distributions suivent nos hypothèses de génération et les scénarios sont nets par
   construction ; sur des données réelles, les signaux seraient plus bruités et les seuils devraient être recalibrés.
-- **Ressources limitées** : avec quatre cœurs et 2 Go pour les executors, les requêtes Gold utilisant `MERGE` sont lentes
-  et un seul job peut s'exécuter à la fois.
-- **Absence de haute disponibilité** : un seul broker Kafka (facteur de réplication 1) et un seul nœud MinIO ; en
-  production, il faudrait au moins trois brokers et un MinIO distribué.
-- **Petits fichiers** : chaque micro-batch ajoute des fichiers Parquet dans Silver, qu'il faudrait compacter
-  régulièrement.
-- **Sessions** : une session n'est écrite qu'après 5 minutes d'inactivité, une fois le watermark dépassé ; si le flux
-  s'arrête, les dernières sessions ne sont jamais émises.
-- **Rééquilibrage statique** : les recommandations reposent sur des moyennes historiques et ignorent le stock réel des
-  stations, la capacité des camions et l'ordre des tournées.
-- **Sécurité** : les identifiants MinIO sont en clair et Kafka comme MinIO fonctionnent sans chiffrement ni contrôle
-  d'accès, ce qui n'est acceptable qu'en environnement local.
+- **Ressources et petits fichiers** : avec quatre cœurs, les `MERGE` Gold sont lents, et chaque micro-batch ajoute de
+  petits fichiers Parquet dans Silver, qu'il faudrait compacter.
+- **Pas de haute disponibilité ni de sécurité** : un seul broker Kafka (réplication 1), un seul nœud MinIO, des
+  identifiants en clair et aucun chiffrement, ce qui n'est acceptable qu'en local.
+- **Sessions** : une session n'est émise qu'après 5 minutes d'inactivité ; si le flux s'arrête, la dernière ne l'est
+  jamais.
+- **Rééquilibrage statique** : les recommandations reposent sur des moyennes historiques et ignorent le stock réel, la
+  capacité des camions et l'ordre des tournées.
 
 ## 9.3 Perspectives
 
-Plusieurs évolutions prolongeraient naturellement ce travail : publier l'occupation des bornes dans un second topic
-afin de déclencher des alertes de rééquilibrage en temps réel à partir du stock réel ; passer la couche Silver en Delta
-Lake pour la compacter avec `OPTIMIZE` ; orchestrer les traitements batch avec un ordonnanceur ; enfin, exposer les
-tables Gold au tableau de bord par un moteur SQL (Spark Thrift Server ou Trino) plutôt que par lecture directe des
-fichiers.
-
-# Annexe — Captures et preuves
-
-Les captures d'écran et sorties exigées par l'énoncé sont rassemblées dans le document séparé
-**Annexe_Preuves_Pedali.pdf**. Les images sont disponibles dans `results/captures/` et les sorties texte dans
-`results/` ; le code source est publié sur https://github.com/Louajimo50/pedali-bigdata.
-
-<p class="tcap">Tableau 11 — Correspondance entre les preuves demandées et l'annexe</p>
-
-| Réf. | Preuve demandée | Contenu de l'annexe |
-|---|---|---|
-| A1 | Spark Master UI avec les deux Workers actifs | capture de l'interface du Master et sortie de la Partie 1 |
-| A2 | Bucket `lake` dans MinIO | taille de chaque couche du bucket et description du topic Kafka |
-| A3 | DAG et stages (Parties 2 et 3) | DAG des jobs dans le Spark History Server |
-| A4 | Sortie de `explain(True)` | plans logique, optimisé et physique, graphes SQL des deux jointures |
-| A5 | Sink console avec plusieurs micro-batches | micro-batches successifs, journal des retards, onglet Structured Streaming |
-| A6 | `mc ls --recursive local/lake/` | extrait des couches Bronze, Silver et Gold |
-| A7 | `DESCRIBE HISTORY` de la table Gold | versions 0 (WRITE) à 6 (MERGE) |
-| A8 | `kafka-consumer-groups.sh --describe` | consumer groups, offsets du checkpoint, comptages de reprise |
-| A9 | Partie 6 | modèle du graphe, motifs, PageRank GraphX, rééquilibrage, comparaison, exports, cartes et tableau de bord |
+Ce travail pourrait être prolongé en publiant l'occupation des bornes dans un second topic, pour déclencher des alertes
+de rééquilibrage à partir du stock réel, en passant Silver en Delta Lake pour le compacter avec `OPTIMIZE`, et en
+exposant les tables Gold par un moteur SQL (Spark Thrift Server ou Trino).
