@@ -2,8 +2,9 @@
 
 Projet Écosystème Big Data 2 — 5e année EMSI — 2026-2027 · Binôme : **MOHAFID Yassine — BARKAT Aymane**
 
-**Livrables** : [rapport final (PDF, 9 pages)](livraison/Rapport_Pedali_Final.pdf) ·
+**Livrables** : [rapport final (PDF)](livraison/Rapport_Pedali_Final.pdf) ·
 [annexe des captures et preuves (PDF)](livraison/Annexe_Preuves_Pedali.pdf) ·
+présentation de soutenance ([PDF](livraison/Presentation_Soutenance_Pedali.pdf), [PowerPoint avec notes](livraison/Presentation_Soutenance_Pedali.pptx)) ·
 [source du rapport](rapport/rapport.md) · captures d'écran dans [results/captures/](results/captures/)
 
 Preuve de concept reproductible : suivi des trajets en temps réel et analyse du réseau de stations

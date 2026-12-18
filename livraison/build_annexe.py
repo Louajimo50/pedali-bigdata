@@ -74,6 +74,7 @@ CSS = """
 @page { size: A4; margin: 12mm 12mm 13mm 12mm;
   @bottom-center { content: "Pedali.ma — Annexe de preuves — page " counter(page) " / " counter(pages); font: 8pt 'Segoe UI', sans-serif; color:#667; } }
 body { font-family: 'Segoe UI', Calibri, Arial, sans-serif; font-size: 9.6pt; line-height: 1.35; color:#1b1d22; }
+.logos { display:flex; justify-content:space-between; align-items:center; margin-bottom:8px; }
 .head { border-bottom: 2.5px solid #1f3a93; padding-bottom: 6px; margin-bottom: 8px; }
 .head .t { font-size: 17pt; font-weight: 700; color:#1f3a93; } .head .m { font-size: 9.5pt; color:#444; }
 h1 { font-size: 12.5pt; color:#1f3a93; border-bottom: 1.2px solid #c9d3ea; margin: 12px 0 5px; padding-bottom: 2px; page-break-after: avoid; }
@@ -90,6 +91,7 @@ code { font-family: Consolas, monospace; font-size: 8.6pt; background:#f1f3f7; p
 """
 
 body = f"""
+<div class="logos"><img src="{(PROJ / 'rapport' / 'assets' / 'logo_emsi.png').as_uri()}" style="height:13mm"><img src="{(PROJ / 'rapport' / 'assets' / 'logo_honoris.png').as_uri()}" style="height:11mm"></div>
 <div class="head"><div class="t">Pedali.ma — Annexe : captures et preuves d'exécution</div>
 <div class="m"><b>Binôme : MOHAFID Yassine — BARKAT Aymane</b> · Écosystème Big Data 2 — EMSI 2026-2027 ·
 Liste des preuves obligatoires de l'énoncé (section 4.1, point 3). Captures prises dans le Spark History Server et
