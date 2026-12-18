@@ -4,6 +4,7 @@ subtitle: "Suivi des trajets en temps réel et analyse du réseau de stations av
 school: "École Marocaine des Sciences de l'Ingénieur"
 module: "Écosystème Big Data 2 — 5e année"
 author: "MOHAFID Yassine — BARKAT Aymane"
+supervisor: "Pr. Mohammed SALIHOUN"
 year: "Année universitaire 2026-2027"
 date: "20 décembre 2026"
 ---

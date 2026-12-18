@@ -87,8 +87,7 @@ COVER = f"""
     <div class="bar"></div>
     <table class="who">
       <tr><td class="k">Réalisé par</td><td>{esc(meta['author']).replace(' — ', '<br>')}</td></tr>
-      <tr><td class="k">Établissement</td><td>{esc(meta['school'])}</td></tr>
-      <tr><td class="k">Rendu</td><td>Jalon 2 — {esc(meta['date'])}</td></tr>
+      <tr><td class="k">Encadré par</td><td>{esc(meta['supervisor'])}</td></tr>
     </table>
   </div>
   <p class="year">{esc(meta['year'])}</p>
