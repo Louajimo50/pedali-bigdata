@@ -16,8 +16,9 @@ import pymupdf
 from markdown_it import MarkdownIt
 
 PROJ = Path(__file__).resolve().parents[1]
-OUT = Path(sys.argv[1]) if len(sys.argv) > 1 else PROJ / "livraison"
-MD = PROJ / "rapport" / "rapport.md"
+OUT = Path(sys.argv[1]) if len(sys.argv) > 1 and sys.argv[1] != "-" else PROJ / "livraison"
+MD = PROJ / "rapport" / (sys.argv[2] if len(sys.argv) > 2 else "rapport.md")
+PDF_NAME = sys.argv[3] if len(sys.argv) > 3 else "Rapport_Pedali_Final.pdf"
 ASSETS = PROJ / "rapport" / "assets"
 EDGE = r"C:\Program Files (x86)\Microsoft\Edge\Application\msedge.exe"
 
@@ -41,7 +42,7 @@ body = re.sub(r"<h([12])>(.*?)</h\1>", head, body)
 
 # --- figures --------------------------------------------------------------------------------
 figs = []  # (id, legende)
-WIDTH = {"00_architecture": "74%", "01_spark": "62%", "02_dag": "29%", "network": "42%"}
+WIDTH = {"00_architecture": "74%", "01_spark": "62%", "02_dag": "29%", "network": "42%", "05b_streaming": "52%", "09c_dashboard": "78%"}
 def fig(mo):
     src, alt = mo.group(1), html.unescape(mo.group(2))
     path = (MD.parent / src).resolve()
@@ -79,7 +80,7 @@ COVER = f"""
     <img src="{(ASSETS / 'logo_honoris.png').as_uri()}" class="lhon" alt="Honoris United Universities">
   </div>
   <div class="mid">
-    <p class="kind">Rapport de projet</p>
+    <p class="kind">{esc(meta.get("kind", "Rapport de projet"))}</p>
     <p class="mod">{esc(meta['module'])}</p>
     <div class="bar"></div>
     <h1 class="ctitle">{esc(meta['title'])}</h1>
@@ -96,7 +97,7 @@ COVER = f"""
 
 CSS = """
 @page { size: A4; margin: 12mm 13mm 12.5mm 13mm;
-  @bottom-left { content: "Pedali.ma — Rapport de projet"; font: 8pt 'Segoe UI', sans-serif; color: #7a8190; }
+  @bottom-left { content: "Pedali.ma — KIND_FOOT"; font: 8pt 'Segoe UI', sans-serif; color: #7a8190; }
   @bottom-right { content: counter(page); font: 8.5pt 'Segoe UI', sans-serif; color: #1f3a5f; }
   @top-right { content: "EMSI — Écosystème Big Data 2"; font: 8pt 'Segoe UI', sans-serif; color: #7a8190; } }
 @page :first { margin: 0; @bottom-left { content: none } @bottom-right { content: none } @top-right { content: none } }
@@ -153,11 +154,11 @@ strong { color: #10172a; }
 
 def render(pages):
     doc = f"""<!DOCTYPE html><html lang="fr"><head><meta charset="utf-8"><title>{esc(meta['title'])}</title>
-<style>{CSS}</style></head><body>{COVER}{toc_html(pages)}{body}</body></html>"""
+<style>{CSS.replace("KIND_FOOT", meta.get("kind", "Rapport de projet")).replace("font-size: 9.3pt; line-height: 1.33", ("font-size: " + meta["body_pt"] + "pt; line-height: 1.36") if "body_pt" in meta else "font-size: 9.3pt; line-height: 1.33")}</style></head><body>{COVER}{toc_html(pages)}{body}</body></html>"""
     OUT.mkdir(parents=True, exist_ok=True)
     h = OUT / "_rapport.html"
     h.write_text(doc, encoding="utf-8")
-    pdf = OUT / "Rapport_Pedali_Final.pdf"
+    pdf = OUT / PDF_NAME
     subprocess.run([EDGE, "--headless=new", "--disable-gpu", "--no-pdf-header-footer", "--allow-file-access-from-files",
                     f"--print-to-pdf={pdf}", h.as_uri()], check=True, timeout=180)
     h.unlink()
